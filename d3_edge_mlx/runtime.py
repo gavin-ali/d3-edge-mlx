@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import math
 import os
 import time
 from collections.abc import Mapping, Sequence
@@ -12,6 +11,8 @@ from typing import Any, Optional
 
 import mlx.core as mx
 from transformers import AutoTokenizer
+
+from ._quant import normalize_quantize_bits, resolve_temperature
 
 from .format import (
     MAX_OPTIONS,
@@ -58,12 +59,13 @@ class D3EdgeMLX:
         tokenizer: Any,
         config: dict[str, Any],
         decision_config: dict[str, Any],
-        quantize_bits: Optional[int] = None,
+        quantize_bits: Optional[int | str] = None,
         batch_size: int = DEFAULT_BATCH_SIZE,
         permutation_average: bool = False,
         max_length: Optional[int] = None,
         model_name: Optional[str] = None,
         loaded_seconds: float = 0.0,
+        temperature: Optional[float] = None,
     ):
         self.root = Path(root)
         self.backbone = backbone
@@ -71,7 +73,7 @@ class D3EdgeMLX:
         self.tokenizer = tokenizer
         self.config = config
         self.decision_config = decision_config
-        self.quantize_bits = quantize_bits
+        self.quantize_bits = normalize_quantize_bits(quantize_bits)
         self.batch_size = int(batch_size)
         if self.batch_size < 1:
             raise ValueError(f"batch_size must be at least 1, got {self.batch_size}")
@@ -90,11 +92,7 @@ class D3EdgeMLX:
                 f"Unsupported pooling: {decision_config.get('pooling')!r}"
             )
 
-        self.temperature = float(decision_config.get("temperature", 1.0))
-        if not (math.isfinite(self.temperature) and self.temperature > 0):
-            raise ValueError(
-                f"temperature must be finite and positive, got {self.temperature}"
-            )
+        self.temperature = resolve_temperature(temperature, decision_config)
 
         limit = decision_config.get("max_length") if max_length is None else max_length
         self.max_length = int(limit) if limit else None
@@ -128,20 +126,25 @@ class D3EdgeMLX:
         cls,
         model_dir: str | os.PathLike,
         *,
-        quantize_bits: Optional[int] = None,
+        quantize_bits: Optional[int | str] = None,
         batch_size: int = DEFAULT_BATCH_SIZE,
         permutation_average: bool = False,
         max_length: Optional[int] = None,
         model_name: Optional[str] = None,
+        temperature: Optional[float] = None,
     ) -> D3EdgeMLX:
-        """Load a local d3-edge checkpoint into pure MLX (BF16, 8-bit, or 4-bit)."""
+        """Load a local d3-edge checkpoint into pure MLX (BF16, 8-bit, 4-bit, or mixed 4+8-bit)."""
+        normalized_bits = normalize_quantize_bits(quantize_bits)
+        if temperature is not None:
+            resolve_temperature(temperature)
+
         started = time.perf_counter()
         root = Path(os.fspath(model_dir)).expanduser()
         if not root.is_dir():
             raise FileNotFoundError(f"Model directory does not exist: {root}")
 
         backbone, readout_weight, config, decision_config = load_d3_backbone(
-            root, quantize_bits=quantize_bits
+            root, quantize_bits=normalized_bits
         )
         tokenizer = AutoTokenizer.from_pretrained(str(root))
         loaded_seconds = time.perf_counter() - started
@@ -153,12 +156,13 @@ class D3EdgeMLX:
             tokenizer=tokenizer,
             config=config,
             decision_config=decision_config,
-            quantize_bits=quantize_bits,
+            quantize_bits=normalized_bits,
             batch_size=batch_size,
             permutation_average=permutation_average,
             max_length=max_length,
             model_name=model_name,
             loaded_seconds=loaded_seconds,
+            temperature=temperature,
         )
 
     def _render_text(self, state: Any, question: Mapping[str, Any]) -> str:
@@ -375,11 +379,12 @@ class D3EdgeMLX:
 def load(
     model_dir: str | os.PathLike,
     *,
-    quantize_bits: Optional[int] = None,
+    quantize_bits: Optional[int | str] = None,
     batch_size: int = DEFAULT_BATCH_SIZE,
     permutation_average: bool = False,
     max_length: Optional[int] = None,
     model_name: Optional[str] = None,
+    temperature: Optional[float] = None,
 ) -> D3EdgeMLX:
     """Load a ``D3EdgeMLX`` runtime from ``model_dir``."""
     return D3EdgeMLX.from_pretrained(
@@ -389,4 +394,5 @@ def load(
         permutation_average=permutation_average,
         max_length=max_length,
         model_name=model_name,
+        temperature=temperature,
     )

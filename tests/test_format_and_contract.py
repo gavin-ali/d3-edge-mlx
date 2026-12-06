@@ -18,6 +18,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 import d3_edge_mlx
+from d3_edge_mlx import _quant
 from d3_edge_mlx import format as mlx_format
 
 import os
@@ -279,6 +280,48 @@ class TestContractValidationAndNormalization(unittest.TestCase):
         for bad in invalid_cases:
             with self.assertRaises(ValueError):
                 mlx_format.normalize_question(bad)
+
+
+class TestQuantizeAndTemperatureValidation(unittest.TestCase):
+    def test_normalize_quantize_bits_valid(self) -> None:
+        self.assertIsNone(_quant.normalize_quantize_bits(None))
+        self.assertIsNone(_quant.normalize_quantize_bits("none"))
+        self.assertIsNone(_quant.normalize_quantize_bits(" NONE "))
+        self.assertEqual(_quant.normalize_quantize_bits(4), 4)
+        self.assertEqual(_quant.normalize_quantize_bits("4"), 4)
+        self.assertEqual(_quant.normalize_quantize_bits(8), 8)
+        self.assertEqual(_quant.normalize_quantize_bits("8"), 8)
+        self.assertEqual(_quant.normalize_quantize_bits("mixed"), "mixed")
+        self.assertEqual(_quant.normalize_quantize_bits("MIXED"), "mixed")
+        self.assertEqual(_quant.normalize_quantize_bits(" 4+8 "), "mixed")
+        self.assertNotIn("mlx.core", sys.modules)
+
+    def test_normalize_quantize_bits_invalid(self) -> None:
+        invalid = [True, False, 0, 2, 16, 4.0, "", "fp16", "3+4", "eight"]
+        for bad in invalid:
+            with self.assertRaises(ValueError, msg=f"Expected ValueError for {bad!r}"):
+                _quant.normalize_quantize_bits(bad)
+
+    def test_resolve_temperature_validation(self) -> None:
+        self.assertEqual(_quant.resolve_temperature(None, {"temperature": 1.25}), 1.25)
+        self.assertEqual(_quant.resolve_temperature(None, {}), 1.0)
+        self.assertEqual(_quant.resolve_temperature(0.75, {"temperature": 1.25}), 0.75)
+        for bad in (0, 0.0, -0.5, float("nan"), float("inf"), True, "bad"):
+            with self.assertRaises(ValueError, msg=f"Expected ValueError for {bad!r}"):
+                _quant.resolve_temperature(bad, {"temperature": 1.0})
+
+    def test_tail_layer_prefixes(self) -> None:
+        self.assertEqual(
+            _quant.tail_layer_prefixes(12, 3),
+            ("layers.9.", "layers.10.", "layers.11."),
+        )
+        self.assertEqual(
+            _quant.tail_layer_prefixes(2, 3),
+            ("layers.0.", "layers.1."),
+        )
+        self.assertEqual(_quant.tail_layer_prefixes(0, 3), ())
+        with self.assertRaises(ValueError):
+            _quant.tail_layer_prefixes(-1, 3)
 
 
 if __name__ == "__main__":

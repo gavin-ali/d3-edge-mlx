@@ -15,8 +15,10 @@ import sys
 import threading
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from typing import Any, Optional
 
+from ._quant import parse_positive_float_arg, parse_quantize_bits_arg
 from .runtime import DEFAULT_BATCH_SIZE, D3EdgeMLX
 
 HEALTH_PATH = "/health"
@@ -325,10 +327,15 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--port", type=int, default=8000, help="Bind port")
     parser.add_argument(
         "--quantize-bits",
-        type=int,
-        choices=[4, 8],
+        type=parse_quantize_bits_arg,
         default=None,
-        help="Optional MLX quantization bit-width (4 or 8); default BF16",
+        help="Optional MLX quantization mode (none, 4, 8, or mixed); default BF16",
+    )
+    parser.add_argument(
+        "--temperature",
+        type=parse_positive_float_arg,
+        default=None,
+        help="Optional softmax temperature override (positive float); default from decision_config.json",
     )
     parser.add_argument(
         "--batch-size",
@@ -355,13 +362,19 @@ def main(argv: Optional[list[str]] = None) -> int:
         batch_size=args.batch_size,
         permutation_average=args.permutation_average,
         model_name=args.name,
+        temperature=args.temperature,
     )
     if not args.no_warmup:
         model.warmup()
 
     server = serve(model, args.host, args.port)
     host, port = server.server_address[:2]
-    precision = f"{args.quantize_bits}-bit" if args.quantize_bits else "bf16"
+    if model.quantize_bits == "mixed":
+        precision = "mixed-4+8-bit"
+    elif model.quantize_bits is not None:
+        precision = f"{model.quantize_bits}-bit"
+    else:
+        precision = "bf16"
     print(
         f"d3-edge-mlx server ({precision}): {model.model_name} listening on "
         f"http://{host}:{port} ({SYSTEM_ONE_PATH}, {DECISIONS_PATH})",

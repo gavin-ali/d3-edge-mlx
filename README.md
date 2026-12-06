@@ -44,10 +44,17 @@ Evaluated on a 32-question bilingual (Chinese + English) `typed-decisions` hard 
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **d3-edge-mlx (BF16)** | 942.7 MiB | 1,266.4 MiB | 43.25 / 43.51 ms | **30/32 (93.8%)** | **0/10 (0.0%)** | Baseline |
 | **d3-edge-mlx (8-bit)** ⭐ | 501.4 MiB | 826.1 MiB | 41.96 / 43.62 ms | **30/32 (93.8%)** | **0/10 (0.0%)** | 31/32 argmax agree, `max\|Δp\| = 0.0167` |
+| **d3-edge-mlx (mixed 4+8-bit)** | 308.2 MiB | 853.5 MiB | 61.17 / 109.03 ms* | 28/32 (87.5%) | **0/10 (0.0%)** | 30/32 argmax agree, `max\|Δp\| = 0.6340` |
 | **d3-edge-mlx (4-bit)** | **266.1 MiB** | **590.8 MiB** | 42.33 / 42.85 ms | 28/32 (87.5%) | **0/10 (0.0%)** | 30/32 argmax agree, `max\|Δp\| = 0.6344` |
 | `laya-multilingual-mlx` (322M FP16) | 614.0 MiB | 870.5 MiB | **8.23** / 25.64 ms | 23/32 (71.9%) | 3/10 (30.0%) | Different backbone |
+| `cloudflare/clef-flash` (cloud via emrank) | Cloud | — | 1,448.4 / 2,205.9 ms | **32/32 (100.0%)** | **0/10 (0.0%)** | Cloud commercial reference |
+| `cloudflare/clef` (cloud via emrank) | Cloud | — | 1,862.5 / 3,252.0 ms | **32/32 (100.0%)** | **0/10 (0.0%)** | Cloud commercial reference |
+| `typesafe/jev-1.14.0` (cloud via emrank) | Cloud | — | 1,478.8 / 3,620.6 ms | **32/32 (100.0%)** | **0/10 (0.0%)** | Cloud commercial reference |
+| `jev-latest:free` (official free tier) | Cloud | — | 1,473.5 / 3,955.9 ms | **32/32 (100.0%)** | **0/10 (0.0%)** | 10 RPM hard rate limit |
 
-*Note: Active memory and warm P50/P95 come from steady-state profiling ([`benchmarks/steady_stats.json`](benchmarks/steady_stats.json)). Full-suite cold+mixed run P50/P95 latencies in [`benchmarks/benchmark_results_32.json`](benchmarks/benchmark_results_32.json) are 55.22 / 102.91 ms (BF16), 54.82 / 101.43 ms (8-bit), and 54.72 / 102.05 ms (4-bit).*
+*Note: Active memory and warm P50/P95 for BF16 / 8-bit / 4-bit come from steady-state profiling ([`benchmarks/steady_stats.json`](benchmarks/steady_stats.json)); full-suite cold+mixed run P50/P95 latencies in [`benchmarks/benchmark_results_32.json`](benchmarks/benchmark_results_32.json) are 55.22 / 102.91 ms (BF16), 54.82 / 101.43 ms (8-bit), and 54.72 / 102.05 ms (4-bit). Mixed-precision (`mixed`) latencies are full-suite measurements from [`benchmarks/optimization_results.json`](benchmarks/optimization_results.json), and cloud model numbers are end-to-end RTT measurements from [`benchmarks/cloud_comparison_32.json`](benchmarks/cloud_comparison_32.json).*
+
+**Local vs. Cloud Takeaway**: `d3-edge-mlx (8-bit)` ties all four commercial cloud models across **6 of 7 categories (24/24)** and the **10-probe reversed-option check (0/10)**, while running **34–44× faster** end-to-end, completely offline, and with zero concurrency rate limits.
 
 ### Category Breakdown (`d3-edge-mlx 8-bit` vs. `laya-multilingual-mlx`)
 
@@ -63,9 +70,19 @@ Evaluated on a 32-question bilingual (Chinese + English) `typed-decisions` hard 
 | **Reversed-option flip rate** | **0/10 (0.0%)** | **0/10 (0.0%)** | 3/10 (30.0%) | Consistent with `sys1-eval` findings on position bias in smaller encoders |
 
 Raw benchmark reports are included in [`benchmarks/`](benchmarks/):
-- [`benchmarks/benchmark_results_32.json`](benchmarks/benchmark_results_32.json) & [`benchmarks/laya_comparison_32.json`](benchmarks/laya_comparison_32.json) (32-question hard suite)
+- [`benchmarks/benchmark_results_32.json`](benchmarks/benchmark_results_32.json), [`benchmarks/laya_comparison_32.json`](benchmarks/laya_comparison_32.json), & [`benchmarks/cloud_comparison_32.json`](benchmarks/cloud_comparison_32.json) (32-question hard suite: local precisions, `laya`, and 4 cloud models)
+- [`benchmarks/optimization_results.json`](benchmarks/optimization_results.json) (mixed 4+8-bit quantization, temperature scaling, 3-tier cascade, and batch packing)
 - [`benchmarks/benchmark_results.json`](benchmarks/benchmark_results.json) & [`benchmarks/laya_comparison.json`](benchmarks/laya_comparison.json) (16-question baseline suite)
 - [`benchmarks/steady_stats.json`](benchmarks/steady_stats.json) (steady-state memory & warm latency)
+
+### Optimizations & Findings
+
+Measured in [`benchmarks/optimization_results.json`](benchmarks/optimization_results.json) (against `cloudflare/clef` cloud teacher soft labels):
+
+- **3-Tier Cascade (`8-bit` + Tier-0 Denylist + Ambiguity Escalation to Clef)**: Achieves **32/32 (100.0%)** accuracy while handling **31/32 (96.9%)** requests locally (4 Tier-0 deterministic hits + 27 Tier-1 local `8-bit` decisions; 1 ambiguous probe escalated), with an equivalent mean latency of **91.53 ms** (**20.3× faster** than pure cloud Clef).
+- **Mixed-Precision (`--quantize-bits mixed`, 4-bit front + 8-bit last-3 full-attn + FP32 readout)**: Uses **308.2 MiB** active memory and scores **28/32 (87.5%)** with `max|Δp| = 0.6340` vs. BF16 — proving quantization drift originates in embeddings + early DeltaNet layers rather than the final 3 `full_attention` layers. Recommend full **8-bit (`501.4 MiB`, `max|Δp| = 0.0167`)** whenever downstream rules depend on calibrated probability thresholds.
+- **Temperature Scaling (`--temperature`)**: Zero-overhead post-hoc calibration knob (`masked_logits / temperature`); default `T = 1.0` already achieves KL **0.1041** / MAE **0.0452** vs. `cloudflare/clef` soft labels (`T* = 1.15` nudges KL to **0.1013**).
+- **Multi-Question Batch Packing**: Packing a 7-question single-state call (`phone_type_7q`) into one forward pass reduces mean latency from **368.1 ms** (sequential) to **287.0 ms** (**1.28× speedup**, 100% decision agreement).
 
 **Precision Recommendation**:
 - **8-bit (Recommended primary)**: `501.4 MiB` active memory, **30/32 (93.8%)**, `max|Δp| = 0.0167` vs. BF16 — best balance when downstream rules rely on calibrated probability thresholds.
@@ -112,7 +129,13 @@ pip install -e .
 ```python
 from d3_edge_mlx import D3EdgeMLX
 
-engine = D3EdgeMLX.from_pretrained("~/models/d3-edge", quantize_bits=8)
+# quantize_bits: None (BF16), 8, 4, or "mixed" (4-bit front + 8-bit last-3 full-attn)
+# temperature: optional positive float overriding decision_config.json (default 1.0)
+engine = D3EdgeMLX.from_pretrained(
+    "~/models/d3-edge",
+    quantize_bits=8,
+    temperature=1.0,
+)
 result = engine.system_one(
     state="我昨天买的商品重复扣款了，请帮我退掉多扣的那一笔。",
     questions={
@@ -137,8 +160,13 @@ print(result)
 
 ### 4. Local `/v1/systemone` HTTP Server
 
+`--quantize-bits` accepts `none` (BF16), `8`, `4`, or `mixed` (`4+8`), and `--temperature` accepts any positive float overriding `decision_config.json`:
+
 ```bash
 python -m d3_edge_mlx.server --model-dir ~/models/d3-edge --quantize-bits 8 --port 8787
+
+# Optional: mixed 4+8-bit quantization and custom softmax temperature
+python -m d3_edge_mlx.server --model-dir ~/models/d3-edge --quantize-bits mixed --temperature 1.15 --port 8787
 ```
 
 ```bash

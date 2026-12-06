@@ -262,6 +262,19 @@ class TestHeadlessAndRendering(unittest.TestCase):
         for direction in ("UP", "DOWN", "LEFT", "RIGHT"):
             self.assertIn(direction, plain)
 
+    def test_cli_quantize_bits_parsing(self) -> None:
+        parser = snake_mod.build_parser()
+        self.assertIsNone(parser.parse_args([]).quantize_bits)
+        self.assertIsNone(parser.parse_args(["--quantize-bits", "none"]).quantize_bits)
+        self.assertEqual(parser.parse_args(["--quantize-bits", "4"]).quantize_bits, 4)
+        self.assertEqual(parser.parse_args(["--quantize-bits", "8"]).quantize_bits, 8)
+        self.assertEqual(parser.parse_args(["--quantize-bits", "mixed"]).quantize_bits, "mixed")
+        self.assertEqual(parser.parse_args(["--quantize-bits", "4+8"]).quantize_bits, "mixed")
+        with contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit):
+                parser.parse_args(["--quantize-bits", "16"])
+        self.assertNotIn("mlx.core", sys.modules)
+
 
 if __name__ == "__main__":
     unittest.main()

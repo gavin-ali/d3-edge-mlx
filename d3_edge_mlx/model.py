@@ -13,6 +13,8 @@ from mlx_lm.models.qwen3_5.config import TextModelArgs
 from mlx_lm.models.qwen3_5.layers import GatedDeltaNet
 from mlx_lm.models.qwen3_next.layers import Qwen3NextAttention, Qwen3NextMLP
 
+from ._quant import normalize_quantize_bits, tail_layer_prefixes
+
 _OFFSET_NORM_SUFFIXES = (
     ".input_layernorm.weight",
     ".post_attention_layernorm.weight",
@@ -180,13 +182,45 @@ def load_d3_weights(
     return backbone_weights, readout_weight
 
 
+def _quantize_backbone(
+    backbone: D3TextBackbone, quantize_bits: Optional[int | str]
+) -> None:
+    if quantize_bits is None:
+        return
+    if quantize_bits in (4, 8):
+        nn.quantize(backbone, group_size=64, bits=int(quantize_bits))
+        return
+    if quantize_bits == "mixed":
+        # Keep the final 3 bidirectional full-attention layers at 8-bit and quantize
+        # embeddings + earlier layers to 4-bit; filter both passes explicitly so
+        # already-quantized tail modules are never touched twice.
+        tail_prefixes = tail_layer_prefixes(len(backbone.layers), tail_count=3)
+        nn.quantize(
+            backbone,
+            group_size=64,
+            bits=8,
+            class_predicate=lambda path, m: hasattr(m, "to_quantized")
+            and path.startswith(tail_prefixes),
+        )
+        nn.quantize(
+            backbone,
+            group_size=64,
+            bits=4,
+            class_predicate=lambda path, m: hasattr(m, "to_quantized")
+            and not path.startswith(tail_prefixes),
+        )
+        return
+    raise ValueError(
+        f"quantize_bits must be None, 4, 8, or 'mixed'; got {quantize_bits!r}"
+    )
+
+
 def load_d3_backbone(
     model_dir: str | Path,
-    quantize_bits: Optional[int] = None,
+    quantize_bits: Optional[int | str] = None,
 ) -> tuple[D3TextBackbone, mx.array, dict[str, Any], dict[str, Any]]:
-    """Build ``D3TextBackbone``, load weights, optionally quantize (4 or 8 bit), and evaluate parameters."""
-    if quantize_bits not in (None, 4, 8):
-        raise ValueError(f"quantize_bits must be None, 4, or 8; got {quantize_bits!r}")
+    """Build ``D3TextBackbone``, load weights, optionally quantize (4, 8, or mixed), and evaluate parameters."""
+    normalized_bits = normalize_quantize_bits(quantize_bits)
 
     root = Path(model_dir)
     config = json.loads((root / "config.json").read_text(encoding="utf-8"))
@@ -210,8 +244,7 @@ def load_d3_backbone(
     backbone_weights, readout_weight = load_d3_weights(root)
     backbone.load_weights(list(backbone_weights.items()), strict=True)
 
-    if quantize_bits is not None:
-        nn.quantize(backbone, group_size=64, bits=quantize_bits)
+    _quantize_backbone(backbone, normalized_bits)
 
     mx.eval(backbone.parameters(), readout_weight)
     return backbone, readout_weight, config, decision_config

@@ -44,10 +44,17 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **d3-edge-mlx (BF16)** | 942.7 MiB | 1,266.4 MiB | 43.25 / 43.51 ms | **30/32 (93.8%)** | **0/10 (0.0%)** | 基线 |
 | **d3-edge-mlx (8-bit)**（推荐主力档） | 501.4 MiB | 826.1 MiB | 41.96 / 43.62 ms | **30/32 (93.8%)** | **0/10 (0.0%)** | 31/32 argmax 一致，`max\|Δp\| = 0.0167` |
+| **d3-edge-mlx (mixed 4+8-bit)** | 308.2 MiB | 853.5 MiB | 61.17 / 109.03 ms* | 28/32 (87.5%) | **0/10 (0.0%)** | 30/32 argmax 一致，`max\|Δp\| = 0.6340` |
 | **d3-edge-mlx (4-bit)**（极致省内存档） | **266.1 MiB** | **590.8 MiB** | 42.33 / 42.85 ms | 28/32 (87.5%) | **0/10 (0.0%)** | 30/32 argmax 一致，`max\|Δp\| = 0.6344` |
 | `laya-multilingual-mlx` (322M FP16) | 614.0 MiB | 870.5 MiB | **8.23** / 25.64 ms | 23/32 (71.9%) | 3/10 (30.0%) | 不同骨干架构 |
+| `cloudflare/clef-flash`（云端 via emrank） | 云端 | — | 1,448.4 / 2,205.9 ms | **32/32 (100.0%)** | **0/10 (0.0%)** | 云端商业模型实测参照 |
+| `cloudflare/clef`（云端 via emrank） | 云端 | — | 1,862.5 / 3,252.0 ms | **32/32 (100.0%)** | **0/10 (0.0%)** | 云端商业模型实测参照 |
+| `typesafe/jev-1.14.0`（云端 via emrank） | 云端 | — | 1,478.8 / 3,620.6 ms | **32/32 (100.0%)** | **0/10 (0.0%)** | 云端商业模型实测参照 |
+| `jev-latest:free`（官方免费档） | 云端 | — | 1,473.5 / 3,955.9 ms | **32/32 (100.0%)** | **0/10 (0.0%)** | 10 RPM 硬限流 |
 
-*注：常驻内存与热启动 P50/P95 取自稳态测试（[`benchmarks/steady_stats.json`](benchmarks/steady_stats.json)）。[`benchmarks/benchmark_results_32.json`](benchmarks/benchmark_results_32.json) 中含冷启动的全量 P50 / P95 分别为 55.22 / 102.91 ms（BF16）、54.82 / 101.43 ms（8-bit）、54.72 / 102.05 ms（4-bit）。*
+*注：BF16 / 8-bit / 4-bit 的常驻内存与热启动 P50/P95 取自稳态测试（[`benchmarks/steady_stats.json`](benchmarks/steady_stats.json)）；[`benchmarks/benchmark_results_32.json`](benchmarks/benchmark_results_32.json) 中含冷启动的全量 P50 / P95 分别为 55.22 / 102.91 ms（BF16）、54.82 / 101.43 ms（8-bit）、54.72 / 102.05 ms（4-bit）。`mixed` 混合精度延迟取自 [`benchmarks/optimization_results.json`](benchmarks/optimization_results.json) 全量实测；云端模型延迟为 [`benchmarks/cloud_comparison_32.json`](benchmarks/cloud_comparison_32.json) 端到端 RTT 实测值。*
+
+**本地 vs. 云端核心结论**：`d3-edge-mlx (8-bit)` 在 7 大分类中的 **6 个大类（24/24）** 以及 **10 题选项倒序测试（0/10）** 上与上述 4 个云端商业模型完全打平，同时端到端快 **34–44 倍**、完全离线且无任何并发限流。
 
 ### 分类拆解对比（`d3-edge-mlx 8-bit` vs. `laya-multilingual-mlx`）
 
@@ -63,9 +70,19 @@
 | **选项倒序翻转率** | **0/10 (0.0%)** | **0/10 (0.0%)** | 3/10 (30.0%) | 与 `sys1-eval` 论文关于小模型选项位置偏置的结论高度吻合 |
 
 完整原始评测数据保存在 [`benchmarks/`](benchmarks/) 目录：
-- [`benchmarks/benchmark_results_32.json`](benchmarks/benchmark_results_32.json) 与 [`benchmarks/laya_comparison_32.json`](benchmarks/laya_comparison_32.json)（32 题硬核评测）
+- [`benchmarks/benchmark_results_32.json`](benchmarks/benchmark_results_32.json)、[`benchmarks/laya_comparison_32.json`](benchmarks/laya_comparison_32.json) 与 [`benchmarks/cloud_comparison_32.json`](benchmarks/cloud_comparison_32.json)（32 题硬核评测：本地多精度、`laya` 与 4 个云端商业模型同题对比）
+- [`benchmarks/optimization_results.json`](benchmarks/optimization_results.json)（混合精度、温度校准、三级级联与批量打包优化实测）
 - [`benchmarks/benchmark_results.json`](benchmarks/benchmark_results.json) 与 [`benchmarks/laya_comparison.json`](benchmarks/laya_comparison.json)（16 题基线评测）
 - [`benchmarks/steady_stats.json`](benchmarks/steady_stats.json)（稳态内存与热启动延迟）
+
+### 工程优化与实测结论
+
+以下结论均基于 [`benchmarks/optimization_results.json`](benchmarks/optimization_results.json) 实测（以 `cloudflare/clef` 软标签作为云端 Teacher 参照）：
+
+- **三级级联（`8-bit` + Tier-0 确定性拦截 + 模糊样本升级 Clef）**：32 题达到 **32/32（100.0%）**，其中 **31/32（96.9%）** 由本地直接处理（4 题 Tier-0 命中 + 27 题本地 `8-bit` 推理，仅 1 题升级云端），等效平均延迟 **91.53 ms**（比纯云端 Clef 快 **20.3 倍**）。
+- **混合精度（`--quantize-bits mixed`，前段 4-bit + 末尾 3 层 `full_attention` 8-bit + FP32 读出头）**：常驻内存 **308.2 MiB**，32 题得分 **28/32（87.5%）**，`max|Δp| = 0.6340`——证明 4-bit 量化漂移主要来自嵌入层与早期 DeltaNet 层，而非最后 3 层 `full_attention`；若下游规则依赖校准后的概率阈值，仍推荐全量 **8-bit（501.4 MiB，`max|Δp| = 0.0167`）**。
+- **温度校准（`--temperature`）**：零额外开销的后处理校准参数（`masked_logits / temperature`）；默认 `T=1.0` 对齐 `cloudflare/clef` 软标签已达到 KL **0.1041** / MAE **0.0452**（网格搜索最优 `T*=1.15` 可微降至 KL **0.1013**）。
+- **多问题同状态打包（Multi-Question Batch Packing）**：同 `state` 下 7 个问题单次前向打包（`phone_type_7q`）平均延迟从串行 **368.1 ms** 降至 **287.0 ms**（**1.28 倍加速**，决策 100% 一致）。
 
 **档位选型建议**：
 - **8-bit（推荐主力档）**：`501.4 MiB` 常驻内存，**30/32 (93.8%)**，相对 BF16 `max|Δp| = 0.0167`，适合下游依赖概率阈值与高置信度风控的场景。
@@ -112,7 +129,13 @@ pip install -e .
 ```python
 from d3_edge_mlx import D3EdgeMLX
 
-engine = D3EdgeMLX.from_pretrained("~/models/d3-edge", quantize_bits=8)
+# quantize_bits 支持 None (BF16)、8、4 或 "mixed"（前段 4-bit + 末尾 3 层 full_attention 8-bit）
+# temperature 为可选正浮点数，用于覆盖 decision_config.json 默认值（1.0）
+engine = D3EdgeMLX.from_pretrained(
+    "~/models/d3-edge",
+    quantize_bits=8,
+    temperature=1.0,
+)
 result = engine.system_one(
     state="我昨天买的商品重复扣款了，请帮我退掉多扣的那一笔。",
     questions={
@@ -137,8 +160,13 @@ print(result)
 
 ### 4. 本地 `/v1/systemone` HTTP 服务
 
+`--quantize-bits` 支持 `none`（BF16）、`8`、`4` 或 `mixed`（`4+8`），`--temperature` 支持传入任意正浮点数覆盖 `decision_config.json`：
+
 ```bash
 python -m d3_edge_mlx.server --model-dir ~/models/d3-edge --quantize-bits 8 --port 8787
+
+# 可选：启用 mixed 混合量化与自定义 Softmax 温度
+python -m d3_edge_mlx.server --model-dir ~/models/d3-edge --quantize-bits mixed --temperature 1.15 --port 8787
 ```
 
 ```bash

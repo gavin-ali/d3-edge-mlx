@@ -18,6 +18,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Optional
 
+from ._quant import parse_quantize_bits_arg
+
 DIRECTIONS: tuple[str, ...] = ("up", "down", "left", "right")
 VECTORS: dict[str, tuple[int, int]] = {
     "up": (0, -1),
@@ -874,10 +876,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--quantize-bits",
-        type=int,
-        choices=[4, 8],
+        type=parse_quantize_bits_arg,
         default=None,
-        help="Optional MLX quantization bit-width (4 or 8); default BF16",
+        help="Optional MLX quantization mode (none, 4, 8, or mixed); default BF16",
     )
     parser.add_argument(
         "--permutation-average",
