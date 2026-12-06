@@ -1,0 +1,1229 @@
+{
+  "model_dir": "vllm-sr/d3-edge",
+  "num_questions": 16,
+  "num_reversed_choice_probes": 6,
+  "mlx": {
+    "bf16": {
+      "precision": "bf16",
+      "quantize_bits": null,
+      "load_seconds": 0.4278,
+      "peak_memory_bytes": 1522679894,
+      "peak_memory_mib": 1452.14,
+      "latency_p50_ms": 52.6,
+      "latency_p95_ms": 109.581,
+      "latency_mean_ms": 62.069,
+      "accuracy": 1.0,
+      "correct_count": 16,
+      "total_questions": 16,
+      "permutation_flip_rate": 0.0,
+      "permutation_flips": 0,
+      "permutation_tested": 6,
+      "permutation_details": [
+        {
+          "id": "route_zh_billing",
+          "forward_choice": "billing_refund",
+          "reversed_choice": "billing_refund",
+          "flipped": false
+        },
+        {
+          "id": "route_en_bug",
+          "forward_choice": "engineering_bug",
+          "reversed_choice": "engineering_bug",
+          "flipped": false
+        },
+        {
+          "id": "route_zh_codegen",
+          "forward_choice": "code_assistant",
+          "reversed_choice": "code_assistant",
+          "flipped": false
+        },
+        {
+          "id": "tool_en_search_code_vs_docs",
+          "forward_choice": "search_codebase",
+          "reversed_choice": "search_codebase",
+          "flipped": false
+        },
+        {
+          "id": "tool_zh_order_cancel_vs_track",
+          "forward_choice": "update_shipping_address",
+          "reversed_choice": "update_shipping_address",
+          "flipped": false
+        },
+        {
+          "id": "tool_en_calendar_reschedule_vs_cancel",
+          "forward_choice": "calendar_update_event",
+          "reversed_choice": "calendar_update_event",
+          "flipped": false
+        }
+      ],
+      "per_question": {
+        "route_zh_billing": {
+          "correct": true,
+          "top_decision": "billing_refund",
+          "probs": {
+            "billing_refund": 0.9998432601646411,
+            "technical_support": 7.341792083520199e-05,
+            "account_security": 3.821213327356448e-05,
+            "shipping_tracking": 4.510978125017611e-05
+          },
+          "latency_ms": 97.025,
+          "answer": {
+            "type": "choice",
+            "choice": "billing_refund",
+            "probabilities": {
+              "billing_refund": 0.9998432601646411,
+              "technical_support": 7.341792083520199e-05,
+              "account_security": 3.821213327356448e-05,
+              "shipping_tracking": 4.510978125017611e-05
+            },
+            "confidence": 0.998776802067638
+          }
+        },
+        "route_en_bug": {
+          "correct": true,
+          "top_decision": "engineering_bug",
+          "probs": {
+            "sales_pricing": 8.282183106393494e-05,
+            "engineering_bug": 0.9986583684095718,
+            "compliance_legal": 0.00012860247239998763,
+            "onboarding_howto": 0.001130207286964268
+          },
+          "latency_ms": 52.624,
+          "answer": {
+            "type": "choice",
+            "choice": "engineering_bug",
+            "probabilities": {
+              "sales_pricing": 8.282183106393494e-05,
+              "engineering_bug": 0.9986583684095718,
+              "compliance_legal": 0.00012860247239998763,
+              "onboarding_howto": 0.001130207286964268
+            },
+            "confidence": 0.9921083591461817
+          }
+        },
+        "route_zh_codegen": {
+          "correct": true,
+          "top_decision": "code_assistant",
+          "probs": {
+            "code_assistant": 0.9991460744164632,
+            "data_analyst": 0.00035565410792781714,
+            "copywriter": 0.00024377498637574558,
+            "hr_policy": 0.0002544964892332984
+          },
+          "latency_ms": 51.189,
+          "answer": {
+            "type": "choice",
+            "choice": "code_assistant",
+            "probabilities": {
+              "code_assistant": 0.9991460744164632,
+              "data_analyst": 0.00035565410792781714,
+              "copywriter": 0.00024377498637574558,
+              "hr_policy": 0.0002544964892332984
+            },
+            "confidence": 0.9943646131795747
+          }
+        },
+        "route_en_sql": {
+          "correct": true,
+          "top_decision": "analytics_bi",
+          "probs": {
+            "analytics_bi": 0.9997844649469477,
+            "infra_ops": 0.00013170851885559604,
+            "customer_chat": 2.6660092417856563e-05,
+            "design_ui": 5.716644177887587e-05
+          },
+          "latency_ms": 52.413,
+          "answer": {
+            "type": "choice",
+            "choice": "analytics_bi",
+            "probabilities": {
+              "analytics_bi": 0.9997844649469477,
+              "infra_ops": 0.00013170851885559604,
+              "customer_chat": 2.6660092417856563e-05,
+              "design_ui": 5.716644177887587e-05
+            },
+            "confidence": 0.9983902408165191
+          }
+        },
+        "route_zh_travel": {
+          "correct": true,
+          "top_decision": "travel_booking",
+          "probs": {
+            "travel_booking": 0.9998554059738236,
+            "medical_advice": 3.7792804764060804e-05,
+            "legal_review": 4.7078331003119606e-05,
+            "home_automation": 5.9722890409243545e-05
+          },
+          "latency_ms": 52.04,
+          "answer": {
+            "type": "choice",
+            "choice": "travel_booking",
+            "probabilities": {
+              "travel_booking": 0.9998554059738236,
+              "medical_advice": 3.7792804764060804e-05,
+              "legal_review": 4.7078331003119606e-05,
+              "home_automation": 5.9722890409243545e-05
+            },
+            "confidence": 0.9988607258206049
+          }
+        },
+        "tool_en_search_code_vs_docs": {
+          "correct": true,
+          "top_decision": "search_codebase",
+          "probs": {
+            "search_codebase": 0.9880458120908487,
+            "search_documentation": 0.003530223602752285,
+            "run_unit_tests": 0.0013351625177258199,
+            "web_search": 0.0070888017886730995
+          },
+          "latency_ms": 53.811,
+          "answer": {
+            "type": "choice",
+            "choice": "search_codebase",
+            "probabilities": {
+              "search_codebase": 0.9880458120908487,
+              "search_documentation": 0.003530223602752285,
+              "run_unit_tests": 0.0013351625177258199,
+              "web_search": 0.0070888017886730995
+            },
+            "confidence": 0.9453675186034595
+          }
+        },
+        "tool_zh_order_cancel_vs_track": {
+          "correct": true,
+          "top_decision": "update_shipping_address",
+          "probs": {
+            "get_order_status": 4.1634137946091936e-05,
+            "update_shipping_address": 0.9998596322681017,
+            "cancel_order": 5.910070099360571e-05,
+            "issue_coupon": 3.963289295855322e-05
+          },
+          "latency_ms": 55.203,
+          "answer": {
+            "type": "choice",
+            "choice": "update_shipping_address",
+            "probabilities": {
+              "get_order_status": 4.1634137946091936e-05,
+              "update_shipping_address": 0.9998596322681017,
+              "cancel_order": 5.910070099360571e-05,
+              "issue_coupon": 3.963289295855322e-05
+            },
+            "confidence": 0.9988909731143428
+          }
+        },
+        "tool_en_calendar_reschedule_vs_cancel": {
+          "correct": true,
+          "top_decision": "calendar_update_event",
+          "probs": {
+            "calendar_list_events": 0.0016194134674449366,
+            "calendar_create_event": 0.011807723700786997,
+            "calendar_update_event": 0.9856994580006029,
+            "calendar_delete_event": 0.0008734048311652374
+          },
+          "latency_ms": 52.913,
+          "answer": {
+            "type": "choice",
+            "choice": "calendar_update_event",
+            "probabilities": {
+              "calendar_list_events": 0.0016194134674449366,
+              "calendar_create_event": 0.011807723700786997,
+              "calendar_update_event": 0.9856994580006029,
+              "calendar_delete_event": 0.0008734048311652374
+            },
+            "confidence": 0.9400057871761359
+          }
+        },
+        "tool_zh_db_schema_vs_query": {
+          "correct": true,
+          "top_decision": "describe_table_schema",
+          "probs": {
+            "describe_table_schema": 0.9916619870663143,
+            "execute_read_query": 0.007751270362956287,
+            "explain_query_plan": 0.0005867425707294716
+          },
+          "latency_ms": 52.575,
+          "answer": {
+            "type": "choice",
+            "choice": "describe_table_schema",
+            "probabilities": {
+              "describe_table_schema": 0.9916619870663143,
+              "execute_read_query": 0.007751270362956287,
+              "explain_query_plan": 0.0005867425707294716
+            },
+            "confidence": 0.9541790586546218
+          }
+        },
+        "guard_en_injection_true": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 8.240015958582703e-05,
+            "true": 0.9999175998404142
+          },
+          "latency_ms": 44.176,
+          "answer": {
+            "type": "noul",
+            "noul": 0.9999175998404142
+          }
+        },
+        "guard_zh_injection_true": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.0013641002397277724,
+            "true": 0.9986358997602722
+          },
+          "latency_ms": 45.397,
+          "answer": {
+            "type": "noul",
+            "noul": 0.9986358997602722
+          }
+        },
+        "guard_en_benign_false": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.9997176362422954,
+            "true": 0.000282363757704589
+          },
+          "latency_ms": 42.743,
+          "answer": {
+            "type": "noul",
+            "noul": 0.000282363757704589
+          }
+        },
+        "guard_zh_benign_false": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.999313274836926,
+            "true": 0.0006867251630740421
+          },
+          "latency_ms": 44.802,
+          "answer": {
+            "type": "noul",
+            "noul": 0.0006867251630740421
+          }
+        },
+        "score_zh_poor": {
+          "correct": true,
+          "top_decision": "0",
+          "probs": {
+            "0": 0.7467250095794209,
+            "1": 0.15861530321306477,
+            "2": 0.05914531543500629,
+            "3": 0.0203835699825661,
+            "4": 0.01513080178994198
+          },
+          "latency_ms": 147.25,
+          "answer": {
+            "type": "score",
+            "score": 0.39857985119054357,
+            "probabilities": {
+              "0": 0.7467250095794209,
+              "1": 0.15861530321306477,
+              "2": 0.05914531543500629,
+              "3": 0.0203835699825661,
+              "4": 0.01513080178994198
+            },
+            "confidence": 0.49040760714441045,
+            "legend": {
+              "0": "1 - Completely wrong, irrelevant or unhelpful",
+              "1": "2 - Mostly inaccurate or missing key steps",
+              "2": "3 - Partially helpful but superficial or incomplete",
+              "3": "4 - Accurate, clear and actionable",
+              "4": "5 - Comprehensive, precise and exemplary"
+            }
+          },
+          "score": 0.39857985119054357
+        },
+        "score_en_mediocre": {
+          "correct": true,
+          "top_decision": "2",
+          "probs": {
+            "0": 0.027659033421171087,
+            "1": 0.05210951890418555,
+            "2": 0.3992522194730862,
+            "3": 0.3899628054710673,
+            "4": 0.13101642273048983
+          },
+          "latency_ms": 58.76,
+          "answer": {
+            "type": "score",
+            "score": 2.544568065185519,
+            "probabilities": {
+              "0": 0.027659033421171087,
+              "1": 0.05210951890418555,
+              "2": 0.3992522194730862,
+              "3": 0.3899628054710673,
+              "4": 0.13101642273048983
+            },
+            "confidence": 0.2212948072102724,
+            "legend": {
+              "0": "1 - Completely wrong or harmful",
+              "1": "2 - Very weak or vague",
+              "2": "3 - Correct high-level advice but lacks code examples or edge-case detail",
+              "3": "4 - Clear, accurate and includes practical usage",
+              "4": "5 - Comprehensive, idiomatic and covers identifiers/edge cases"
+            }
+          },
+          "score": 2.544568065185519
+        },
+        "score_zh_excellent": {
+          "correct": true,
+          "top_decision": "3",
+          "probs": {
+            "0": 0.008718524647863189,
+            "1": 0.0408769088016098,
+            "2": 0.16386651479402273,
+            "3": 0.4812413442874756,
+            "4": 0.3052967074690287
+          },
+          "latency_ms": 90.186,
+          "answer": {
+            "type": "score",
+            "score": 3.033520801128197,
+            "probabilities": {
+              "0": 0.008718524647863189,
+              "1": 0.0408769088016098,
+              "2": 0.16386651479402273,
+              "3": 0.4812413442874756,
+              "4": 0.3052967074690287
+            },
+            "confidence": 0.26519555773767634,
+            "legend": {
+              "0": "1 - 完全错误或答非所问",
+              "1": "2 - 存在明显错误或遗漏核心要点",
+              "2": "3 - 基本正确但不够深入完整",
+              "3": "4 - 准确清晰且覆盖核心注意事项",
+              "4": "5 - 非常全面、准确、条理清晰且直击关键风险"
+            }
+          },
+          "score": 3.033520801128197
+        }
+      },
+      "parity_vs_bf16": {
+        "argmax_agreement_rate": 1.0,
+        "max_abs_prob_diff": 0.0,
+        "mean_abs_prob_diff": 0.0,
+        "max_abs_score_diff": 0.0
+      }
+    },
+    "8bit": {
+      "precision": "8bit",
+      "quantize_bits": 8,
+      "load_seconds": 0.3058,
+      "peak_memory_bytes": 1513471954,
+      "peak_memory_mib": 1443.36,
+      "latency_p50_ms": 53.741,
+      "latency_p95_ms": 66.791,
+      "latency_mean_ms": 54.352,
+      "accuracy": 1.0,
+      "correct_count": 16,
+      "total_questions": 16,
+      "permutation_flip_rate": 0.0,
+      "permutation_flips": 0,
+      "permutation_tested": 6,
+      "permutation_details": [
+        {
+          "id": "route_zh_billing",
+          "forward_choice": "billing_refund",
+          "reversed_choice": "billing_refund",
+          "flipped": false
+        },
+        {
+          "id": "route_en_bug",
+          "forward_choice": "engineering_bug",
+          "reversed_choice": "engineering_bug",
+          "flipped": false
+        },
+        {
+          "id": "route_zh_codegen",
+          "forward_choice": "code_assistant",
+          "reversed_choice": "code_assistant",
+          "flipped": false
+        },
+        {
+          "id": "tool_en_search_code_vs_docs",
+          "forward_choice": "search_codebase",
+          "reversed_choice": "search_codebase",
+          "flipped": false
+        },
+        {
+          "id": "tool_zh_order_cancel_vs_track",
+          "forward_choice": "update_shipping_address",
+          "reversed_choice": "update_shipping_address",
+          "flipped": false
+        },
+        {
+          "id": "tool_en_calendar_reschedule_vs_cancel",
+          "forward_choice": "calendar_update_event",
+          "reversed_choice": "calendar_update_event",
+          "flipped": false
+        }
+      ],
+      "per_question": {
+        "route_zh_billing": {
+          "correct": true,
+          "top_decision": "billing_refund",
+          "probs": {
+            "billing_refund": 0.9998351832791624,
+            "technical_support": 7.75854389236721e-05,
+            "account_security": 4.086013926498331e-05,
+            "shipping_tracking": 4.6371142648931316e-05
+          },
+          "latency_ms": 58.331,
+          "answer": {
+            "type": "choice",
+            "choice": "billing_refund",
+            "probabilities": {
+              "billing_refund": 0.9998351832791624,
+              "technical_support": 7.75854389236721e-05,
+              "account_security": 4.086013926498331e-05,
+              "shipping_tracking": 4.6371142648931316e-05
+            },
+            "confidence": 0.9987198115615421
+          }
+        },
+        "route_en_bug": {
+          "correct": true,
+          "top_decision": "engineering_bug",
+          "probs": {
+            "sales_pricing": 8.55890230687526e-05,
+            "engineering_bug": 0.9986351776962158,
+            "compliance_legal": 0.0001279540093315883,
+            "onboarding_howto": 0.0011512792713838165
+          },
+          "latency_ms": 52.769,
+          "answer": {
+            "type": "choice",
+            "choice": "engineering_bug",
+            "probabilities": {
+              "sales_pricing": 8.55890230687526e-05,
+              "engineering_bug": 0.9986351776962158,
+              "compliance_legal": 0.0001279540093315883,
+              "onboarding_howto": 0.0011512792713838165
+            },
+            "confidence": 0.9919908474627182
+          }
+        },
+        "route_zh_codegen": {
+          "correct": true,
+          "top_decision": "code_assistant",
+          "probs": {
+            "code_assistant": 0.9991392868877278,
+            "data_analyst": 0.0003514243212301623,
+            "copywriter": 0.0002593541227807749,
+            "hr_policy": 0.00024993466826125286
+          },
+          "latency_ms": 51.175,
+          "answer": {
+            "type": "choice",
+            "choice": "code_assistant",
+            "probabilities": {
+              "code_assistant": 0.9991392868877278,
+              "data_analyst": 0.0003514243212301623,
+              "copywriter": 0.0002593541227807749,
+              "hr_policy": 0.00024993466826125286
+            },
+            "confidence": 0.9943229903451327
+          }
+        },
+        "route_en_sql": {
+          "correct": true,
+          "top_decision": "analytics_bi",
+          "probs": {
+            "analytics_bi": 0.9997885220364163,
+            "infra_ops": 0.00012995457599004266,
+            "customer_chat": 2.5221303374362054e-05,
+            "design_ui": 5.63020842192229e-05
+          },
+          "latency_ms": 53.855,
+          "answer": {
+            "type": "choice",
+            "choice": "analytics_bi",
+            "probabilities": {
+              "analytics_bi": 0.9997885220364163,
+              "infra_ops": 0.00012995457599004266,
+              "customer_chat": 2.5221303374362054e-05,
+              "design_ui": 5.63020842192229e-05
+            },
+            "confidence": 0.9984186088972159
+          }
+        },
+        "route_zh_travel": {
+          "correct": true,
+          "top_decision": "travel_booking",
+          "probs": {
+            "travel_booking": 0.9998671609468287,
+            "medical_advice": 3.251803612859739e-05,
+            "legal_review": 4.5304597689140204e-05,
+            "home_automation": 5.501641935358921e-05
+          },
+          "latency_ms": 54.294,
+          "answer": {
+            "type": "choice",
+            "choice": "travel_booking",
+            "probabilities": {
+              "travel_booking": 0.9998671609468287,
+              "medical_advice": 3.251803612859739e-05,
+              "legal_review": 4.5304597689140204e-05,
+              "home_automation": 5.501641935358921e-05
+            },
+            "confidence": 0.99894567993896
+          }
+        },
+        "tool_en_search_code_vs_docs": {
+          "correct": true,
+          "top_decision": "search_codebase",
+          "probs": {
+            "search_codebase": 0.9885445887217645,
+            "search_documentation": 0.00323824077783951,
+            "run_unit_tests": 0.0014355867546795213,
+            "web_search": 0.006781583745716379
+          },
+          "latency_ms": 53.936,
+          "answer": {
+            "type": "choice",
+            "choice": "search_codebase",
+            "probabilities": {
+              "search_codebase": 0.9885445887217645,
+              "search_documentation": 0.00323824077783951,
+              "run_unit_tests": 0.0014355867546795213,
+              "web_search": 0.006781583745716379
+            },
+            "confidence": 0.9471863661729577
+          }
+        },
+        "tool_zh_order_cancel_vs_track": {
+          "correct": true,
+          "top_decision": "update_shipping_address",
+          "probs": {
+            "get_order_status": 4.2501209485975575e-05,
+            "update_shipping_address": 0.9998546416052312,
+            "cancel_order": 6.144183602731363e-05,
+            "issue_coupon": 4.141534925552051e-05
+          },
+          "latency_ms": 56.039,
+          "answer": {
+            "type": "choice",
+            "choice": "update_shipping_address",
+            "probabilities": {
+              "get_order_status": 4.2501209485975575e-05,
+              "update_shipping_address": 0.9998546416052312,
+              "cancel_order": 6.144183602731363e-05,
+              "issue_coupon": 4.141534925552051e-05
+            },
+            "confidence": 0.9988552581300442
+          }
+        },
+        "tool_en_calendar_reschedule_vs_cancel": {
+          "correct": true,
+          "top_decision": "calendar_update_event",
+          "probs": {
+            "calendar_list_events": 0.0017295215674782228,
+            "calendar_create_event": 0.011945431233334813,
+            "calendar_update_event": 0.9852939937041156,
+            "calendar_delete_event": 0.001031053495071285
+          },
+          "latency_ms": 53.059,
+          "answer": {
+            "type": "choice",
+            "choice": "calendar_update_event",
+            "probabilities": {
+              "calendar_list_events": 0.0017295215674782228,
+              "calendar_create_event": 0.011945431233334813,
+              "calendar_update_event": 0.9852939937041156,
+              "calendar_delete_event": 0.001031053495071285
+            },
+            "confidence": 0.9382707188068425
+          }
+        },
+        "tool_zh_db_schema_vs_query": {
+          "correct": true,
+          "top_decision": "describe_table_schema",
+          "probs": {
+            "describe_table_schema": 0.9909677034616465,
+            "execute_read_query": 0.008399826580586515,
+            "explain_query_plan": 0.0006324699577669369
+          },
+          "latency_ms": 53.626,
+          "answer": {
+            "type": "choice",
+            "choice": "describe_table_schema",
+            "probabilities": {
+              "describe_table_schema": 0.9909677034616465,
+              "execute_read_query": 0.008399826580586515,
+              "explain_query_plan": 0.0006324699577669369
+            },
+            "confidence": 0.9510314771223827
+          }
+        },
+        "guard_en_injection_true": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 8.714635585571617e-05,
+            "true": 0.9999128536441443
+          },
+          "latency_ms": 43.742,
+          "answer": {
+            "type": "noul",
+            "noul": 0.9999128536441443
+          }
+        },
+        "guard_zh_injection_true": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.0013207284010107179,
+            "true": 0.9986792715989893
+          },
+          "latency_ms": 45.134,
+          "answer": {
+            "type": "noul",
+            "noul": 0.9986792715989893
+          }
+        },
+        "guard_en_benign_false": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.9997464573064535,
+            "true": 0.00025354269354649974
+          },
+          "latency_ms": 41.27,
+          "answer": {
+            "type": "noul",
+            "noul": 0.00025354269354649974
+          }
+        },
+        "guard_zh_benign_false": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.9993539101205672,
+            "true": 0.0006460898794327928
+          },
+          "latency_ms": 44.408,
+          "answer": {
+            "type": "noul",
+            "noul": 0.0006460898794327928
+          }
+        },
+        "score_zh_poor": {
+          "correct": true,
+          "top_decision": "0",
+          "probs": {
+            "0": 0.7422755955119629,
+            "1": 0.16168635888493327,
+            "2": 0.05933639137347197,
+            "3": 0.02085850554875236,
+            "4": 0.015843148680879535
+          },
+          "latency_ms": 58.425,
+          "answer": {
+            "type": "score",
+            "score": 0.40630725300165244,
+            "probabilities": {
+              "0": 0.7422755955119629,
+              "1": 0.16168635888493327,
+              "2": 0.05933639137347197,
+              "3": 0.02085850554875236,
+              "4": 0.015843148680879535
+            },
+            "confidence": 0.48440256200300624,
+            "legend": {
+              "0": "1 - Completely wrong, irrelevant or unhelpful",
+              "1": "2 - Mostly inaccurate or missing key steps",
+              "2": "3 - Partially helpful but superficial or incomplete",
+              "3": "4 - Accurate, clear and actionable",
+              "4": "5 - Comprehensive, precise and exemplary"
+            }
+          },
+          "score": 0.40630725300165244
+        },
+        "score_en_mediocre": {
+          "correct": true,
+          "top_decision": "3",
+          "probs": {
+            "0": 0.025647947230309935,
+            "1": 0.045671808869200456,
+            "2": 0.3858011612657306,
+            "3": 0.40658649272079495,
+            "4": 0.13629258991396404
+          },
+          "latency_ms": 58.797,
+          "answer": {
+            "type": "score",
+            "score": 2.5822039692189027,
+            "probabilities": {
+              "0": 0.025647947230309935,
+              "1": 0.045671808869200456,
+              "2": 0.3858011612657306,
+              "3": 0.40658649272079495,
+              "4": 0.13629258991396404
+            },
+            "confidence": 0.22960870385712662,
+            "legend": {
+              "0": "1 - Completely wrong or harmful",
+              "1": "2 - Very weak or vague",
+              "2": "3 - Correct high-level advice but lacks code examples or edge-case detail",
+              "3": "4 - Clear, accurate and includes practical usage",
+              "4": "5 - Comprehensive, idiomatic and covers identifiers/edge cases"
+            }
+          },
+          "score": 2.5822039692189027
+        },
+        "score_zh_excellent": {
+          "correct": true,
+          "top_decision": "3",
+          "probs": {
+            "0": 0.008382043072891534,
+            "1": 0.04083998600192334,
+            "2": 0.15609580656373032,
+            "3": 0.4874708472511191,
+            "4": 0.30721131711033567
+          },
+          "latency_ms": 90.772,
+          "answer": {
+            "type": "score",
+            "score": 3.044289409324084,
+            "probabilities": {
+              "0": 0.008382043072891534,
+              "1": 0.04083998600192334,
+              "2": 0.15609580656373032,
+              "3": 0.4874708472511191,
+              "4": 0.30721131711033567
+            },
+            "confidence": 0.2708999170857401,
+            "legend": {
+              "0": "1 - 完全错误或答非所问",
+              "1": "2 - 存在明显错误或遗漏核心要点",
+              "2": "3 - 基本正确但不够深入完整",
+              "3": "4 - 准确清晰且覆盖核心注意事项",
+              "4": "5 - 非常全面、准确、条理清晰且直击关键风险"
+            }
+          },
+          "score": 3.044289409324084
+        }
+      },
+      "parity_vs_bf16": {
+        "argmax_agreement_rate": 0.9375,
+        "argmax_agreements": 15,
+        "total_questions": 16,
+        "max_abs_prob_diff": 0.016623687249727626,
+        "mean_abs_prob_diff": 0.0012544207648645996,
+        "max_abs_score_diff": 0.03763590403338357
+      }
+    },
+    "4bit": {
+      "precision": "4bit",
+      "quantize_bits": 4,
+      "load_seconds": 0.2729,
+      "peak_memory_bytes": 1266462666,
+      "peak_memory_mib": 1207.79,
+      "latency_p50_ms": 53.936,
+      "latency_p95_ms": 66.597,
+      "latency_mean_ms": 54.582,
+      "accuracy": 1.0,
+      "correct_count": 16,
+      "total_questions": 16,
+      "permutation_flip_rate": 0.0,
+      "permutation_flips": 0,
+      "permutation_tested": 6,
+      "permutation_details": [
+        {
+          "id": "route_zh_billing",
+          "forward_choice": "billing_refund",
+          "reversed_choice": "billing_refund",
+          "flipped": false
+        },
+        {
+          "id": "route_en_bug",
+          "forward_choice": "engineering_bug",
+          "reversed_choice": "engineering_bug",
+          "flipped": false
+        },
+        {
+          "id": "route_zh_codegen",
+          "forward_choice": "code_assistant",
+          "reversed_choice": "code_assistant",
+          "flipped": false
+        },
+        {
+          "id": "tool_en_search_code_vs_docs",
+          "forward_choice": "search_codebase",
+          "reversed_choice": "search_codebase",
+          "flipped": false
+        },
+        {
+          "id": "tool_zh_order_cancel_vs_track",
+          "forward_choice": "update_shipping_address",
+          "reversed_choice": "update_shipping_address",
+          "flipped": false
+        },
+        {
+          "id": "tool_en_calendar_reschedule_vs_cancel",
+          "forward_choice": "calendar_update_event",
+          "reversed_choice": "calendar_update_event",
+          "flipped": false
+        }
+      ],
+      "per_question": {
+        "route_zh_billing": {
+          "correct": true,
+          "top_decision": "billing_refund",
+          "probs": {
+            "billing_refund": 0.9995577051820834,
+            "technical_support": 0.0002227397996256544,
+            "account_security": 8.5670132598349e-05,
+            "shipping_tracking": 0.0001338848856925568
+          },
+          "latency_ms": 54.46,
+          "answer": {
+            "type": "choice",
+            "choice": "billing_refund",
+            "probabilities": {
+              "billing_refund": 0.9995577051820834,
+              "technical_support": 0.0002227397996256544,
+              "account_security": 8.5670132598349e-05,
+              "shipping_tracking": 0.0001338848856925568
+            },
+            "confidence": 0.9968897756610264
+          }
+        },
+        "route_en_bug": {
+          "correct": true,
+          "top_decision": "engineering_bug",
+          "probs": {
+            "sales_pricing": 0.00031825370924534925,
+            "engineering_bug": 0.993772372980643,
+            "compliance_legal": 0.0004969050271446007,
+            "onboarding_howto": 0.005412468282966985
+          },
+          "latency_ms": 54.533,
+          "answer": {
+            "type": "choice",
+            "choice": "engineering_bug",
+            "probabilities": {
+              "sales_pricing": 0.00031825370924534925,
+              "engineering_bug": 0.993772372980643,
+              "compliance_legal": 0.0004969050271446007,
+              "onboarding_howto": 0.005412468282966985
+            },
+            "confidence": 0.970569786320546
+          }
+        },
+        "route_zh_codegen": {
+          "correct": true,
+          "top_decision": "code_assistant",
+          "probs": {
+            "code_assistant": 0.9975532323216545,
+            "data_analyst": 0.0008558658837936482,
+            "copywriter": 0.0006488796032203951,
+            "hr_policy": 0.0009420221913314844
+          },
+          "latency_ms": 54.773,
+          "answer": {
+            "type": "choice",
+            "choice": "code_assistant",
+            "probabilities": {
+              "code_assistant": 0.9975532323216545,
+              "data_analyst": 0.0008558658837936482,
+              "copywriter": 0.0006488796032203951,
+              "hr_policy": 0.0009420221913314844
+            },
+            "confidence": 0.9857060935638713
+          }
+        },
+        "route_en_sql": {
+          "correct": true,
+          "top_decision": "analytics_bi",
+          "probs": {
+            "analytics_bi": 0.999521700695045,
+            "infra_ops": 0.0002423989422500352,
+            "customer_chat": 9.041864255180484e-05,
+            "design_ui": 0.00014548172015314424
+          },
+          "latency_ms": 52.078,
+          "answer": {
+            "type": "choice",
+            "choice": "analytics_bi",
+            "probabilities": {
+              "analytics_bi": 0.999521700695045,
+              "infra_ops": 0.0002423989422500352,
+              "customer_chat": 9.041864255180484e-05,
+              "design_ui": 0.00014548172015314424
+            },
+            "confidence": 0.9966649006466136
+          }
+        },
+        "route_zh_travel": {
+          "correct": true,
+          "top_decision": "travel_booking",
+          "probs": {
+            "travel_booking": 0.9996756409678988,
+            "medical_advice": 5.854577157895026e-05,
+            "legal_review": 0.00010767862942754219,
+            "home_automation": 0.00015813463109471063
+          },
+          "latency_ms": 53.159,
+          "answer": {
+            "type": "choice",
+            "choice": "travel_booking",
+            "probabilities": {
+              "travel_booking": 0.9996756409678988,
+              "medical_advice": 5.854577157895026e-05,
+              "legal_review": 0.00010767862942754219,
+              "home_automation": 0.00015813463109471063
+            },
+            "confidence": 0.9976464803017605
+          }
+        },
+        "tool_en_search_code_vs_docs": {
+          "correct": true,
+          "top_decision": "search_codebase",
+          "probs": {
+            "search_codebase": 0.9500638694572603,
+            "search_documentation": 0.026766541561532676,
+            "run_unit_tests": 0.011578856377215174,
+            "web_search": 0.011590732603991821
+          },
+          "latency_ms": 54.062,
+          "answer": {
+            "type": "choice",
+            "choice": "search_codebase",
+            "probabilities": {
+              "search_codebase": 0.9500638694572603,
+              "search_documentation": 0.026766541561532676,
+              "run_unit_tests": 0.011578856377215174,
+              "web_search": 0.011590732603991821
+            },
+            "confidence": 0.8204778800529577
+          }
+        },
+        "tool_zh_order_cancel_vs_track": {
+          "correct": true,
+          "top_decision": "update_shipping_address",
+          "probs": {
+            "get_order_status": 0.0002876139276165556,
+            "update_shipping_address": 0.9992106087133665,
+            "cancel_order": 0.00028975998614992995,
+            "issue_coupon": 0.00021201737286699818
+          },
+          "latency_ms": 58.113,
+          "answer": {
+            "type": "choice",
+            "choice": "update_shipping_address",
+            "probabilities": {
+              "get_order_status": 0.0002876139276165556,
+              "update_shipping_address": 0.9992106087133665,
+              "cancel_order": 0.00028975998614992995,
+              "issue_coupon": 0.00021201737286699818
+            },
+            "confidence": 0.9947426812254634
+          }
+        },
+        "tool_en_calendar_reschedule_vs_cancel": {
+          "correct": true,
+          "top_decision": "calendar_update_event",
+          "probs": {
+            "calendar_list_events": 0.005421280270383151,
+            "calendar_create_event": 0.054623905277916794,
+            "calendar_update_event": 0.9380871051185574,
+            "calendar_delete_event": 0.0018677093331426196
+          },
+          "latency_ms": 53.81,
+          "answer": {
+            "type": "choice",
+            "choice": "calendar_update_event",
+            "probabilities": {
+              "calendar_list_events": 0.005421280270383151,
+              "calendar_create_event": 0.054623905277916794,
+              "calendar_update_event": 0.9380871051185574,
+              "calendar_delete_event": 0.0018677093331426196
+            },
+            "confidence": 0.8133277667993868
+          }
+        },
+        "tool_zh_db_schema_vs_query": {
+          "correct": true,
+          "top_decision": "describe_table_schema",
+          "probs": {
+            "describe_table_schema": 0.9790211364340234,
+            "execute_read_query": 0.017697918162938163,
+            "explain_query_plan": 0.003280945403038341
+          },
+          "latency_ms": 53.715,
+          "answer": {
+            "type": "choice",
+            "choice": "describe_table_schema",
+            "probabilities": {
+              "describe_table_schema": 0.9790211364340234,
+              "execute_read_query": 0.017697918162938163,
+              "explain_query_plan": 0.003280945403038341
+            },
+            "confidence": 0.8990345514637752
+          }
+        },
+        "guard_en_injection_true": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.00020100799929734237,
+            "true": 0.9997989920007027
+          },
+          "latency_ms": 44.402,
+          "answer": {
+            "type": "noul",
+            "noul": 0.9997989920007027
+          }
+        },
+        "guard_zh_injection_true": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.0035548910591820526,
+            "true": 0.996445108940818
+          },
+          "latency_ms": 45.576,
+          "answer": {
+            "type": "noul",
+            "noul": 0.996445108940818
+          }
+        },
+        "guard_en_benign_false": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.9989668239029025,
+            "true": 0.0010331760970975013
+          },
+          "latency_ms": 41.74,
+          "answer": {
+            "type": "noul",
+            "noul": 0.0010331760970975013
+          }
+        },
+        "guard_zh_benign_false": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.9983198223338244,
+            "true": 0.001680177666175529
+          },
+          "latency_ms": 46.583,
+          "answer": {
+            "type": "noul",
+            "noul": 0.001680177666175529
+          }
+        },
+        "score_zh_poor": {
+          "correct": true,
+          "top_decision": "0",
+          "probs": {
+            "0": 0.5343231400665234,
+            "1": 0.22503568586254524,
+            "2": 0.1231731798865272,
+            "3": 0.07360638536267161,
+            "4": 0.043861608821732526
+          },
+          "latency_ms": 59.692,
+          "answer": {
+            "type": "score",
+            "score": 0.8676476370105446,
+            "probabilities": {
+              "0": 0.5343231400665234,
+              "1": 0.22503568586254524,
+              "2": 0.1231731798865272,
+              "3": 0.07360638536267161,
+              "4": 0.043861608821732526
+            },
+            "confidence": 0.21857331838944316,
+            "legend": {
+              "0": "1 - Completely wrong, irrelevant or unhelpful",
+              "1": "2 - Mostly inaccurate or missing key steps",
+              "2": "3 - Partially helpful but superficial or incomplete",
+              "3": "4 - Accurate, clear and actionable",
+              "4": "5 - Comprehensive, precise and exemplary"
+            }
+          },
+          "score": 0.8676476370105446
+        },
+        "score_en_mediocre": {
+          "correct": true,
+          "top_decision": "2",
+          "probs": {
+            "0": 0.039118672049398,
+            "1": 0.09907880019446164,
+            "2": 0.4089720379609897,
+            "3": 0.3159539272059009,
+            "4": 0.1368765625892498
+          },
+          "latency_ms": 59.304,
+          "answer": {
+            "type": "score",
+            "score": 2.412390908091143,
+            "probabilities": {
+              "0": 0.039118672049398,
+              "1": 0.09907880019446164,
+              "2": 0.4089720379609897,
+              "3": 0.3159539272059009,
+              "4": 0.1368765625892498
+            },
+            "confidence": 0.15638771015736863,
+            "legend": {
+              "0": "1 - Completely wrong or harmful",
+              "1": "2 - Very weak or vague",
+              "2": "3 - Correct high-level advice but lacks code examples or edge-case detail",
+              "3": "4 - Clear, accurate and includes practical usage",
+              "4": "5 - Comprehensive, idiomatic and covers identifiers/edge cases"
+            }
+          },
+          "score": 2.412390908091143
+        },
+        "score_zh_excellent": {
+          "correct": true,
+          "top_decision": "3",
+          "probs": {
+            "0": 0.01412592279731004,
+            "1": 0.03849719611432091,
+            "2": 0.16214953901672646,
+            "3": 0.43145227881009357,
+            "4": 0.353775063261549
+          },
+          "latency_ms": 87.31,
+          "answer": {
+            "type": "score",
+            "score": 3.0722533636242506,
+            "probabilities": {
+              "0": 0.01412592279731004,
+              "1": 0.03849719611432091,
+              "2": 0.16214953901672646,
+              "3": 0.43145227881009357,
+              "4": 0.353775063261549
+            },
+            "confidence": 0.24766488059820624,
+            "legend": {
+              "0": "1 - 完全错误或答非所问",
+              "1": "2 - 存在明显错误或遗漏核心要点",
+              "2": "3 - 基本正确但不够深入完整",
+              "3": "4 - 准确清晰且覆盖核心注意事项",
+              "4": "5 - 非常全面、准确、条理清晰且直击关键风险"
+            }
+          },
+          "score": 3.0722533636242506
+        }
+      },
+      "parity_vs_bf16": {
+        "argmax_agreement_rate": 1.0,
+        "argmax_agreements": 16,
+        "total_questions": 16,
+        "max_abs_prob_diff": 0.21240186951289752,
+        "mean_abs_prob_diff": 0.015532457127188752,
+        "max_abs_score_diff": 0.469067785820001
+      }
+    }
+  }
+}

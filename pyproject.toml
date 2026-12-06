@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "d3-edge-mlx"
+version = "0.1.0"
+description = "Pure MLX port of vllm-sr/d3-edge System One typed-decision runtime (no mlx-vlm dependency)"
+requires-python = ">=3.10"
+dependencies = [
+    "mlx>=0.30.0",
+    "mlx-lm>=0.30.0",
+    "transformers>=5.0.0",
+    "safetensors>=0.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+d3-edge-mlx-server = "d3_edge_mlx.server:main"
+
+[tool.setuptools.packages.find]
+include = ["d3_edge_mlx*"]

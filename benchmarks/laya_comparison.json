@@ -1,0 +1,56 @@
+{
+  "model": "laya-multilingual-mlx (322M FP16)",
+  "load_seconds": 0.787,
+  "active_memory_mib": 614.0,
+  "steady_peak_mib": 792.8,
+  "latency_p50_ms": 8.06,
+  "latency_p95_ms": 130.87,
+  "correct": 13,
+  "total": 16,
+  "accuracy": 0.8125,
+  "flips": 1,
+  "flip_tested": 6,
+  "flip_details": [
+    {
+      "id": "route_zh_billing",
+      "fwd": "billing_refund",
+      "rev": "billing_refund",
+      "flipped": false
+    },
+    {
+      "id": "route_en_bug",
+      "fwd": "engineering_bug",
+      "rev": "engineering_bug",
+      "flipped": false
+    },
+    {
+      "id": "route_zh_codegen",
+      "fwd": "code_assistant",
+      "rev": "code_assistant",
+      "flipped": false
+    },
+    {
+      "id": "tool_en_search_code_vs_docs",
+      "fwd": "search_documentation",
+      "rev": "search_codebase",
+      "flipped": true
+    },
+    {
+      "id": "tool_zh_order_cancel_vs_track",
+      "fwd": "update_shipping_address",
+      "rev": "update_shipping_address",
+      "flipped": false
+    },
+    {
+      "id": "tool_en_calendar_reschedule_vs_cancel",
+      "fwd": "calendar_delete_event",
+      "rev": "calendar_delete_event",
+      "flipped": false
+    }
+  ],
+  "wrong_ids": [
+    "tool_en_search_code_vs_docs",
+    "tool_en_calendar_reschedule_vs_cancel",
+    "guard_zh_benign_false"
+  ]
+}
