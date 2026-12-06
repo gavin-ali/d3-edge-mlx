@@ -21,6 +21,7 @@ dev = [
 
 [project.scripts]
 d3-edge-mlx-server = "d3_edge_mlx.server:main"
+d3-edge-mlx-snake = "d3_edge_mlx.snake:main"
 
 [tool.setuptools.packages.find]
 include = ["d3_edge_mlx*"]
