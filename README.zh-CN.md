@@ -83,6 +83,10 @@
 - **混合精度（`--quantize-bits mixed`，前段 4-bit + 末尾 3 层 `full_attention` 8-bit + FP32 读出头）**：常驻内存 **308.2 MiB**，32 题得分 **28/32（87.5%）**，`max|Δp| = 0.6340`——证明 4-bit 量化漂移主要来自嵌入层与早期 DeltaNet 层，而非最后 3 层 `full_attention`；若下游规则依赖校准后的概率阈值，仍推荐全量 **8-bit（501.4 MiB，`max|Δp| = 0.0167`）**。
 - **温度校准（`--temperature`）**：零额外开销的后处理校准参数（`masked_logits / temperature`）；默认 `T=1.0` 对齐 `cloudflare/clef` 软标签已达到 KL **0.1041** / MAE **0.0452**（网格搜索最优 `T*=1.15` 可微降至 KL **0.1013**）。
 - **多问题同状态打包（Multi-Question Batch Packing）**：同 `state` 下 7 个问题单次前向打包（`phone_type_7q`）平均延迟从串行 **368.1 ms** 降至 **287.0 ms**（**1.28 倍加速**，决策 100% 一致）。
+- **本机 MLX 软标签蒸馏（M3 Max 19 秒训完 → 单模型裸跑 32/32）**：通过 [`scripts/build_distill_dataset.py`](scripts/build_distill_dataset.py) 构造 220 条与 32 题基准 **严格 0 重叠** 的双语样本（180 训练 + 40 留出验证）并用 `cloudflare/clef` 打软标签，再用 [`scripts/train_distill_mlx.py`](scripts/train_distill_mlx.py) 冻结前 9 层、仅在 Apple M3 Max 上微调末 3 层双向全注意力 LoRA（r=8）+ FP32 读出头（5 epochs 共 **19 秒**，无损合并回标准 safetensors）：
+  - **单模型裸跑 BF16 与 8-bit（`501.4 MiB`）**：均达到 **32/32（100.0%）**、倒序翻转 **0/10**、推理延迟 **0 退化**（无需外挂黑名单或升级云端）。
+  - **单模型裸跑 4-bit（`266.1 MiB`）**：从 28/32 提升至 **30/32（93.8%）**，倒序 **0/10**，`max|Δp|` 从 `0.6344` 降至 `0.4109`。
+  - **40 题全新未见过留出验证集（8-bit）**：相对 `cloudflare/clef` 软标签的总体 KL 散度下降 **23.7%**（`0.2294 → 0.1751`），其中 22 题全新 Shell 风控子集 KL 散度暴降 **39.5%**（`0.2774 → 0.1678`）。
 
 **档位选型建议**：
 - **8-bit（推荐主力档）**：`501.4 MiB` 常驻内存，**30/32 (93.8%)**，相对 BF16 `max|Δp| = 0.0167`，适合下游依赖概率阈值与高置信度风控的场景。
