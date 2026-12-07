@@ -131,6 +131,32 @@ class TestSnakeBoardAndCollisions(unittest.TestCase):
         self.assertEqual(len(game.body), prev_len + 1)
         self.assertNotIn(game.food, set(game.body))
 
+    def test_stall_limit_kills_circling_snake(self) -> None:
+        game = snake_mod.SnakeGame(width=4, height=4, seed=7, initial_length=2)
+        game.body = deque([(2, 2), (1, 2)])
+        game.food = (0, 0)
+        # down/right/up/left loops the head around the bottom-right corner
+        # without ever reaching food; the stall limit must end the round.
+        cycle = ["down", "right", "up", "left"]
+        for i in range(game.stall_limit + 1):
+            if not game.alive:
+                break
+            game.step(cycle[i % 4])
+        self.assertFalse(game.alive)
+        self.assertEqual(game.death_reason, "stall")
+        self.assertFalse(game.won)
+
+    def test_stall_counter_resets_on_eat(self) -> None:
+        game = snake_mod.SnakeGame(width=6, height=6, seed=7, initial_length=2)
+        game.body = deque([(2, 2), (1, 2)])
+        game.food = (0, 0)
+        game.step("down")
+        self.assertEqual(game.steps_since_food, 1)
+        game.food = (3, 3)
+        ate = game.step("right")
+        self.assertTrue(ate)
+        self.assertEqual(game.steps_since_food, 0)
+
 
 class TestEncodingAndSafetyLayer(unittest.TestCase):
     def test_encode_state_and_question_fields(self) -> None:
@@ -141,7 +167,7 @@ class TestEncodingAndSafetyLayer(unittest.TestCase):
 
         self.assertIn("Board: 12x12", state_text)
         self.assertIn(f"Head: ({game.head[0]},{game.head[1]})", state_text)
-        self.assertIn("dx=+2 (right), dy=-1 (up)", state_text)
+        self.assertIn("dx=+2, dy=-1", state_text)
         for d in snake_mod.DIRECTIONS:
             self.assertIn(f"- {d}:", state_text)
         self.assertEqual(questions["move"]["type"], "choice")
@@ -192,6 +218,75 @@ class TestEncodingAndSafetyLayer(unittest.TestCase):
         self.assertEqual(decision.proposed, "left")
         self.assertTrue(decision.intervened)
         self.assertEqual(decision.executed, "right")
+
+    def test_safety_layer_penalizes_recently_visited_cells(self) -> None:
+        game = snake_mod.SnakeGame(width=6, height=6, seed=7, initial_length=2)
+        game.body = deque([(2, 2), (2, 1)])
+        game.food = (5, 5)
+        decider = _GreedyMockDecider(force_direction="up")
+        # "up" is an illegal reverse, so the layer picks among safe_dirs;
+        # with (3,2) visited twice recently, the otherwise-favored "right"
+        # is skipped for the less-revisited closer move "down".
+        decision = snake_mod.decide_move(
+            decider,
+            game,
+            safety_layer=True,
+            recent_positions=[(2, 2), (3, 2), (3, 2)],
+        )
+        self.assertTrue(decision.intervened)
+        self.assertEqual(decision.executed, "down")
+
+    def test_single_pass_cell_is_not_penalized(self) -> None:
+        game = snake_mod.SnakeGame(width=6, height=6, seed=7, initial_length=2)
+        game.body = deque([(2, 2), (2, 1)])
+        game.food = (5, 2)
+        decider = _GreedyMockDecider(force_direction="up")
+        # A cell visited only once is not "looping": "right" (the only
+        # closer move here) stays the pick despite being in the trail.
+        decision = snake_mod.decide_move(
+            decider, game, safety_layer=True, recent_positions=[(2, 2), (3, 2)]
+        )
+        self.assertTrue(decision.intervened)
+        self.assertEqual(decision.executed, "right")
+
+    def test_safety_layer_never_skips_safe_adjacent_food(self) -> None:
+        game = snake_mod.SnakeGame(width=6, height=6, seed=7, initial_length=4)
+        game.body = deque([(2, 2), (1, 2), (1, 3), (2, 3)])
+        game.food = (3, 2)
+        analyses = game.analyze_moves()
+        self.assertTrue(analyses["up"].safe)
+        self.assertTrue(analyses["up"].tail_reachable)
+        self.assertTrue(analyses["right"].eats)
+        self.assertTrue(analyses["right"].safe)
+        self.assertTrue(analyses["right"].tail_reachable)
+
+        # Even if the model proposes a safe non-eating move, adjacent safe food
+        # must be taken immediately rather than circling past it.
+        decider = _GreedyMockDecider(force_direction="up")
+        decision = snake_mod.decide_move(decider, game, safety_layer=True)
+        self.assertEqual(decision.proposed, "up")
+        self.assertTrue(decision.intervened)
+        self.assertEqual(decision.executed, "right")
+
+    def test_safety_layer_routes_around_body_to_food(self) -> None:
+        game = snake_mod.SnakeGame(width=7, height=7, seed=7, initial_length=7)
+        # Body forms a vertical barrier along x=3 from y=0..3, so reaching
+        # food at (4, 3) from head (2, 3) requires routing below (3, 3) via down.
+        game.body = deque(
+            [(2, 3), (3, 3), (3, 2), (3, 1), (3, 0), (2, 0), (1, 0)]
+        )
+        game.food = (4, 3)
+        analyses = game.analyze_moves()
+        self.assertTrue(analyses["up"].safe)
+        self.assertTrue(analyses["down"].safe)
+        self.assertEqual(analyses["down"].food_distance, 3)
+        self.assertEqual(analyses["up"].food_distance, 7)
+
+        decider = _GreedyMockDecider(force_direction="up")
+        decision = snake_mod.decide_move(decider, game, safety_layer=True)
+        self.assertEqual(decision.proposed, "up")
+        self.assertTrue(decision.intervened)
+        self.assertEqual(decision.executed, "down")
 
 
 class TestHeadlessAndRendering(unittest.TestCase):

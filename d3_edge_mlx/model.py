@@ -9,10 +9,21 @@ from typing import Any, Optional
 
 import mlx.core as mx
 import mlx.nn as nn
-from mlx_lm.models.qwen3_5.config import TextModelArgs
-from mlx_lm.models.qwen3_5.layers import GatedDeltaNet
-from mlx_lm.models.qwen3_next.layers import Qwen3NextAttention, Qwen3NextMLP
+try:
+    from mlx_lm.layers.recurrent import normalize_qk
+except ImportError:
+    from mlx_lm.models.gated_delta import normalize_qk
+try:
+    from mlx_lm.models.qwen3_5.config import TextModelArgs
+    from mlx_lm.models.qwen3_5.layers import GatedDeltaNet
+except ImportError:
+    from mlx_lm.models.qwen3_5 import GatedDeltaNet, TextModelArgs
+try:
+    from mlx_lm.models.qwen3_next.layers import Qwen3NextAttention, Qwen3NextMLP
+except ImportError:
+    from mlx_lm.models.qwen3_next import Qwen3NextAttention, Qwen3NextMLP
 
+from ._chunked import gated_delta_update_chunked
 from ._quant import normalize_quantize_bits, tail_layer_prefixes
 
 _OFFSET_NORM_SUFFIXES = (
@@ -23,6 +34,59 @@ _OFFSET_NORM_SUFFIXES = (
 )
 
 
+class ChunkedGatedDeltaNet(GatedDeltaNet):
+    """GatedDeltaNet whose cache-free prefill uses the chunked parallel scan.
+
+    ``mlx_lm``'s stock path runs the delta-rule recurrence as a serial
+    one-token-per-step Metal kernel; for this decision model every call is a
+    full prefill (``cache=None``), so :func:`gated_delta_update_chunked`
+    resolves each 64-token block with a triangular solve and passes only the
+    state across blocks. Step-by-step decode calls (``cache`` given) fall back
+    to the parent implementation unchanged.
+    """
+
+    def __call__(
+        self,
+        inputs: mx.array,
+        mask: Optional[mx.array] = None,
+        cache: Optional[Any] = None,
+    ) -> mx.array:
+        if cache is not None:
+            return super().__call__(inputs, mask=mask, cache=cache)
+
+        B, S, _ = inputs.shape
+        qkv = self.in_proj_qkv(inputs)
+        z = self.in_proj_z(inputs).reshape(B, S, self.num_v_heads, self.head_v_dim)
+        b = self.in_proj_b(inputs)
+        a = self.in_proj_a(inputs)
+
+        conv_state = mx.zeros(
+            (B, self.conv_kernel_size - 1, self.conv_dim),
+            dtype=inputs.dtype,
+        )
+        if mask is not None:
+            qkv = mx.where(mask[..., None], qkv, 0)
+        conv_input = mx.concatenate([conv_state, qkv], axis=1)
+        conv_out = nn.silu(self.conv1d(conv_input))
+
+        q, k, v = [
+            t.reshape(B, S, h, d)
+            for t, h, d in zip(
+                mx.split(conv_out, [self.key_dim, 2 * self.key_dim], -1),
+                [self.num_k_heads, self.num_k_heads, self.num_v_heads],
+                [self.head_k_dim, self.head_k_dim, self.head_v_dim],
+            )
+        ]
+
+        q, k = normalize_qk(q, k, inv_scale=self.head_k_dim**-0.5, eps=1e-6)
+        out, _ = gated_delta_update_chunked(
+            q, k, v, a, b, self.A_log, self.dt_bias, None, mask
+        )
+
+        out = self.norm(out, z)
+        return self.out_proj(out.reshape(B, S, -1))
+
+
 class D3DecoderLayer(nn.Module):
     """Single decoder layer instantiated strictly from its explicit ``layer_type``."""
 
@@ -30,7 +94,7 @@ class D3DecoderLayer(nn.Module):
         super().__init__()
         if layer_type == "linear_attention":
             self.is_linear = True
-            self.linear_attn = GatedDeltaNet(args)
+            self.linear_attn = ChunkedGatedDeltaNet(args)
         elif layer_type == "full_attention":
             self.is_linear = False
             self.self_attn = Qwen3NextAttention(args)

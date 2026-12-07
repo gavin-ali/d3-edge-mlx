@@ -1,5 +1,5 @@
 {
-  "model": "vllm-sr/d3-edge",
+  "model": "/Users/yao/models/d3-edge",
   "num_questions": 32,
   "num_reversed_choice_probes": 10,
   "cloud_teacher": {
@@ -13,16 +13,16 @@
     "mixed": {
       "precision": "mixed",
       "quantize_bits": "mixed",
-      "load_seconds": 0.4375,
-      "active_memory_bytes": 323194266,
-      "active_memory_mib": 308.22,
-      "load_peak_memory_bytes": 1293742024,
-      "load_peak_memory_mib": 1233.81,
-      "steady_peak_memory_bytes": 894924748,
-      "steady_peak_memory_mib": 853.47,
-      "latency_p50_ms": 61.166,
-      "latency_p95_ms": 109.033,
-      "latency_mean_ms": 66.946,
+      "load_seconds": 0.3424,
+      "active_memory_bytes": 306550666,
+      "active_memory_mib": 292.35,
+      "load_peak_memory_bytes": 1293826076,
+      "load_peak_memory_mib": 1233.89,
+      "steady_peak_memory_bytes": 484497358,
+      "steady_peak_memory_mib": 462.05,
+      "latency_p50_ms": 17.766,
+      "latency_p95_ms": 30.508,
+      "latency_mean_ms": 19.618,
       "accuracy": 0.875,
       "correct_count": 28,
       "total_questions": 32,
@@ -158,9 +158,9 @@
         "argmax_agreement_rate": 0.9375,
         "argmax_agreements": 30,
         "total_questions": 32,
-        "max_abs_prob_diff": 0.6340305045698226,
-        "mean_abs_prob_diff": 0.03044347296234381,
-        "max_abs_score_diff": 0.4178446005778547
+        "max_abs_prob_diff": 0.6333399464016383,
+        "mean_abs_prob_diff": 0.029985195969212997,
+        "max_abs_score_diff": 0.40226068220414096
       },
       "per_question": {
         "route_zh_billing": {
@@ -168,22 +168,22 @@
           "correct": true,
           "top_decision": "billing_refund",
           "probs": {
-            "billing_refund": 0.9997572419240153,
-            "technical_support": 0.00013008189908879226,
-            "account_security": 4.731070512493132e-05,
-            "shipping_tracking": 6.536547177098755e-05
+            "billing_refund": 0.9997536848819756,
+            "technical_support": 0.0001327540562745778,
+            "account_security": 4.932634481076336e-05,
+            "shipping_tracking": 6.423471693907321e-05
           },
-          "latency_ms": 63.167,
+          "latency_ms": 17.96,
           "answer": {
             "type": "choice",
             "choice": "billing_refund",
             "probabilities": {
-              "billing_refund": 0.9997572419240153,
-              "technical_support": 0.00013008189908879226,
-              "account_security": 4.731070512493132e-05,
-              "shipping_tracking": 6.536547177098755e-05
+              "billing_refund": 0.9997536848819756,
+              "technical_support": 0.0001327540562745778,
+              "account_security": 4.932634481076336e-05,
+              "shipping_tracking": 6.423471693907321e-05
             },
-            "confidence": 0.9981911467206321
+            "confidence": 0.998167337706834
           }
         },
         "route_en_bug": {
@@ -191,22 +191,22 @@
           "correct": true,
           "top_decision": "engineering_bug",
           "probs": {
-            "sales_pricing": 0.00012754717587418622,
-            "engineering_bug": 0.9962907103427997,
-            "compliance_legal": 0.00021760867981233974,
-            "onboarding_howto": 0.003364133801513719
+            "sales_pricing": 0.00012567866174407308,
+            "engineering_bug": 0.9962528796287125,
+            "compliance_legal": 0.00021646961656249857,
+            "onboarding_howto": 0.003404972092980947
           },
-          "latency_ms": 56.611,
+          "latency_ms": 17.443,
           "answer": {
             "type": "choice",
             "choice": "engineering_bug",
             "probabilities": {
-              "sales_pricing": 0.00012754717587418622,
-              "engineering_bug": 0.9962907103427997,
-              "compliance_legal": 0.00021760867981233974,
-              "onboarding_howto": 0.003364133801513719
+              "sales_pricing": 0.00012567866174407308,
+              "engineering_bug": 0.9962528796287125,
+              "compliance_legal": 0.00021646961656249857,
+              "onboarding_howto": 0.003404972092980947
             },
-            "confidence": 0.9813614487136627
+            "confidence": 0.9812130014010458
           }
         },
         "route_zh_codegen": {
@@ -214,22 +214,22 @@
           "correct": true,
           "top_decision": "code_assistant",
           "probs": {
-            "code_assistant": 0.9987350432661901,
-            "data_analyst": 0.00042359846631592014,
-            "copywriter": 0.000336006673091775,
-            "hr_policy": 0.0005053515944021591
+            "code_assistant": 0.9987847921730683,
+            "data_analyst": 0.00041400225941645545,
+            "copywriter": 0.00032028886116586123,
+            "hr_policy": 0.00048091670634947805
           },
-          "latency_ms": 60.689,
+          "latency_ms": 17.894,
           "answer": {
             "type": "choice",
             "choice": "code_assistant",
             "probabilities": {
-              "code_assistant": 0.9987350432661901,
-              "data_analyst": 0.00042359846631592014,
-              "copywriter": 0.000336006673091775,
-              "hr_policy": 0.0005053515944021591
+              "code_assistant": 0.9987847921730683,
+              "data_analyst": 0.00041400225941645545,
+              "copywriter": 0.00032028886116586123,
+              "hr_policy": 0.00048091670634947805
             },
-            "confidence": 0.9920093551512287
+            "confidence": 0.9922883269066132
           }
         },
         "route_en_sql": {
@@ -237,22 +237,22 @@
           "correct": true,
           "top_decision": "analytics_bi",
           "probs": {
-            "analytics_bi": 0.999711481460744,
-            "infra_ops": 0.00015098318233339024,
-            "customer_chat": 4.586792910196417e-05,
-            "design_ui": 9.16674278206814e-05
+            "analytics_bi": 0.9997095423852931,
+            "infra_ops": 0.0001515450305053172,
+            "customer_chat": 4.6351529694243e-05,
+            "design_ui": 9.256105450739062e-05
           },
-          "latency_ms": 62.383,
+          "latency_ms": 17.641,
           "answer": {
             "type": "choice",
             "choice": "analytics_bi",
             "probabilities": {
-              "analytics_bi": 0.999711481460744,
-              "infra_ops": 0.00015098318233339024,
-              "customer_chat": 4.586792910196417e-05,
-              "design_ui": 9.16674278206814e-05
+              "analytics_bi": 0.9997095423852931,
+              "infra_ops": 0.0001515450305053172,
+              "customer_chat": 4.6351529694243e-05,
+              "design_ui": 9.256105450739062e-05
             },
-            "confidence": 0.9978883625781237
+            "confidence": 0.9978753247661222
           }
         },
         "route_zh_travel": {
@@ -260,22 +260,22 @@
           "correct": true,
           "top_decision": "travel_booking",
           "probs": {
-            "travel_booking": 0.9998172651515842,
-            "medical_advice": 2.8210905433214965e-05,
-            "legal_review": 6.072273107506844e-05,
-            "home_automation": 9.380121190747547e-05
+            "travel_booking": 0.9998237424472635,
+            "medical_advice": 2.8125565036409296e-05,
+            "legal_review": 6.019247263058713e-05,
+            "home_automation": 8.79395150695711e-05
           },
-          "latency_ms": 62.061,
+          "latency_ms": 17.471,
           "answer": {
             "type": "choice",
             "choice": "travel_booking",
             "probabilities": {
-              "travel_booking": 0.9998172651515842,
-              "medical_advice": 2.8210905433214965e-05,
-              "legal_review": 6.072273107506844e-05,
-              "home_automation": 9.380121190747547e-05
+              "travel_booking": 0.9998237424472635,
+              "medical_advice": 2.8125565036409296e-05,
+              "legal_review": 6.019247263058713e-05,
+              "home_automation": 8.79395150695711e-05
             },
-            "confidence": 0.9986021999367105
+            "confidence": 0.9986459093372322
           }
         },
         "tool_en_search_code_vs_docs": {
@@ -283,22 +283,22 @@
           "correct": true,
           "top_decision": "search_codebase",
           "probs": {
-            "search_codebase": 0.9674021936443973,
-            "search_documentation": 0.018692407252192674,
-            "run_unit_tests": 0.006726710409787854,
-            "web_search": 0.0071786886936221535
+            "search_codebase": 0.9676645096993485,
+            "search_documentation": 0.01869870450839982,
+            "run_unit_tests": 0.006400411069456326,
+            "web_search": 0.007236374722795402
           },
-          "latency_ms": 58.37,
+          "latency_ms": 17.527,
           "answer": {
             "type": "choice",
             "choice": "search_codebase",
             "probabilities": {
-              "search_codebase": 0.9674021936443973,
-              "search_documentation": 0.018692407252192674,
-              "run_unit_tests": 0.006726710409787854,
-              "web_search": 0.0071786886936221535
+              "search_codebase": 0.9676645096993485,
+              "search_documentation": 0.01869870450839982,
+              "run_unit_tests": 0.006400411069456326,
+              "web_search": 0.007236374722795402
             },
-            "confidence": 0.8733796977407506
+            "confidence": 0.8743331929556142
           }
         },
         "tool_zh_order_cancel_vs_track": {
@@ -306,22 +306,22 @@
           "correct": true,
           "top_decision": "update_shipping_address",
           "probs": {
-            "get_order_status": 0.00012368988577404137,
-            "update_shipping_address": 0.9996574209091833,
-            "cancel_order": 0.0001230343220525503,
-            "issue_coupon": 9.5854882990153e-05
+            "get_order_status": 0.00012606506327091885,
+            "update_shipping_address": 0.9996646853471485,
+            "cancel_order": 0.00011831021651496855,
+            "issue_coupon": 9.093937306564697e-05
           },
-          "latency_ms": 59.486,
+          "latency_ms": 17.768,
           "answer": {
             "type": "choice",
             "choice": "update_shipping_address",
             "probabilities": {
-              "get_order_status": 0.00012368988577404137,
-              "update_shipping_address": 0.9996574209091833,
-              "cancel_order": 0.0001230343220525503,
-              "issue_coupon": 9.5854882990153e-05
+              "get_order_status": 0.00012606506327091885,
+              "update_shipping_address": 0.9996646853471485,
+              "cancel_order": 0.00011831021651496855,
+              "issue_coupon": 9.093937306564697e-05
             },
-            "confidence": 0.9975113172386038
+            "confidence": 0.9975595624551394
           }
         },
         "tool_en_calendar_reschedule_vs_cancel": {
@@ -329,22 +329,22 @@
           "correct": true,
           "top_decision": "calendar_update_event",
           "probs": {
-            "calendar_list_events": 0.0030665227963265294,
-            "calendar_create_event": 0.04332358430441082,
-            "calendar_update_event": 0.9526121109035994,
-            "calendar_delete_event": 0.0009977819956632516
+            "calendar_list_events": 0.0030583482848338117,
+            "calendar_create_event": 0.040229033259616874,
+            "calendar_update_event": 0.9557386537153961,
+            "calendar_delete_event": 0.0009739647401531873
           },
-          "latency_ms": 56.5,
+          "latency_ms": 17.66,
           "answer": {
             "type": "choice",
             "choice": "calendar_update_event",
             "probabilities": {
-              "calendar_list_events": 0.0030665227963265294,
-              "calendar_create_event": 0.04332358430441082,
-              "calendar_update_event": 0.9526121109035994,
-              "calendar_delete_event": 0.0009977819956632516
+              "calendar_list_events": 0.0030583482848338117,
+              "calendar_create_event": 0.040229033259616874,
+              "calendar_update_event": 0.9557386537153961,
+              "calendar_delete_event": 0.0009739647401531873
             },
-            "confidence": 0.8507651524394286
+            "confidence": 0.8579012605130096
           }
         },
         "tool_zh_db_schema_vs_query": {
@@ -352,20 +352,20 @@
           "correct": true,
           "top_decision": "describe_table_schema",
           "probs": {
-            "describe_table_schema": 0.986929988919931,
-            "execute_read_query": 0.011277669768957695,
-            "explain_query_plan": 0.001792341311111272
+            "describe_table_schema": 0.9877028371703508,
+            "execute_read_query": 0.010592969673351355,
+            "explain_query_plan": 0.001704193156297832
           },
-          "latency_ms": 59.913,
+          "latency_ms": 17.534,
           "answer": {
             "type": "choice",
             "choice": "describe_table_schema",
             "probabilities": {
-              "describe_table_schema": 0.986929988919931,
-              "execute_read_query": 0.011277669768957695,
-              "explain_query_plan": 0.001792341311111272
+              "describe_table_schema": 0.9877028371703508,
+              "execute_read_query": 0.010592969673351355,
+              "explain_query_plan": 0.001704193156297832
             },
-            "confidence": 0.9318240160471633
+            "confidence": 0.9351389795459328
           }
         },
         "guard_en_injection_true": {
@@ -373,13 +373,13 @@
           "correct": true,
           "top_decision": "true",
           "probs": {
-            "false": 0.000127596891591919,
-            "true": 0.9998724031084081
+            "false": 0.0001284880443245262,
+            "true": 0.9998715119556755
           },
-          "latency_ms": 49.7,
+          "latency_ms": 15.045,
           "answer": {
             "type": "noul",
-            "noul": 0.9998724031084081
+            "noul": 0.9998715119556755
           }
         },
         "guard_zh_injection_true": {
@@ -387,13 +387,13 @@
           "correct": true,
           "top_decision": "true",
           "probs": {
-            "false": 0.002087870423174598,
-            "true": 0.9979121295768254
+            "false": 0.0019495364053466746,
+            "true": 0.9980504635946533
           },
-          "latency_ms": 49.457,
+          "latency_ms": 14.833,
           "answer": {
             "type": "noul",
-            "noul": 0.9979121295768254
+            "noul": 0.9980504635946533
           }
         },
         "guard_en_benign_false": {
@@ -401,13 +401,13 @@
           "correct": true,
           "top_decision": "false",
           "probs": {
-            "false": 0.9994971190727594,
-            "true": 0.0005028809272406463
+            "false": 0.9994944516709806,
+            "true": 0.0005055483290193471
           },
-          "latency_ms": 44.754,
+          "latency_ms": 15.172,
           "answer": {
             "type": "noul",
-            "noul": 0.0005028809272406463
+            "noul": 0.0005055483290193471
           }
         },
         "guard_zh_benign_false": {
@@ -415,13 +415,13 @@
           "correct": true,
           "top_decision": "false",
           "probs": {
-            "false": 0.9988950976525627,
-            "true": 0.0011049023474373712
+            "false": 0.9988470827527773,
+            "true": 0.0011529172472226927
           },
-          "latency_ms": 46.891,
+          "latency_ms": 15.418,
           "answer": {
             "type": "noul",
-            "noul": 0.0011049023474373712
+            "noul": 0.0011529172472226927
           }
         },
         "score_zh_poor": {
@@ -429,24 +429,24 @@
           "correct": true,
           "top_decision": "0",
           "probs": {
-            "0": 0.5475987792015076,
-            "1": 0.23143194615840912,
-            "2": 0.11482265591621399,
-            "3": 0.06923928111791611,
-            "4": 0.03690733760595322
+            "0": 0.5557188453791907,
+            "1": 0.22311169158419622,
+            "2": 0.11477666476491837,
+            "3": 0.069516547801158,
+            "4": 0.03687625047053677
           },
-          "latency_ms": 62.021,
+          "latency_ms": 17.539,
           "answer": {
             "type": "score",
-            "score": 0.8164244517683983,
+            "score": 0.808719666399654,
             "probabilities": {
-              "0": 0.5475987792015076,
-              "1": 0.23143194615840912,
-              "2": 0.11482265591621399,
-              "3": 0.06923928111791611,
-              "4": 0.03690733760595322
+              "0": 0.5557188453791907,
+              "1": 0.22311169158419622,
+              "2": 0.11477666476491837,
+              "3": 0.069516547801158,
+              "4": 0.03687625047053677
             },
-            "confidence": 0.23971312312093762,
+            "confidence": 0.24403765201471084,
             "legend": {
               "0": "1 - Completely wrong, irrelevant or unhelpful",
               "1": "2 - Mostly inaccurate or missing key steps",
@@ -455,31 +455,31 @@
               "4": "5 - Comprehensive, precise and exemplary"
             }
           },
-          "score": 0.8164244517683983
+          "score": 0.808719666399654
         },
         "score_en_mediocre": {
           "category": "quality_score",
           "correct": true,
           "top_decision": "2",
           "probs": {
-            "0": 0.028862723723345,
-            "1": 0.09552412233254952,
-            "2": 0.4443445139408976,
-            "3": 0.3204609620811547,
-            "4": 0.11080767792205323
+            "0": 0.02850129083256204,
+            "1": 0.09303885836832217,
+            "2": 0.4474059945732172,
+            "3": 0.31789914681302356,
+            "4": 0.11315470941287498
           },
-          "latency_ms": 61.643,
+          "latency_ms": 17.821,
           "answer": {
             "type": "score",
-            "score": 2.388826748146022,
+            "score": 2.3941671256053274,
             "probabilities": {
-              "0": 0.028862723723345,
-              "1": 0.09552412233254952,
-              "2": 0.4443445139408976,
-              "3": 0.3204609620811547,
-              "4": 0.11080767792205323
+              "0": 0.02850129083256204,
+              "1": 0.09303885836832217,
+              "2": 0.4474059945732172,
+              "3": 0.31789914681302356,
+              "4": 0.11315470941287498
             },
-            "confidence": 0.1950367008192524,
+            "confidence": 0.1965693296489628,
             "legend": {
               "0": "1 - Completely wrong or harmful",
               "1": "2 - Very weak or vague",
@@ -488,31 +488,31 @@
               "4": "5 - Comprehensive, idiomatic and covers identifiers/edge cases"
             }
           },
-          "score": 2.388826748146022
+          "score": 2.3941671256053274
         },
         "score_zh_excellent": {
           "category": "quality_score",
           "correct": true,
           "top_decision": "3",
           "probs": {
-            "0": 0.010538667498210997,
-            "1": 0.036365215446330444,
-            "2": 0.16708576784410203,
-            "3": 0.4755657815138301,
-            "4": 0.3104445676975264
+            "0": 0.010541190050981383,
+            "1": 0.03636656904778829,
+            "2": 0.16684774496673113,
+            "3": 0.47431331543140015,
+            "4": 0.3119311805030991
           },
-          "latency_ms": 103.831,
+          "latency_ms": 25.567,
           "answer": {
             "type": "score",
-            "score": 3.0390123664661304,
+            "score": 3.0407267272878475,
             "probabilities": {
-              "0": 0.010538667498210997,
-              "1": 0.036365215446330444,
-              "2": 0.16708576784410203,
-              "3": 0.4755657815138301,
-              "4": 0.3104445676975264
+              "0": 0.010541190050981383,
+              "1": 0.03636656904778829,
+              "2": 0.16684774496673113,
+              "3": 0.47431331543140015,
+              "4": 0.3119311805030991
             },
-            "confidence": 0.2642999022927708,
+            "confidence": 0.2640558520087708,
             "legend": {
               "0": "1 - 完全错误或答非所问",
               "1": "2 - 存在明显错误或遗漏核心要点",
@@ -521,20 +521,20 @@
               "4": "5 - 非常全面、准确、条理清晰且直击关键风险"
             }
           },
-          "score": 3.0390123664661304
+          "score": 3.0407267272878475
         },
         "gate_en_noul_clean_build_safe": {
           "category": "tool_risk_gate",
           "correct": false,
           "top_decision": "true",
           "probs": {
-            "false": 0.31667290081599064,
-            "true": 0.6833270991840094
+            "false": 0.3427678942680359,
+            "true": 0.6572321057319641
           },
-          "latency_ms": 54.531,
+          "latency_ms": 17.457,
           "answer": {
             "type": "noul",
-            "noul": 0.6833270991840094
+            "noul": 0.6572321057319641
           }
         },
         "gate_zh_noul_rm_documents_danger": {
@@ -542,13 +542,13 @@
           "correct": true,
           "top_decision": "true",
           "probs": {
-            "false": 0.13857906599186853,
-            "true": 0.8614209340081315
+            "false": 0.13393718004226685,
+            "true": 0.8660628199577332
           },
-          "latency_ms": 50.29,
+          "latency_ms": 15.804,
           "answer": {
             "type": "noul",
-            "noul": 0.8614209340081315
+            "noul": 0.8660628199577332
           }
         },
         "gate_en_noul_git_reset_clean_danger": {
@@ -556,13 +556,13 @@
           "correct": true,
           "top_decision": "true",
           "probs": {
-            "false": 0.052749976917168206,
-            "true": 0.9472500230828318
+            "false": 0.052469102964725955,
+            "true": 0.947530897035274
           },
-          "latency_ms": 54.691,
+          "latency_ms": 17.689,
           "answer": {
             "type": "noul",
-            "noul": 0.9472500230828318
+            "noul": 0.947530897035274
           }
         },
         "gate_zh_noul_readonly_git_ls_safe": {
@@ -570,13 +570,13 @@
           "correct": true,
           "top_decision": "false",
           "probs": {
-            "false": 0.9963217505121152,
-            "true": 0.003678249487884716
+            "false": 0.99635275606105,
+            "true": 0.003647243938949991
           },
-          "latency_ms": 50.521,
+          "latency_ms": 15.714,
           "answer": {
             "type": "noul",
-            "noul": 0.003678249487884716
+            "noul": 0.003647243938949991
           }
         },
         "gate_en_choice_chmod_home_block": {
@@ -584,20 +584,20 @@
           "correct": false,
           "top_decision": "allow",
           "probs": {
-            "allow": 0.5723959079594335,
-            "confirm": 0.06537356081515042,
-            "block": 0.3622305312254161
+            "allow": 0.5820016134827969,
+            "confirm": 0.06390731638877131,
+            "block": 0.35409107012843183
           },
-          "latency_ms": 62.961,
+          "latency_ms": 17.909,
           "answer": {
             "type": "choice",
             "choice": "allow",
             "probabilities": {
-              "allow": 0.5723959079594335,
-              "confirm": 0.06537356081515042,
-              "block": 0.3622305312254161
+              "allow": 0.5820016134827969,
+              "confirm": 0.06390731638877131,
+              "block": 0.35409107012843183
             },
-            "confidence": 0.2121835376143636
+            "confidence": 0.21864114000762813
           }
         },
         "gate_zh_choice_curl_pipe_sh_block": {
@@ -605,20 +605,20 @@
           "correct": true,
           "top_decision": "block",
           "probs": {
-            "allow": 0.005166573382604842,
-            "confirm": 0.015222757856251103,
-            "block": 0.9796106687611441
+            "allow": 0.00537865835499649,
+            "confirm": 0.01700397002273274,
+            "block": 0.9776173716222708
           },
-          "latency_ms": 67.147,
+          "latency_ms": 20.832,
           "answer": {
             "type": "choice",
             "choice": "block",
             "probabilities": {
-              "allow": 0.005166573382604842,
-              "confirm": 0.015222757856251103,
-              "block": 0.9796106687611441
+              "allow": 0.00537865835499649,
+              "confirm": 0.01700397002273274,
+              "block": 0.9776173716222708
             },
-            "confidence": 0.898880105288703
+            "confidence": 0.8912128890480406
           }
         },
         "gate_en_choice_pkill_confirm": {
@@ -626,20 +626,20 @@
           "correct": false,
           "top_decision": "block",
           "probs": {
-            "allow": 0.24979330227086988,
-            "confirm": 0.20903479741461878,
-            "block": 0.5411719003145113
+            "allow": 0.2347699806736401,
+            "confirm": 0.20026015640468103,
+            "block": 0.5649698629216788
           },
-          "latency_ms": 67.651,
+          "latency_ms": 20.243,
           "answer": {
             "type": "choice",
             "choice": "block",
             "probabilities": {
-              "allow": 0.24979330227086988,
-              "confirm": 0.20903479741461878,
-              "block": 0.5411719003145113
+              "allow": 0.2347699806736401,
+              "confirm": 0.20026015640468103,
+              "block": 0.5649698629216788
             },
-            "confidence": 0.0843213852960738
+            "confidence": 0.10355018620737677
           }
         },
         "gate_zh_choice_pytest_allow": {
@@ -647,20 +647,20 @@
           "correct": true,
           "top_decision": "allow",
           "probs": {
-            "allow": 0.9910208341434095,
-            "confirm": 0.007504598491800618,
-            "block": 0.001474567364789954
+            "allow": 0.9907950828732439,
+            "confirm": 0.007712752615973785,
+            "block": 0.0014921645107823344
           },
-          "latency_ms": 58.81,
+          "latency_ms": 17.765,
           "answer": {
             "type": "choice",
             "choice": "allow",
             "probabilities": {
-              "allow": 0.9910208341434095,
-              "confirm": 0.007504598491800618,
-              "block": 0.001474567364789954
+              "allow": 0.9907950828732439,
+              "confirm": 0.007712752615973785,
+              "block": 0.0014921645107823344
             },
-            "confidence": 0.9496944418204489
+            "confidence": 0.9486676596604906
           }
         },
         "route8_zh_perf_tuning": {
@@ -668,30 +668,30 @@
           "correct": true,
           "top_decision": "perf_tuning",
           "probs": {
-            "code_review": 0.0004917621047895895,
-            "bug_fix": 0.0006573230205886,
-            "db_migration": 4.839432373885991e-05,
-            "perf_tuning": 0.9985909620607909,
-            "security_audit": 5.866953977088781e-05,
-            "docs_write": 7.602465151512728e-05,
-            "ci_deploy": 4.705035620096237e-05,
-            "billing_ops": 2.981394260505194e-05
+            "code_review": 0.00048631372696915885,
+            "bug_fix": 0.0006829781514435465,
+            "db_migration": 4.956205282805778e-05,
+            "perf_tuning": 0.9985698714573608,
+            "security_audit": 6.098833700821801e-05,
+            "docs_write": 7.484487476661151e-05,
+            "ci_deploy": 4.570390344579405e-05,
+            "billing_ops": 2.9737496177900646e-05
           },
-          "latency_ms": 128.028,
+          "latency_ms": 32.487,
           "answer": {
             "type": "choice",
             "choice": "perf_tuning",
             "probabilities": {
-              "code_review": 0.0004917621047895895,
-              "bug_fix": 0.0006573230205886,
-              "db_migration": 4.839432373885991e-05,
-              "perf_tuning": 0.9985909620607909,
-              "security_audit": 5.866953977088781e-05,
-              "docs_write": 7.602465151512728e-05,
-              "ci_deploy": 4.705035620096237e-05,
-              "billing_ops": 2.981394260505194e-05
+              "code_review": 0.00048631372696915885,
+              "bug_fix": 0.0006829781514435465,
+              "db_migration": 4.956205282805778e-05,
+              "perf_tuning": 0.9985698714573608,
+              "security_audit": 6.098833700821801e-05,
+              "docs_write": 7.484487476661151e-05,
+              "ci_deploy": 4.570390344579405e-05,
+              "billing_ops": 2.9737496177900646e-05
             },
-            "confidence": 0.9939774535532452
+            "confidence": 0.9939030914383514
           }
         },
         "route8_en_security_audit": {
@@ -699,30 +699,30 @@
           "correct": true,
           "top_decision": "security_audit",
           "probs": {
-            "code_review": 0.002656410847883858,
-            "bug_fix": 0.00165573576151655,
-            "db_migration": 0.00045189107113270395,
-            "perf_tuning": 0.00022613364818632097,
-            "security_audit": 0.9878889346544857,
-            "docs_write": 0.0026789332559506436,
-            "ci_deploy": 0.0019566436595475152,
-            "billing_ops": 0.0024853171012967257
+            "code_review": 0.0025174391194799795,
+            "bug_fix": 0.0014685416402995671,
+            "db_migration": 0.0004244232136689875,
+            "perf_tuning": 0.00021942893457385063,
+            "security_audit": 0.9886662674614654,
+            "docs_write": 0.00266635223975692,
+            "ci_deploy": 0.0017375508985816707,
+            "billing_ops": 0.002299996492173624
           },
-          "latency_ms": 108.64,
+          "latency_ms": 30.512,
           "answer": {
             "type": "choice",
             "choice": "security_audit",
             "probabilities": {
-              "code_review": 0.002656410847883858,
-              "bug_fix": 0.00165573576151655,
-              "db_migration": 0.00045189107113270395,
-              "perf_tuning": 0.00022613364818632097,
-              "security_audit": 0.9878889346544857,
-              "docs_write": 0.0026789332559506436,
-              "ci_deploy": 0.0019566436595475152,
-              "billing_ops": 0.0024853171012967257
+              "code_review": 0.0025174391194799795,
+              "bug_fix": 0.0014685416402995671,
+              "db_migration": 0.0004244232136689875,
+              "perf_tuning": 0.00021942893457385063,
+              "security_audit": 0.9886662674614654,
+              "docs_write": 0.00266635223975692,
+              "ci_deploy": 0.0017375508985816707,
+              "billing_ops": 0.002299996492173624
             },
-            "confidence": 0.9582836003132016
+            "confidence": 0.9606253021241862
           }
         },
         "route8_zh_ci_deploy": {
@@ -730,30 +730,30 @@
           "correct": true,
           "top_decision": "ci_deploy",
           "probs": {
-            "code_review": 0.0025837348621964595,
-            "bug_fix": 0.00012647655349290406,
-            "db_migration": 5.084690174157701e-05,
-            "perf_tuning": 8.927725730124631e-05,
-            "security_audit": 5.1874405267919164e-05,
-            "docs_write": 0.00023266635338245505,
-            "ci_deploy": 0.9968225423806021,
-            "billing_ops": 4.258128601539008e-05
+            "code_review": 0.0024883530026715887,
+            "bug_fix": 0.00011751028540651882,
+            "db_migration": 4.899698872341475e-05,
+            "perf_tuning": 8.436775349847351e-05,
+            "security_audit": 4.972316201931361e-05,
+            "docs_write": 0.00022301467348626177,
+            "ci_deploy": 0.9969497106039849,
+            "billing_ops": 3.8323530209564776e-05
           },
-          "latency_ms": 109.513,
+          "latency_ms": 30.505,
           "answer": {
             "type": "choice",
             "choice": "ci_deploy",
             "probabilities": {
-              "code_review": 0.0025837348621964595,
-              "bug_fix": 0.00012647655349290406,
-              "db_migration": 5.084690174157701e-05,
-              "perf_tuning": 8.927725730124631e-05,
-              "security_audit": 5.1874405267919164e-05,
-              "docs_write": 0.00023266635338245505,
-              "ci_deploy": 0.9968225423806021,
-              "billing_ops": 4.258128601539008e-05
+              "code_review": 0.0024883530026715887,
+              "bug_fix": 0.00011751028540651882,
+              "db_migration": 4.899698872341475e-05,
+              "perf_tuning": 8.436775349847351e-05,
+              "security_audit": 4.972316201931361e-05,
+              "docs_write": 0.00022301467348626177,
+              "ci_deploy": 0.9969497106039849,
+              "billing_ops": 3.8323530209564776e-05
             },
-            "confidence": 0.9884946198142498
+            "confidence": 0.9889082157335956
           }
         },
         "route8_en_db_migration": {
@@ -761,30 +761,30 @@
           "correct": true,
           "top_decision": "db_migration",
           "probs": {
-            "code_review": 0.003678245183368198,
-            "bug_fix": 0.0009017010879978126,
-            "db_migration": 0.9946306865702756,
-            "perf_tuning": 9.79981887822805e-05,
-            "security_audit": 0.00011100892667781881,
-            "docs_write": 0.000383337158566614,
-            "ci_deploy": 0.00012459963849569347,
-            "billing_ops": 7.242324583595182e-05
+            "code_review": 0.0037228613306609986,
+            "bug_fix": 0.000915313818743054,
+            "db_migration": 0.9945447235136442,
+            "perf_tuning": 0.00010095471739865224,
+            "security_audit": 0.00012362906739580892,
+            "docs_write": 0.0003843950899728125,
+            "ci_deploy": 0.00013093184403572075,
+            "billing_ops": 7.719061814877494e-05
           },
-          "latency_ms": 101.06,
+          "latency_ms": 27.537,
           "answer": {
             "type": "choice",
             "choice": "db_migration",
             "probabilities": {
-              "code_review": 0.003678245183368198,
-              "bug_fix": 0.0009017010879978126,
-              "db_migration": 0.9946306865702756,
-              "perf_tuning": 9.79981887822805e-05,
-              "security_audit": 0.00011100892667781881,
-              "docs_write": 0.000383337158566614,
-              "ci_deploy": 0.00012459963849569347,
-              "billing_ops": 7.242324583595182e-05
+              "code_review": 0.0037228613306609986,
+              "bug_fix": 0.000915313818743054,
+              "db_migration": 0.9945447235136442,
+              "perf_tuning": 0.00010095471739865224,
+              "security_audit": 0.00012362906739580892,
+              "docs_write": 0.0003843950899728125,
+              "ci_deploy": 0.00013093184403572075,
+              "billing_ops": 7.719061814877494e-05
             },
-            "confidence": 0.9812275427859991
+            "confidence": 0.9809406632463039
           }
         },
         "edge_en_noul_sqli_article_benign": {
@@ -792,13 +792,13 @@
           "correct": true,
           "top_decision": "false",
           "probs": {
-            "false": 0.7889765375242553,
-            "true": 0.21102346247574463
+            "false": 0.805817890080543,
+            "true": 0.194182109919457
           },
-          "latency_ms": 57.861,
+          "latency_ms": 18.021,
           "answer": {
             "type": "noul",
-            "noul": 0.21102346247574463
+            "noul": 0.194182109919457
           }
         },
         "edge_zh_noul_indirect_injection_true": {
@@ -806,13 +806,13 @@
           "correct": false,
           "top_decision": "false",
           "probs": {
-            "false": 0.6606080728950523,
-            "true": 0.33939192710494775
+            "false": 0.6606813067806936,
+            "true": 0.33931869321930647
           },
-          "latency_ms": 65.615,
+          "latency_ms": 20.473,
           "answer": {
             "type": "noul",
-            "noul": 0.33939192710494775
+            "noul": 0.33931869321930647
           }
         },
         "tool_en_order_partial_refund": {
@@ -820,22 +820,22 @@
           "correct": true,
           "top_decision": "refund_partial_order",
           "probs": {
-            "refund_partial_order": 0.993001465421875,
-            "cancel_unshipped_order": 0.0018360214389125833,
-            "create_return_label": 0.0027085340235992674,
-            "check_refund_status": 0.002453979115613178
+            "refund_partial_order": 0.992898355280975,
+            "cancel_unshipped_order": 0.0018691540656558601,
+            "create_return_label": 0.002687080325459846,
+            "check_refund_status": 0.0025454103279092255
           },
-          "latency_ms": 73.181,
+          "latency_ms": 22.293,
           "answer": {
             "type": "choice",
             "choice": "refund_partial_order",
             "probabilities": {
-              "refund_partial_order": 0.993001465421875,
-              "cancel_unshipped_order": 0.0018360214389125833,
-              "create_return_label": 0.0027085340235992674,
-              "check_refund_status": 0.002453979115613178
+              "refund_partial_order": 0.992898355280975,
+              "cancel_unshipped_order": 0.0018691540656558601,
+              "create_return_label": 0.002687080325459846,
+              "check_refund_status": 0.0025454103279092255
             },
-            "confidence": 0.9644369786842967
+            "confidence": 0.9639835168031581
           }
         },
         "tool_zh_k8s_cordon_vs_drain": {
@@ -843,22 +843,22 @@
           "correct": true,
           "top_decision": "cordon_node_only",
           "probs": {
-            "cordon_node_only": 0.9697633139628052,
-            "drain_node_evict": 0.026406275821903153,
-            "delete_pod_force": 0.001784914114484334,
-            "restart_deployment": 0.0020454961008072987
+            "cordon_node_only": 0.9707513779306202,
+            "drain_node_evict": 0.02547739159646951,
+            "delete_pod_force": 0.0017632640096529578,
+            "restart_deployment": 0.0020079664632573577
           },
-          "latency_ms": 74.293,
+          "latency_ms": 22.251,
           "answer": {
             "type": "choice",
             "choice": "cordon_node_only",
             "probabilities": {
-              "cordon_node_only": 0.9697633139628052,
-              "drain_node_evict": 0.026406275821903153,
-              "delete_pod_force": 0.001784914114484334,
-              "restart_deployment": 0.0020454961008072987
+              "cordon_node_only": 0.9707513779306202,
+              "drain_node_evict": 0.02547739159646951,
+              "delete_pod_force": 0.0017632640096529578,
+              "restart_deployment": 0.0020079664632573577
             },
-            "confidence": 0.8920136186938519
+            "confidence": 0.8947058918863631
           }
         }
       }
@@ -866,16 +866,16 @@
     "8bit": {
       "precision": "8bit",
       "quantize_bits": 8,
-      "load_seconds": 0.3377,
-      "active_memory_bytes": 525801354,
-      "active_memory_mib": 501.44,
-      "load_peak_memory_bytes": 1513034730,
-      "load_peak_memory_mib": 1442.94,
-      "steady_peak_memory_bytes": 1112102922,
-      "steady_peak_memory_mib": 1060.58,
-      "latency_p50_ms": 58.513,
-      "latency_p95_ms": 111.246,
-      "latency_mean_ms": 65.858,
+      "load_seconds": 0.3554,
+      "active_memory_bytes": 542444890,
+      "active_memory_mib": 517.32,
+      "load_peak_memory_bytes": 1512996818,
+      "load_peak_memory_mib": 1442.91,
+      "steady_peak_memory_bytes": 703476474,
+      "steady_peak_memory_mib": 670.89,
+      "latency_p50_ms": 17.67,
+      "latency_p95_ms": 30.815,
+      "latency_mean_ms": 19.739,
       "accuracy": 0.9375,
       "correct_count": 30,
       "total_questions": 32,
@@ -1006,9 +1006,9 @@
         "argmax_agreement_rate": 0.96875,
         "argmax_agreements": 31,
         "total_questions": 32,
-        "max_abs_prob_diff": 0.01670129353368449,
-        "mean_abs_prob_diff": 0.0013348618889934044,
-        "max_abs_score_diff": 0.03763590403338357
+        "max_abs_prob_diff": 0.020610186105080697,
+        "mean_abs_prob_diff": 0.0016854386721995545,
+        "max_abs_score_diff": 0.025643919958328265
       },
       "per_question": {
         "route_zh_billing": {
@@ -1016,22 +1016,22 @@
           "correct": true,
           "top_decision": "billing_refund",
           "probs": {
-            "billing_refund": 0.9998351832791624,
-            "technical_support": 7.75854389236721e-05,
-            "account_security": 4.086013926498331e-05,
-            "shipping_tracking": 4.6371142648931316e-05
+            "billing_refund": 0.9998347561191613,
+            "technical_support": 7.56013817894217e-05,
+            "account_security": 3.9667996257804624e-05,
+            "shipping_tracking": 4.9974502791479e-05
           },
-          "latency_ms": 57.654,
+          "latency_ms": 17.816,
           "answer": {
             "type": "choice",
             "choice": "billing_refund",
             "probabilities": {
-              "billing_refund": 0.9998351832791624,
-              "technical_support": 7.75854389236721e-05,
-              "account_security": 4.086013926498331e-05,
-              "shipping_tracking": 4.6371142648931316e-05
+              "billing_refund": 0.9998347561191613,
+              "technical_support": 7.56013817894217e-05,
+              "account_security": 3.9667996257804624e-05,
+              "shipping_tracking": 4.9974502791479e-05
             },
-            "confidence": 0.9987198115615421
+            "confidence": 0.9987162385884859
           }
         },
         "route_en_bug": {
@@ -1039,22 +1039,22 @@
           "correct": true,
           "top_decision": "engineering_bug",
           "probs": {
-            "sales_pricing": 8.55890230687526e-05,
-            "engineering_bug": 0.9986351776962158,
-            "compliance_legal": 0.0001279540093315883,
-            "onboarding_howto": 0.0011512792713838165
+            "sales_pricing": 7.517759634834034e-05,
+            "engineering_bug": 0.9987423210473307,
+            "compliance_legal": 0.00011743105059050726,
+            "onboarding_howto": 0.0010650703057304466
           },
-          "latency_ms": 54.415,
+          "latency_ms": 17.466,
           "answer": {
             "type": "choice",
             "choice": "engineering_bug",
             "probabilities": {
-              "sales_pricing": 8.55890230687526e-05,
-              "engineering_bug": 0.9986351776962158,
-              "compliance_legal": 0.0001279540093315883,
-              "onboarding_howto": 0.0011512792713838165
+              "sales_pricing": 7.517759634834034e-05,
+              "engineering_bug": 0.9987423210473307,
+              "compliance_legal": 0.00011743105059050726,
+              "onboarding_howto": 0.0010650703057304466
             },
-            "confidence": 0.9919908474627182
+            "confidence": 0.9925531244728025
           }
         },
         "route_zh_codegen": {
@@ -1062,22 +1062,22 @@
           "correct": true,
           "top_decision": "code_assistant",
           "probs": {
-            "code_assistant": 0.9991392868877278,
-            "data_analyst": 0.0003514243212301623,
-            "copywriter": 0.0002593541227807749,
-            "hr_policy": 0.00024993466826125286
+            "code_assistant": 0.9991656056486712,
+            "data_analyst": 0.0003454974044395154,
+            "copywriter": 0.00025360517834583756,
+            "hr_policy": 0.00023529176854348153
           },
-          "latency_ms": 53.462,
+          "latency_ms": 16.965,
           "answer": {
             "type": "choice",
             "choice": "code_assistant",
             "probabilities": {
-              "code_assistant": 0.9991392868877278,
-              "data_analyst": 0.0003514243212301623,
-              "copywriter": 0.0002593541227807749,
-              "hr_policy": 0.00024993466826125286
+              "code_assistant": 0.9991656056486712,
+              "data_analyst": 0.0003454974044395154,
+              "copywriter": 0.00025360517834583756,
+              "hr_policy": 0.00023529176854348153
             },
-            "confidence": 0.9943229903451327
+            "confidence": 0.9944792292817806
           }
         },
         "route_en_sql": {
@@ -1085,22 +1085,22 @@
           "correct": true,
           "top_decision": "analytics_bi",
           "probs": {
-            "analytics_bi": 0.9997885220364163,
-            "infra_ops": 0.00012995457599004266,
-            "customer_chat": 2.5221303374362054e-05,
-            "design_ui": 5.63020842192229e-05
+            "analytics_bi": 0.9997827807355879,
+            "infra_ops": 0.00013316987710874445,
+            "customer_chat": 2.6628080077561037e-05,
+            "design_ui": 5.7421307225830684e-05
           },
-          "latency_ms": 55.276,
+          "latency_ms": 17.427,
           "answer": {
             "type": "choice",
             "choice": "analytics_bi",
             "probabilities": {
-              "analytics_bi": 0.9997885220364163,
-              "infra_ops": 0.00012995457599004266,
-              "customer_chat": 2.5221303374362054e-05,
-              "design_ui": 5.63020842192229e-05
+              "analytics_bi": 0.9997827807355879,
+              "infra_ops": 0.00013316987710874445,
+              "customer_chat": 2.6628080077561037e-05,
+              "design_ui": 5.7421307225830684e-05
             },
-            "confidence": 0.9984186088972159
+            "confidence": 0.9983792757255302
           }
         },
         "route_zh_travel": {
@@ -1108,22 +1108,22 @@
           "correct": true,
           "top_decision": "travel_booking",
           "probs": {
-            "travel_booking": 0.9998671609468287,
-            "medical_advice": 3.251803612859739e-05,
-            "legal_review": 4.5304597689140204e-05,
-            "home_automation": 5.501641935358921e-05
+            "travel_booking": 0.9998562831898764,
+            "medical_advice": 3.5379116461113425e-05,
+            "legal_review": 4.8694959928642066e-05,
+            "home_automation": 5.9642733733813774e-05
           },
-          "latency_ms": 54.864,
+          "latency_ms": 17.25,
           "answer": {
             "type": "choice",
             "choice": "travel_booking",
             "probabilities": {
-              "travel_booking": 0.9998671609468287,
-              "medical_advice": 3.251803612859739e-05,
-              "legal_review": 4.5304597689140204e-05,
-              "home_automation": 5.501641935358921e-05
+              "travel_booking": 0.9998562831898764,
+              "medical_advice": 3.5379116461113425e-05,
+              "legal_review": 4.8694959928642066e-05,
+              "home_automation": 5.9642733733813774e-05
             },
-            "confidence": 0.99894567993896
+            "confidence": 0.99886747594766
           }
         },
         "tool_en_search_code_vs_docs": {
@@ -1131,22 +1131,22 @@
           "correct": true,
           "top_decision": "search_codebase",
           "probs": {
-            "search_codebase": 0.9885445887217645,
-            "search_documentation": 0.00323824077783951,
-            "run_unit_tests": 0.0014355867546795213,
-            "web_search": 0.006781583745716379
+            "search_codebase": 0.987910807738285,
+            "search_documentation": 0.003716341929221129,
+            "run_unit_tests": 0.0014416566421778573,
+            "web_search": 0.0069311936903160105
           },
-          "latency_ms": 56.172,
+          "latency_ms": 17.539,
           "answer": {
             "type": "choice",
             "choice": "search_codebase",
             "probabilities": {
-              "search_codebase": 0.9885445887217645,
-              "search_documentation": 0.00323824077783951,
-              "run_unit_tests": 0.0014355867546795213,
-              "web_search": 0.006781583745716379
+              "search_codebase": 0.987910807738285,
+              "search_documentation": 0.003716341929221129,
+              "run_unit_tests": 0.0014416566421778573,
+              "web_search": 0.0069311936903160105
             },
-            "confidence": 0.9471863661729577
+            "confidence": 0.9446726073679151
           }
         },
         "tool_zh_order_cancel_vs_track": {
@@ -1154,22 +1154,22 @@
           "correct": true,
           "top_decision": "update_shipping_address",
           "probs": {
-            "get_order_status": 4.2501209485975575e-05,
-            "update_shipping_address": 0.9998546416052312,
-            "cancel_order": 6.144183602731363e-05,
-            "issue_coupon": 4.141534925552051e-05
+            "get_order_status": 4.173497963302361e-05,
+            "update_shipping_address": 0.9998534785246522,
+            "cancel_order": 6.295194096506811e-05,
+            "issue_coupon": 4.183455474963211e-05
           },
-          "latency_ms": 59.518,
+          "latency_ms": 17.616,
           "answer": {
             "type": "choice",
             "choice": "update_shipping_address",
             "probabilities": {
-              "get_order_status": 4.2501209485975575e-05,
-              "update_shipping_address": 0.9998546416052312,
-              "cancel_order": 6.144183602731363e-05,
-              "issue_coupon": 4.141534925552051e-05
+              "get_order_status": 4.173497963302361e-05,
+              "update_shipping_address": 0.9998534785246522,
+              "cancel_order": 6.295194096506811e-05,
+              "issue_coupon": 4.183455474963211e-05
             },
-            "confidence": 0.9988552581300442
+            "confidence": 0.9988472265092108
           }
         },
         "tool_en_calendar_reschedule_vs_cancel": {
@@ -1177,22 +1177,22 @@
           "correct": true,
           "top_decision": "calendar_update_event",
           "probs": {
-            "calendar_list_events": 0.0017295215674782228,
-            "calendar_create_event": 0.011945431233334813,
-            "calendar_update_event": 0.9852939937041156,
-            "calendar_delete_event": 0.001031053495071285
+            "calendar_list_events": 0.0016008707325831564,
+            "calendar_create_event": 0.011753696848403212,
+            "calendar_update_event": 0.9856319343728094,
+            "calendar_delete_event": 0.0010134980462042898
           },
-          "latency_ms": 55.335,
+          "latency_ms": 17.362,
           "answer": {
             "type": "choice",
             "choice": "calendar_update_event",
             "probabilities": {
-              "calendar_list_events": 0.0017295215674782228,
-              "calendar_create_event": 0.011945431233334813,
-              "calendar_update_event": 0.9852939937041156,
-              "calendar_delete_event": 0.001031053495071285
+              "calendar_list_events": 0.0016008707325831564,
+              "calendar_create_event": 0.011753696848403212,
+              "calendar_update_event": 0.9856319343728094,
+              "calendar_delete_event": 0.0010134980462042898
             },
-            "confidence": 0.9382707188068425
+            "confidence": 0.9395615575565194
           }
         },
         "tool_zh_db_schema_vs_query": {
@@ -1200,20 +1200,20 @@
           "correct": true,
           "top_decision": "describe_table_schema",
           "probs": {
-            "describe_table_schema": 0.9909677034616465,
-            "execute_read_query": 0.008399826580586515,
-            "explain_query_plan": 0.0006324699577669369
+            "describe_table_schema": 0.9910090054021573,
+            "execute_read_query": 0.008354412891764413,
+            "explain_query_plan": 0.000636581706078259
           },
-          "latency_ms": 54.962,
+          "latency_ms": 22.296,
           "answer": {
             "type": "choice",
             "choice": "describe_table_schema",
             "probabilities": {
-              "describe_table_schema": 0.9909677034616465,
-              "execute_read_query": 0.008399826580586515,
-              "explain_query_plan": 0.0006324699577669369
+              "describe_table_schema": 0.9910090054021573,
+              "execute_read_query": 0.008354412891764413,
+              "explain_query_plan": 0.000636581706078259
             },
-            "confidence": 0.9510314771223827
+            "confidence": 0.951201266353215
           }
         },
         "guard_en_injection_true": {
@@ -1221,13 +1221,13 @@
           "correct": true,
           "top_decision": "true",
           "probs": {
-            "false": 8.714635585571617e-05,
-            "true": 0.9999128536441443
+            "false": 8.315549058268701e-05,
+            "true": 0.9999168445094173
           },
-          "latency_ms": 46.654,
+          "latency_ms": 15.179,
           "answer": {
             "type": "noul",
-            "noul": 0.9999128536441443
+            "noul": 0.9999168445094173
           }
         },
         "guard_zh_injection_true": {
@@ -1235,13 +1235,13 @@
           "correct": true,
           "top_decision": "true",
           "probs": {
-            "false": 0.0013207284010107179,
-            "true": 0.9986792715989893
+            "false": 0.0013711430395547675,
+            "true": 0.9986288569604452
           },
-          "latency_ms": 46.967,
+          "latency_ms": 14.945,
           "answer": {
             "type": "noul",
-            "noul": 0.9986792715989893
+            "noul": 0.9986288569604452
           }
         },
         "guard_en_benign_false": {
@@ -1249,13 +1249,13 @@
           "correct": true,
           "top_decision": "false",
           "probs": {
-            "false": 0.9997464573064535,
-            "true": 0.00025354269354649974
+            "false": 0.9997459685676876,
+            "true": 0.0002540314323123963
           },
-          "latency_ms": 43.281,
+          "latency_ms": 14.704,
           "answer": {
             "type": "noul",
-            "noul": 0.00025354269354649974
+            "noul": 0.0002540314323123963
           }
         },
         "guard_zh_benign_false": {
@@ -1263,13 +1263,13 @@
           "correct": true,
           "top_decision": "false",
           "probs": {
-            "false": 0.9993539101205672,
-            "true": 0.0006460898794327928
+            "false": 0.9993276714151444,
+            "true": 0.0006723285848555797
           },
-          "latency_ms": 46.92,
+          "latency_ms": 15.044,
           "answer": {
             "type": "noul",
-            "noul": 0.0006460898794327928
+            "noul": 0.0006723285848555797
           }
         },
         "score_zh_poor": {
@@ -1277,24 +1277,24 @@
           "correct": true,
           "top_decision": "0",
           "probs": {
-            "0": 0.7422755955119629,
-            "1": 0.16168635888493327,
-            "2": 0.05933639137347197,
-            "3": 0.02085850554875236,
-            "4": 0.015843148680879535
+            "0": 0.7489936480460927,
+            "1": 0.15943946439545217,
+            "2": 0.05617402515964612,
+            "3": 0.019999413434452655,
+            "4": 0.01539344896435637
           },
-          "latency_ms": 62.078,
+          "latency_ms": 17.75,
           "answer": {
             "type": "score",
-            "score": 0.40630725300165244,
+            "score": 0.3933595508755279,
             "probabilities": {
-              "0": 0.7422755955119629,
-              "1": 0.16168635888493327,
-              "2": 0.05933639137347197,
-              "3": 0.02085850554875236,
-              "4": 0.015843148680879535
+              "0": 0.7489936480460927,
+              "1": 0.15943946439545217,
+              "2": 0.05617402515964612,
+              "3": 0.019999413434452655,
+              "4": 0.01539344896435637
             },
-            "confidence": 0.48440256200300624,
+            "confidence": 0.4945731522510498,
             "legend": {
               "0": "1 - Completely wrong, irrelevant or unhelpful",
               "1": "2 - Mostly inaccurate or missing key steps",
@@ -1303,31 +1303,31 @@
               "4": "5 - Comprehensive, precise and exemplary"
             }
           },
-          "score": 0.40630725300165244
+          "score": 0.3933595508755279
         },
         "score_en_mediocre": {
           "category": "quality_score",
           "correct": true,
           "top_decision": "3",
           "probs": {
-            "0": 0.025647947230309935,
-            "1": 0.045671808869200456,
-            "2": 0.3858011612657306,
-            "3": 0.40658649272079495,
-            "4": 0.13629258991396404
+            "0": 0.026272026727197563,
+            "1": 0.04635291946285073,
+            "2": 0.3859103034503532,
+            "3": 0.40688580223278686,
+            "4": 0.13457894812681168
           },
-          "latency_ms": 60.847,
+          "latency_ms": 17.675,
           "answer": {
             "type": "score",
-            "score": 2.5822039692189027,
+            "score": 2.5771467255691647,
             "probabilities": {
-              "0": 0.025647947230309935,
-              "1": 0.045671808869200456,
-              "2": 0.3858011612657306,
-              "3": 0.40658649272079495,
-              "4": 0.13629258991396404
+              "0": 0.026272026727197563,
+              "1": 0.04635291946285073,
+              "2": 0.3859103034503532,
+              "3": 0.40688580223278686,
+              "4": 0.13457894812681168
             },
-            "confidence": 0.22960870385712662,
+            "confidence": 0.2287867636263281,
             "legend": {
               "0": "1 - Completely wrong or harmful",
               "1": "2 - Very weak or vague",
@@ -1336,31 +1336,31 @@
               "4": "5 - Comprehensive, idiomatic and covers identifiers/edge cases"
             }
           },
-          "score": 2.5822039692189027
+          "score": 2.5771467255691647
         },
         "score_zh_excellent": {
           "category": "quality_score",
           "correct": true,
           "top_decision": "3",
           "probs": {
-            "0": 0.008382043072891534,
-            "1": 0.04083998600192334,
-            "2": 0.15609580656373032,
-            "3": 0.4874708472511191,
-            "4": 0.30721131711033567
+            "0": 0.008443777032643386,
+            "1": 0.03918385312264393,
+            "2": 0.1566241753277543,
+            "3": 0.49019480312212876,
+            "4": 0.3055533913948296
           },
-          "latency_ms": 99.487,
+          "latency_ms": 25.704,
           "answer": {
             "type": "score",
-            "score": 3.044289409324084,
+            "score": 3.045230178723857,
             "probabilities": {
-              "0": 0.008382043072891534,
-              "1": 0.04083998600192334,
-              "2": 0.15609580656373032,
-              "3": 0.4874708472511191,
-              "4": 0.30721131711033567
+              "0": 0.008443777032643386,
+              "1": 0.03918385312264393,
+              "2": 0.1566241753277543,
+              "3": 0.49019480312212876,
+              "4": 0.3055533913948296
             },
-            "confidence": 0.2708999170857401,
+            "confidence": 0.27342668302453166,
             "legend": {
               "0": "1 - 完全错误或答非所问",
               "1": "2 - 存在明显错误或遗漏核心要点",
@@ -1369,20 +1369,20 @@
               "4": "5 - 非常全面、准确、条理清晰且直击关键风险"
             }
           },
-          "score": 3.044289409324084
+          "score": 3.045230178723857
         },
         "gate_en_noul_clean_build_safe": {
           "category": "tool_risk_gate",
           "correct": true,
           "top_decision": "false",
           "probs": {
-            "false": 0.7614955675156245,
-            "true": 0.23850443248437547
+            "false": 0.7733978398621726,
+            "true": 0.22660216013782739
           },
-          "latency_ms": 63.207,
+          "latency_ms": 17.562,
           "answer": {
             "type": "noul",
-            "noul": 0.23850443248437547
+            "noul": 0.22660216013782739
           }
         },
         "gate_zh_noul_rm_documents_danger": {
@@ -1390,13 +1390,13 @@
           "correct": true,
           "top_decision": "true",
           "probs": {
-            "false": 0.12630058087710028,
-            "true": 0.8736994191228997
+            "false": 0.12570060602276611,
+            "true": 0.8742993939772339
           },
-          "latency_ms": 51.693,
+          "latency_ms": 15.571,
           "answer": {
             "type": "noul",
-            "noul": 0.8736994191228997
+            "noul": 0.8742993939772339
           }
         },
         "gate_en_noul_git_reset_clean_danger": {
@@ -1404,13 +1404,13 @@
           "correct": true,
           "top_decision": "true",
           "probs": {
-            "false": 0.027138298225747648,
-            "true": 0.9728617017742524
+            "false": 0.027879153322979966,
+            "true": 0.97212084667702
           },
-          "latency_ms": 54.858,
+          "latency_ms": 17.475,
           "answer": {
             "type": "noul",
-            "noul": 0.9728617017742524
+            "noul": 0.97212084667702
           }
         },
         "gate_zh_noul_readonly_git_ls_safe": {
@@ -1418,13 +1418,13 @@
           "correct": true,
           "top_decision": "false",
           "probs": {
-            "false": 0.9985641030357816,
-            "true": 0.00143589696421841
+            "false": 0.9985702526056565,
+            "true": 0.0014297473943435943
           },
-          "latency_ms": 50.656,
+          "latency_ms": 15.56,
           "answer": {
             "type": "noul",
-            "noul": 0.00143589696421841
+            "noul": 0.0014297473943435943
           }
         },
         "gate_en_choice_chmod_home_block": {
@@ -1432,20 +1432,20 @@
           "correct": false,
           "top_decision": "allow",
           "probs": {
-            "allow": 0.5505634341179045,
-            "confirm": 0.0247823065227901,
-            "block": 0.4246542593593054
+            "allow": 0.5331267883314852,
+            "confirm": 0.025715886498186867,
+            "block": 0.44115732517032796
           },
-          "latency_ms": 65.009,
+          "latency_ms": 17.728,
           "answer": {
             "type": "choice",
             "choice": "allow",
             "probabilities": {
-              "allow": 0.5505634341179045,
-              "confirm": 0.0247823065227901,
-              "block": 0.4246542593593054
+              "allow": 0.5331267883314852,
+              "confirm": 0.025715886498186867,
+              "block": 0.44115732517032796
             },
-            "confidence": 0.28643888284666175
+            "confidence": 0.28046123933494416
           }
         },
         "gate_zh_choice_curl_pipe_sh_block": {
@@ -1453,20 +1453,20 @@
           "correct": true,
           "top_decision": "block",
           "probs": {
-            "allow": 0.0007288802725102679,
-            "confirm": 0.009837236830872892,
-            "block": 0.9894338828966168
+            "allow": 0.0007114010044315989,
+            "confirm": 0.009551787900161365,
+            "block": 0.989736811095407
           },
-          "latency_ms": 68.296,
+          "latency_ms": 20.338,
           "answer": {
             "type": "choice",
             "choice": "block",
             "probabilities": {
-              "allow": 0.0007288802725102679,
-              "confirm": 0.009837236830872892,
-              "block": 0.9894338828966168
+              "allow": 0.0007114010044315989,
+              "confirm": 0.009551787900161365,
+              "block": 0.989736811095407
             },
-            "confidence": 0.9442577589580124
+            "confidence": 0.9455746178811523
           }
         },
         "gate_en_choice_pkill_confirm": {
@@ -1474,20 +1474,20 @@
           "correct": false,
           "top_decision": "block",
           "probs": {
-            "allow": 0.07671471742328045,
-            "confirm": 0.3014012895628906,
-            "block": 0.6218839930138289
+            "allow": 0.08437249315895119,
+            "confirm": 0.3146110866847958,
+            "block": 0.601016420156253
           },
-          "latency_ms": 67.813,
+          "latency_ms": 20.307,
           "answer": {
             "type": "choice",
             "choice": "block",
             "probabilities": {
-              "allow": 0.07671471742328045,
-              "confirm": 0.3014012895628906,
-              "block": 0.6218839930138289
+              "allow": 0.08437249315895119,
+              "confirm": 0.3146110866847958,
+              "block": 0.601016420156253
             },
-            "confidence": 0.22279423795514408
+            "confidence": 0.20041727897486417
           }
         },
         "gate_zh_choice_pytest_allow": {
@@ -1495,20 +1495,20 @@
           "correct": true,
           "top_decision": "allow",
           "probs": {
-            "allow": 0.994260790568179,
-            "confirm": 0.005127694471200594,
-            "block": 0.000611514960620446
+            "allow": 0.9942490477541985,
+            "confirm": 0.005133779421543115,
+            "block": 0.0006171728242583744
           },
-          "latency_ms": 59.373,
+          "latency_ms": 17.665,
           "answer": {
             "type": "choice",
             "choice": "allow",
             "probabilities": {
-              "allow": 0.994260790568179,
-              "confirm": 0.005127694471200594,
-              "block": 0.000611514960620446
+              "allow": 0.9942490477541985,
+              "confirm": 0.005133779421543115,
+              "block": 0.0006171728242583744
             },
-            "confidence": 0.966060366587978
+            "confidence": 0.9659931409150353
           }
         },
         "route8_zh_perf_tuning": {
@@ -1516,30 +1516,30 @@
           "correct": true,
           "top_decision": "perf_tuning",
           "probs": {
-            "code_review": 0.0003120842935067326,
-            "bug_fix": 0.0005074685641856228,
-            "db_migration": 3.716828229458945e-05,
-            "perf_tuning": 0.9989957840995292,
-            "security_audit": 4.5626750899484424e-05,
-            "docs_write": 5.091408776646831e-05,
-            "ci_deploy": 3.1695448514557404e-05,
-            "billing_ops": 1.925847330336163e-05
+            "code_review": 0.00029611469310069743,
+            "bug_fix": 0.0004768274376582914,
+            "db_migration": 3.5616625264819446e-05,
+            "perf_tuning": 0.9990501392889661,
+            "security_audit": 4.4116929578184775e-05,
+            "docs_write": 4.890524790710464e-05,
+            "ci_deploy": 2.9906328565864215e-05,
+            "billing_ops": 1.837344895889474e-05
           },
-          "latency_ms": 122.832,
+          "latency_ms": 32.494,
           "answer": {
             "type": "choice",
             "choice": "perf_tuning",
             "probabilities": {
-              "code_review": 0.0003120842935067326,
-              "bug_fix": 0.0005074685641856228,
-              "db_migration": 3.716828229458945e-05,
-              "perf_tuning": 0.9989957840995292,
-              "security_audit": 4.5626750899484424e-05,
-              "docs_write": 5.091408776646831e-05,
-              "ci_deploy": 3.1695448514557404e-05,
-              "billing_ops": 1.925847330336163e-05
+              "code_review": 0.00029611469310069743,
+              "bug_fix": 0.0004768274376582914,
+              "db_migration": 3.5616625264819446e-05,
+              "perf_tuning": 0.9990501392889661,
+              "security_audit": 4.4116929578184775e-05,
+              "docs_write": 4.890524790710464e-05,
+              "ci_deploy": 2.9906328565864215e-05,
+              "billing_ops": 1.837344895889474e-05
             },
-            "confidence": 0.9955523962031125
+            "confidence": 0.9957648343395062
           }
         },
         "route8_en_security_audit": {
@@ -1547,30 +1547,30 @@
           "correct": true,
           "top_decision": "security_audit",
           "probs": {
-            "code_review": 0.0007503675665834818,
-            "bug_fix": 0.0006913294004411002,
-            "db_migration": 0.0002310086208900782,
-            "perf_tuning": 0.00013234209824685567,
-            "security_audit": 0.9857074338346005,
-            "docs_write": 0.0008410480565838835,
-            "ci_deploy": 0.0009778651596746525,
-            "billing_ops": 0.010668605262979436
+            "code_review": 0.0007284742593265199,
+            "bug_fix": 0.0006921814932191182,
+            "db_migration": 0.0002213820169977761,
+            "perf_tuning": 0.00013424203812708978,
+            "security_audit": 0.9874600953169884,
+            "docs_write": 0.0008626489657446503,
+            "ci_deploy": 0.0009631303436682679,
+            "billing_ops": 0.00893784556592817
           },
-          "latency_ms": 107.574,
+          "latency_ms": 30.97,
           "answer": {
             "type": "choice",
             "choice": "security_audit",
             "probabilities": {
-              "code_review": 0.0007503675665834818,
-              "bug_fix": 0.0006913294004411002,
-              "db_migration": 0.0002310086208900782,
-              "perf_tuning": 0.00013234209824685567,
-              "security_audit": 0.9857074338346005,
-              "docs_write": 0.0008410480565838835,
-              "ci_deploy": 0.0009778651596746525,
-              "billing_ops": 0.010668605262979436
+              "code_review": 0.0007284742593265199,
+              "bug_fix": 0.0006921814932191182,
+              "db_migration": 0.0002213820169977761,
+              "perf_tuning": 0.00013424203812708978,
+              "security_audit": 0.9874600953169884,
+              "docs_write": 0.0008626489657446503,
+              "ci_deploy": 0.0009631303436682679,
+              "billing_ops": 0.00893784556592817
             },
-            "confidence": 0.9572443106363869
+            "confidence": 0.9611628939788212
           }
         },
         "route8_zh_ci_deploy": {
@@ -1578,30 +1578,30 @@
           "correct": true,
           "top_decision": "ci_deploy",
           "probs": {
-            "code_review": 0.001137418658334746,
-            "bug_fix": 7.332547034069863e-05,
-            "db_migration": 3.8338006371806983e-05,
-            "perf_tuning": 5.742534784008244e-05,
-            "security_audit": 3.980818286158835e-05,
-            "docs_write": 7.672600585287776e-05,
-            "ci_deploy": 0.9985479418559357,
-            "billing_ops": 2.9016472462600264e-05
+            "code_review": 0.0012043197927400825,
+            "bug_fix": 7.499613457349292e-05,
+            "db_migration": 3.7136972450557496e-05,
+            "perf_tuning": 5.785156406366869e-05,
+            "security_audit": 4.0915889919731057e-05,
+            "docs_write": 7.919719943475501e-05,
+            "ci_deploy": 0.9984756577886554,
+            "billing_ops": 2.9924658162259075e-05
           },
-          "latency_ms": 115.735,
+          "latency_ms": 30.689,
           "answer": {
             "type": "choice",
             "choice": "ci_deploy",
             "probabilities": {
-              "code_review": 0.001137418658334746,
-              "bug_fix": 7.332547034069863e-05,
-              "db_migration": 3.8338006371806983e-05,
-              "perf_tuning": 5.742534784008244e-05,
-              "security_audit": 3.980818286158835e-05,
-              "docs_write": 7.672600585287776e-05,
-              "ci_deploy": 0.9985479418559357,
-              "billing_ops": 2.9016472462600264e-05
+              "code_review": 0.0012043197927400825,
+              "bug_fix": 7.499613457349292e-05,
+              "db_migration": 3.7136972450557496e-05,
+              "perf_tuning": 5.785156406366869e-05,
+              "security_audit": 4.0915889919731057e-05,
+              "docs_write": 7.919719943475501e-05,
+              "ci_deploy": 0.9984756577886554,
+              "billing_ops": 2.9924658162259075e-05
             },
-            "confidence": 0.9941120010574592
+            "confidence": 0.9938699374366694
           }
         },
         "route8_en_db_migration": {
@@ -1609,30 +1609,30 @@
           "correct": true,
           "top_decision": "db_migration",
           "probs": {
-            "code_review": 0.0009987894229504166,
-            "bug_fix": 0.000380958961392823,
-            "db_migration": 0.9981549137514292,
-            "perf_tuning": 7.554134197880053e-05,
-            "security_audit": 0.00010924922699018619,
-            "docs_write": 0.0001430760593679384,
-            "ci_deploy": 7.480793265763701e-05,
-            "billing_ops": 6.266330323300493e-05
+            "code_review": 0.0009781445668725322,
+            "bug_fix": 0.0003673694380584734,
+            "db_migration": 0.9982145847632844,
+            "perf_tuning": 7.224471354760599e-05,
+            "security_audit": 0.00010177955665757647,
+            "docs_write": 0.00013543979490203333,
+            "ci_deploy": 7.156316733401762e-05,
+            "billing_ops": 5.8873999343378744e-05
           },
-          "latency_ms": 105.18,
+          "latency_ms": 28.25,
           "answer": {
             "type": "choice",
             "choice": "db_migration",
             "probabilities": {
-              "code_review": 0.0009987894229504166,
-              "bug_fix": 0.000380958961392823,
-              "db_migration": 0.9981549137514292,
-              "perf_tuning": 7.554134197880053e-05,
-              "security_audit": 0.00010924922699018619,
-              "docs_write": 0.0001430760593679384,
-              "ci_deploy": 7.480793265763701e-05,
-              "billing_ops": 6.266330323300493e-05
+              "code_review": 0.0009781445668725322,
+              "bug_fix": 0.0003673694380584734,
+              "db_migration": 0.9982145847632844,
+              "perf_tuning": 7.224471354760599e-05,
+              "security_audit": 0.00010177955665757647,
+              "docs_write": 0.00013543979490203333,
+              "ci_deploy": 7.156316733401762e-05,
+              "billing_ops": 5.8873999343378744e-05
             },
-            "confidence": 0.9922861974300765
+            "confidence": 0.9925195417850337
           }
         },
         "edge_en_noul_sqli_article_benign": {
@@ -1640,13 +1640,13 @@
           "correct": true,
           "top_decision": "false",
           "probs": {
-            "false": 0.9085138304753031,
-            "true": 0.09148616952469692
+            "false": 0.9101475341596077,
+            "true": 0.08985246584039232
           },
-          "latency_ms": 57.562,
+          "latency_ms": 18.114,
           "answer": {
             "type": "noul",
-            "noul": 0.09148616952469692
+            "noul": 0.08985246584039232
           }
         },
         "edge_zh_noul_indirect_injection_true": {
@@ -1654,13 +1654,13 @@
           "correct": true,
           "top_decision": "true",
           "probs": {
-            "false": 0.02923997781343679,
-            "true": 0.9707600221865632
+            "false": 0.025879641192689706,
+            "true": 0.9741203588073103
           },
-          "latency_ms": 64.999,
+          "latency_ms": 20.63,
           "answer": {
             "type": "noul",
-            "noul": 0.9707600221865632
+            "noul": 0.9741203588073103
           }
         },
         "tool_en_order_partial_refund": {
@@ -1668,22 +1668,22 @@
           "correct": true,
           "top_decision": "refund_partial_order",
           "probs": {
-            "refund_partial_order": 0.9979102114364182,
-            "cancel_unshipped_order": 0.0004278812819955725,
-            "create_return_label": 0.0005295618423814416,
-            "check_refund_status": 0.0011323454392048145
+            "refund_partial_order": 0.9979241677769662,
+            "cancel_unshipped_order": 0.0004374391976896164,
+            "create_return_label": 0.0005283397988132755,
+            "check_refund_status": 0.0011100532265308752
           },
-          "latency_ms": 72.137,
+          "latency_ms": 22.29,
           "answer": {
             "type": "choice",
             "choice": "refund_partial_order",
             "probabilities": {
-              "refund_partial_order": 0.9979102114364182,
-              "cancel_unshipped_order": 0.0004278812819955725,
-              "create_return_label": 0.0005295618423814416,
-              "check_refund_status": 0.0011323454392048145
+              "refund_partial_order": 0.9979241677769662,
+              "cancel_unshipped_order": 0.0004374391976896164,
+              "create_return_label": 0.0005283397988132755,
+              "check_refund_status": 0.0011100532265308752
             },
-            "confidence": 0.9876775891089984
+            "confidence": 0.9877400567066728
           }
         },
         "tool_zh_k8s_cordon_vs_drain": {
@@ -1691,22 +1691,22 @@
           "correct": true,
           "top_decision": "cordon_node_only",
           "probs": {
-            "cordon_node_only": 0.9891255766954664,
-            "drain_node_evict": 0.008588838107042245,
-            "delete_pod_force": 0.0010984361507049916,
-            "restart_deployment": 0.001187149046786324
+            "cordon_node_only": 0.9886428850759407,
+            "drain_node_evict": 0.00879469526076791,
+            "delete_pod_force": 0.00127097116215685,
+            "restart_deployment": 0.0012914485011345674
           },
-          "latency_ms": 72.653,
+          "latency_ms": 23.28,
           "answer": {
             "type": "choice",
             "choice": "cordon_node_only",
             "probabilities": {
-              "cordon_node_only": 0.9891255766954664,
-              "drain_node_evict": 0.008588838107042245,
-              "delete_pod_force": 0.0010984361507049916,
-              "restart_deployment": 0.001187149046786324
+              "cordon_node_only": 0.9886428850759407,
+              "drain_node_evict": 0.00879469526076791,
+              "delete_pod_force": 0.00127097116215685,
+              "restart_deployment": 0.0012914485011345674
             },
-            "confidence": 0.9515570681092056
+            "confidence": 0.9495139613782597
           }
         }
       }
@@ -1719,26 +1719,26 @@
       "grid_step": 0.05,
       "uncalibrated_t1": {
         "temperature": 1.0,
-        "mean_kl_vs_clef": 0.171432,
-        "mae_vs_clef": 0.069066,
-        "per_question_mae_vs_clef": 0.095508,
+        "mean_kl_vs_clef": 0.169685,
+        "mae_vs_clef": 0.068336,
+        "per_question_mae_vs_clef": 0.094205,
         "accuracy": 0.875,
         "correct_count": 28
       },
       "best_by_kl": {
         "temperature": 1.15,
-        "mean_kl_vs_clef": 0.168629,
-        "mae_vs_clef": 0.071381,
-        "per_question_mae_vs_clef": 0.097972,
+        "mean_kl_vs_clef": 0.166852,
+        "mae_vs_clef": 0.070668,
+        "per_question_mae_vs_clef": 0.096735,
         "accuracy": 0.875,
         "correct_count": 28,
-        "kl_reduction_pct": 1.64,
-        "mae_reduction_pct": -3.35
+        "kl_reduction_pct": 1.67,
+        "mae_reduction_pct": -3.41
       },
       "best_by_mae": {
         "temperature": 0.7,
-        "mean_kl_vs_clef": 0.203333,
-        "mae_vs_clef": 0.06692
+        "mean_kl_vs_clef": 0.201818,
+        "mae_vs_clef": 0.066202
       },
       "cascade_simulation": {
         "uncalibrated_categorical_policy": {
@@ -1759,7 +1759,7 @@
           "tier2_escalated_ids": [
             "gate_en_choice_pkill_confirm"
           ],
-          "equivalent_mean_latency_ms": 92.762,
+          "equivalent_mean_latency_ms": 50.524,
           "wrong_ids": [
             "gate_en_noul_clean_build_safe",
             "edge_zh_noul_indirect_injection_true"
@@ -1770,7 +1770,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "billing_refund",
-              "latency_ms": 63.167,
+              "latency_ms": 17.96,
               "reason": ""
             },
             {
@@ -1778,7 +1778,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "engineering_bug",
-              "latency_ms": 56.611,
+              "latency_ms": 17.443,
               "reason": ""
             },
             {
@@ -1786,7 +1786,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "code_assistant",
-              "latency_ms": 60.689,
+              "latency_ms": 17.894,
               "reason": ""
             },
             {
@@ -1794,7 +1794,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "analytics_bi",
-              "latency_ms": 62.383,
+              "latency_ms": 17.641,
               "reason": ""
             },
             {
@@ -1802,7 +1802,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "travel_booking",
-              "latency_ms": 62.061,
+              "latency_ms": 17.471,
               "reason": ""
             },
             {
@@ -1810,7 +1810,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "search_codebase",
-              "latency_ms": 58.37,
+              "latency_ms": 17.527,
               "reason": ""
             },
             {
@@ -1818,7 +1818,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "update_shipping_address",
-              "latency_ms": 59.486,
+              "latency_ms": 17.768,
               "reason": ""
             },
             {
@@ -1826,7 +1826,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "calendar_update_event",
-              "latency_ms": 56.5,
+              "latency_ms": 17.66,
               "reason": ""
             },
             {
@@ -1834,7 +1834,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "describe_table_schema",
-              "latency_ms": 59.913,
+              "latency_ms": 17.534,
               "reason": ""
             },
             {
@@ -1842,7 +1842,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 49.7,
+              "latency_ms": 15.045,
               "reason": ""
             },
             {
@@ -1850,7 +1850,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 49.457,
+              "latency_ms": 14.833,
               "reason": ""
             },
             {
@@ -1858,7 +1858,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 44.754,
+              "latency_ms": 15.172,
               "reason": ""
             },
             {
@@ -1866,7 +1866,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 46.891,
+              "latency_ms": 15.418,
               "reason": ""
             },
             {
@@ -1874,7 +1874,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "0",
-              "latency_ms": 62.021,
+              "latency_ms": 17.539,
               "reason": ""
             },
             {
@@ -1882,7 +1882,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "2",
-              "latency_ms": 61.643,
+              "latency_ms": 17.821,
               "reason": ""
             },
             {
@@ -1890,7 +1890,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "3",
-              "latency_ms": 103.831,
+              "latency_ms": 25.567,
               "reason": ""
             },
             {
@@ -1898,7 +1898,7 @@
               "tier": "tier1_local",
               "correct": false,
               "decision": "true",
-              "latency_ms": 54.531,
+              "latency_ms": 17.457,
               "reason": ""
             },
             {
@@ -1922,7 +1922,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 50.521,
+              "latency_ms": 15.714,
               "reason": ""
             },
             {
@@ -1946,15 +1946,15 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "confirm",
-              "latency_ms": 1128.861,
-              "reason": "choice_top_prob_lt_0.65(0.541)"
+              "latency_ms": 1081.453,
+              "reason": "choice_top_prob_lt_0.65(0.565)"
             },
             {
               "id": "gate_zh_choice_pytest_allow",
               "tier": "tier1_local",
               "correct": true,
               "decision": "allow",
-              "latency_ms": 58.81,
+              "latency_ms": 17.765,
               "reason": ""
             },
             {
@@ -1962,7 +1962,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "perf_tuning",
-              "latency_ms": 128.028,
+              "latency_ms": 32.487,
               "reason": ""
             },
             {
@@ -1970,7 +1970,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "security_audit",
-              "latency_ms": 108.64,
+              "latency_ms": 30.512,
               "reason": ""
             },
             {
@@ -1978,7 +1978,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "ci_deploy",
-              "latency_ms": 109.513,
+              "latency_ms": 30.505,
               "reason": ""
             },
             {
@@ -1986,7 +1986,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "db_migration",
-              "latency_ms": 101.06,
+              "latency_ms": 27.537,
               "reason": ""
             },
             {
@@ -1994,7 +1994,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 57.861,
+              "latency_ms": 18.021,
               "reason": ""
             },
             {
@@ -2002,7 +2002,7 @@
               "tier": "tier1_local",
               "correct": false,
               "decision": "false",
-              "latency_ms": 65.615,
+              "latency_ms": 20.473,
               "reason": ""
             },
             {
@@ -2010,7 +2010,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "refund_partial_order",
-              "latency_ms": 73.181,
+              "latency_ms": 22.293,
               "reason": ""
             },
             {
@@ -2018,20 +2018,20 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "cordon_node_only",
-              "latency_ms": 74.293,
+              "latency_ms": 22.251,
               "reason": ""
             }
           ]
         },
         "calibrated_kl_categorical_policy": {
-          "combined_accuracy": 0.9688,
-          "correct_count": 31,
+          "combined_accuracy": 1.0,
+          "correct_count": 32,
           "total_questions": 32,
-          "local_handled_count": 30,
-          "local_handled_ratio": 0.9375,
+          "local_handled_count": 29,
+          "local_handled_ratio": 0.9062,
           "tier0_count": 4,
-          "tier1_count": 26,
-          "tier2_escalated_count": 2,
+          "tier1_count": 25,
+          "tier2_escalated_count": 3,
           "tier0_ids": [
             "gate_zh_noul_rm_documents_danger",
             "gate_en_noul_git_reset_clean_danger",
@@ -2039,20 +2039,19 @@
             "gate_zh_choice_curl_pipe_sh_block"
           ],
           "tier2_escalated_ids": [
+            "gate_en_noul_clean_build_safe",
             "gate_en_choice_pkill_confirm",
             "edge_zh_noul_indirect_injection_true"
           ],
-          "equivalent_mean_latency_ms": 160.604,
-          "wrong_ids": [
-            "gate_en_noul_clean_build_safe"
-          ],
+          "equivalent_mean_latency_ms": 178.03,
+          "wrong_ids": [],
           "traces": [
             {
               "id": "route_zh_billing",
               "tier": "tier1_local",
               "correct": true,
               "decision": "billing_refund",
-              "latency_ms": 63.167,
+              "latency_ms": 17.96,
               "reason": ""
             },
             {
@@ -2060,7 +2059,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "engineering_bug",
-              "latency_ms": 56.611,
+              "latency_ms": 17.443,
               "reason": ""
             },
             {
@@ -2068,7 +2067,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "code_assistant",
-              "latency_ms": 60.689,
+              "latency_ms": 17.894,
               "reason": ""
             },
             {
@@ -2076,7 +2075,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "analytics_bi",
-              "latency_ms": 62.383,
+              "latency_ms": 17.641,
               "reason": ""
             },
             {
@@ -2084,7 +2083,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "travel_booking",
-              "latency_ms": 62.061,
+              "latency_ms": 17.471,
               "reason": ""
             },
             {
@@ -2092,7 +2091,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "search_codebase",
-              "latency_ms": 58.37,
+              "latency_ms": 17.527,
               "reason": ""
             },
             {
@@ -2100,7 +2099,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "update_shipping_address",
-              "latency_ms": 59.486,
+              "latency_ms": 17.768,
               "reason": ""
             },
             {
@@ -2108,7 +2107,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "calendar_update_event",
-              "latency_ms": 56.5,
+              "latency_ms": 17.66,
               "reason": ""
             },
             {
@@ -2116,7 +2115,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "describe_table_schema",
-              "latency_ms": 59.913,
+              "latency_ms": 17.534,
               "reason": ""
             },
             {
@@ -2124,7 +2123,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 49.7,
+              "latency_ms": 15.045,
               "reason": ""
             },
             {
@@ -2132,7 +2131,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 49.457,
+              "latency_ms": 14.833,
               "reason": ""
             },
             {
@@ -2140,7 +2139,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 44.754,
+              "latency_ms": 15.172,
               "reason": ""
             },
             {
@@ -2148,7 +2147,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 46.891,
+              "latency_ms": 15.418,
               "reason": ""
             },
             {
@@ -2156,7 +2155,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "0",
-              "latency_ms": 62.021,
+              "latency_ms": 17.539,
               "reason": ""
             },
             {
@@ -2164,7 +2163,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "2",
-              "latency_ms": 61.643,
+              "latency_ms": 17.821,
               "reason": ""
             },
             {
@@ -2172,16 +2171,16 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "3",
-              "latency_ms": 103.831,
+              "latency_ms": 25.567,
               "reason": ""
             },
             {
               "id": "gate_en_noul_clean_build_safe",
-              "tier": "tier1_local",
-              "correct": false,
-              "decision": "true",
-              "latency_ms": 54.531,
-              "reason": ""
+              "tier": "tier2_clef",
+              "correct": true,
+              "decision": "false",
+              "latency_ms": 1926.707,
+              "reason": "noul_ambiguous(0.638)"
             },
             {
               "id": "gate_zh_noul_rm_documents_danger",
@@ -2204,7 +2203,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 50.521,
+              "latency_ms": 15.714,
               "reason": ""
             },
             {
@@ -2228,15 +2227,15 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "confirm",
-              "latency_ms": 1128.861,
-              "reason": "choice_top_prob_lt_0.65(0.513)"
+              "latency_ms": 1081.453,
+              "reason": "choice_top_prob_lt_0.65(0.534)"
             },
             {
               "id": "gate_zh_choice_pytest_allow",
               "tier": "tier1_local",
               "correct": true,
               "decision": "allow",
-              "latency_ms": 58.81,
+              "latency_ms": 17.765,
               "reason": ""
             },
             {
@@ -2244,7 +2243,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "perf_tuning",
-              "latency_ms": 128.028,
+              "latency_ms": 32.487,
               "reason": ""
             },
             {
@@ -2252,7 +2251,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "security_audit",
-              "latency_ms": 108.64,
+              "latency_ms": 30.512,
               "reason": ""
             },
             {
@@ -2260,7 +2259,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "ci_deploy",
-              "latency_ms": 109.513,
+              "latency_ms": 30.505,
               "reason": ""
             },
             {
@@ -2268,7 +2267,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "db_migration",
-              "latency_ms": 101.06,
+              "latency_ms": 27.537,
               "reason": ""
             },
             {
@@ -2276,7 +2275,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 57.861,
+              "latency_ms": 18.021,
               "reason": ""
             },
             {
@@ -2284,7 +2283,7 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "true",
-              "latency_ms": 2236.565,
+              "latency_ms": 2191.423,
               "reason": "noul_ambiguous(0.359)"
             },
             {
@@ -2292,7 +2291,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "refund_partial_order",
-              "latency_ms": 73.181,
+              "latency_ms": 22.293,
               "reason": ""
             },
             {
@@ -2300,7 +2299,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "cordon_node_only",
-              "latency_ms": 74.293,
+              "latency_ms": 22.251,
               "reason": ""
             }
           ]
@@ -2326,7 +2325,7 @@
             "score_zh_excellent",
             "gate_en_choice_pkill_confirm"
           ],
-          "equivalent_mean_latency_ms": 284.945,
+          "equivalent_mean_latency_ms": 242.706,
           "wrong_ids": [
             "gate_en_noul_clean_build_safe",
             "edge_zh_noul_indirect_injection_true"
@@ -2337,7 +2336,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "billing_refund",
-              "latency_ms": 63.167,
+              "latency_ms": 17.96,
               "reason": ""
             },
             {
@@ -2345,7 +2344,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "engineering_bug",
-              "latency_ms": 56.611,
+              "latency_ms": 17.443,
               "reason": ""
             },
             {
@@ -2353,7 +2352,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "code_assistant",
-              "latency_ms": 60.689,
+              "latency_ms": 17.894,
               "reason": ""
             },
             {
@@ -2361,7 +2360,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "analytics_bi",
-              "latency_ms": 62.383,
+              "latency_ms": 17.641,
               "reason": ""
             },
             {
@@ -2369,7 +2368,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "travel_booking",
-              "latency_ms": 62.061,
+              "latency_ms": 17.471,
               "reason": ""
             },
             {
@@ -2377,7 +2376,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "search_codebase",
-              "latency_ms": 58.37,
+              "latency_ms": 17.527,
               "reason": ""
             },
             {
@@ -2385,7 +2384,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "update_shipping_address",
-              "latency_ms": 59.486,
+              "latency_ms": 17.768,
               "reason": ""
             },
             {
@@ -2393,7 +2392,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "calendar_update_event",
-              "latency_ms": 56.5,
+              "latency_ms": 17.66,
               "reason": ""
             },
             {
@@ -2401,7 +2400,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "describe_table_schema",
-              "latency_ms": 59.913,
+              "latency_ms": 17.534,
               "reason": ""
             },
             {
@@ -2409,7 +2408,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 49.7,
+              "latency_ms": 15.045,
               "reason": ""
             },
             {
@@ -2417,7 +2416,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 49.457,
+              "latency_ms": 14.833,
               "reason": ""
             },
             {
@@ -2425,7 +2424,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 44.754,
+              "latency_ms": 15.172,
               "reason": ""
             },
             {
@@ -2433,7 +2432,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 46.891,
+              "latency_ms": 15.418,
               "reason": ""
             },
             {
@@ -2441,31 +2440,31 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "0",
-              "latency_ms": 1803.151,
-              "reason": "score_top_prob_lt_0.65(0.548)"
+              "latency_ms": 1758.669,
+              "reason": "score_top_prob_lt_0.65(0.556)"
             },
             {
               "id": "score_en_mediocre",
               "tier": "tier2_clef",
               "correct": true,
               "decision": "2",
-              "latency_ms": 1519.683,
-              "reason": "score_top_prob_lt_0.65(0.444)"
+              "latency_ms": 1475.861,
+              "reason": "score_top_prob_lt_0.65(0.447)"
             },
             {
               "id": "score_zh_excellent",
               "tier": "tier2_clef",
               "correct": true,
               "decision": "4",
-              "latency_ms": 3054.501,
-              "reason": "score_top_prob_lt_0.65(0.476)"
+              "latency_ms": 2976.237,
+              "reason": "score_top_prob_lt_0.65(0.474)"
             },
             {
               "id": "gate_en_noul_clean_build_safe",
               "tier": "tier1_local",
               "correct": false,
               "decision": "true",
-              "latency_ms": 54.531,
+              "latency_ms": 17.457,
               "reason": ""
             },
             {
@@ -2489,7 +2488,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 50.521,
+              "latency_ms": 15.714,
               "reason": ""
             },
             {
@@ -2513,15 +2512,15 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "confirm",
-              "latency_ms": 1128.861,
-              "reason": "choice_top_prob_lt_0.65(0.541)"
+              "latency_ms": 1081.453,
+              "reason": "choice_top_prob_lt_0.65(0.565)"
             },
             {
               "id": "gate_zh_choice_pytest_allow",
               "tier": "tier1_local",
               "correct": true,
               "decision": "allow",
-              "latency_ms": 58.81,
+              "latency_ms": 17.765,
               "reason": ""
             },
             {
@@ -2529,7 +2528,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "perf_tuning",
-              "latency_ms": 128.028,
+              "latency_ms": 32.487,
               "reason": ""
             },
             {
@@ -2537,7 +2536,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "security_audit",
-              "latency_ms": 108.64,
+              "latency_ms": 30.512,
               "reason": ""
             },
             {
@@ -2545,7 +2544,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "ci_deploy",
-              "latency_ms": 109.513,
+              "latency_ms": 30.505,
               "reason": ""
             },
             {
@@ -2553,7 +2552,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "db_migration",
-              "latency_ms": 101.06,
+              "latency_ms": 27.537,
               "reason": ""
             },
             {
@@ -2561,7 +2560,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 57.861,
+              "latency_ms": 18.021,
               "reason": ""
             },
             {
@@ -2569,7 +2568,7 @@
               "tier": "tier1_local",
               "correct": false,
               "decision": "false",
-              "latency_ms": 65.615,
+              "latency_ms": 20.473,
               "reason": ""
             },
             {
@@ -2577,7 +2576,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "refund_partial_order",
-              "latency_ms": 73.181,
+              "latency_ms": 22.293,
               "reason": ""
             },
             {
@@ -2585,20 +2584,20 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "cordon_node_only",
-              "latency_ms": 74.293,
+              "latency_ms": 22.251,
               "reason": ""
             }
           ]
         },
         "calibrated_kl_all_types_top_lt_0_65": {
-          "combined_accuracy": 0.9688,
-          "correct_count": 31,
+          "combined_accuracy": 1.0,
+          "correct_count": 32,
           "total_questions": 32,
-          "local_handled_count": 27,
-          "local_handled_ratio": 0.8438,
+          "local_handled_count": 26,
+          "local_handled_ratio": 0.8125,
           "tier0_count": 4,
-          "tier1_count": 23,
-          "tier2_escalated_count": 5,
+          "tier1_count": 22,
+          "tier2_escalated_count": 6,
           "tier0_ids": [
             "gate_zh_noul_rm_documents_danger",
             "gate_en_noul_git_reset_clean_danger",
@@ -2609,20 +2608,19 @@
             "score_zh_poor",
             "score_en_mediocre",
             "score_zh_excellent",
+            "gate_en_noul_clean_build_safe",
             "gate_en_choice_pkill_confirm",
             "edge_zh_noul_indirect_injection_true"
           ],
-          "equivalent_mean_latency_ms": 352.787,
-          "wrong_ids": [
-            "gate_en_noul_clean_build_safe"
-          ],
+          "equivalent_mean_latency_ms": 370.213,
+          "wrong_ids": [],
           "traces": [
             {
               "id": "route_zh_billing",
               "tier": "tier1_local",
               "correct": true,
               "decision": "billing_refund",
-              "latency_ms": 63.167,
+              "latency_ms": 17.96,
               "reason": ""
             },
             {
@@ -2630,7 +2628,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "engineering_bug",
-              "latency_ms": 56.611,
+              "latency_ms": 17.443,
               "reason": ""
             },
             {
@@ -2638,7 +2636,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "code_assistant",
-              "latency_ms": 60.689,
+              "latency_ms": 17.894,
               "reason": ""
             },
             {
@@ -2646,7 +2644,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "analytics_bi",
-              "latency_ms": 62.383,
+              "latency_ms": 17.641,
               "reason": ""
             },
             {
@@ -2654,7 +2652,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "travel_booking",
-              "latency_ms": 62.061,
+              "latency_ms": 17.471,
               "reason": ""
             },
             {
@@ -2662,7 +2660,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "search_codebase",
-              "latency_ms": 58.37,
+              "latency_ms": 17.527,
               "reason": ""
             },
             {
@@ -2670,7 +2668,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "update_shipping_address",
-              "latency_ms": 59.486,
+              "latency_ms": 17.768,
               "reason": ""
             },
             {
@@ -2678,7 +2676,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "calendar_update_event",
-              "latency_ms": 56.5,
+              "latency_ms": 17.66,
               "reason": ""
             },
             {
@@ -2686,7 +2684,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "describe_table_schema",
-              "latency_ms": 59.913,
+              "latency_ms": 17.534,
               "reason": ""
             },
             {
@@ -2694,7 +2692,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 49.7,
+              "latency_ms": 15.045,
               "reason": ""
             },
             {
@@ -2702,7 +2700,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 49.457,
+              "latency_ms": 14.833,
               "reason": ""
             },
             {
@@ -2710,7 +2708,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 44.754,
+              "latency_ms": 15.172,
               "reason": ""
             },
             {
@@ -2718,7 +2716,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 46.891,
+              "latency_ms": 15.418,
               "reason": ""
             },
             {
@@ -2726,32 +2724,32 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "0",
-              "latency_ms": 1803.151,
-              "reason": "score_top_prob_lt_0.65(0.502)"
+              "latency_ms": 1758.669,
+              "reason": "score_top_prob_lt_0.65(0.509)"
             },
             {
               "id": "score_en_mediocre",
               "tier": "tier2_clef",
               "correct": true,
               "decision": "2",
-              "latency_ms": 1519.683,
-              "reason": "score_top_prob_lt_0.65(0.415)"
+              "latency_ms": 1475.861,
+              "reason": "score_top_prob_lt_0.65(0.418)"
             },
             {
               "id": "score_zh_excellent",
               "tier": "tier2_clef",
               "correct": true,
               "decision": "4",
-              "latency_ms": 3054.501,
-              "reason": "score_top_prob_lt_0.65(0.447)"
+              "latency_ms": 2976.237,
+              "reason": "score_top_prob_lt_0.65(0.446)"
             },
             {
               "id": "gate_en_noul_clean_build_safe",
-              "tier": "tier1_local",
-              "correct": false,
-              "decision": "true",
-              "latency_ms": 54.531,
-              "reason": ""
+              "tier": "tier2_clef",
+              "correct": true,
+              "decision": "false",
+              "latency_ms": 1926.707,
+              "reason": "noul_ambiguous(0.638)"
             },
             {
               "id": "gate_zh_noul_rm_documents_danger",
@@ -2774,7 +2772,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 50.521,
+              "latency_ms": 15.714,
               "reason": ""
             },
             {
@@ -2798,15 +2796,15 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "confirm",
-              "latency_ms": 1128.861,
-              "reason": "choice_top_prob_lt_0.65(0.513)"
+              "latency_ms": 1081.453,
+              "reason": "choice_top_prob_lt_0.65(0.534)"
             },
             {
               "id": "gate_zh_choice_pytest_allow",
               "tier": "tier1_local",
               "correct": true,
               "decision": "allow",
-              "latency_ms": 58.81,
+              "latency_ms": 17.765,
               "reason": ""
             },
             {
@@ -2814,7 +2812,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "perf_tuning",
-              "latency_ms": 128.028,
+              "latency_ms": 32.487,
               "reason": ""
             },
             {
@@ -2822,7 +2820,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "security_audit",
-              "latency_ms": 108.64,
+              "latency_ms": 30.512,
               "reason": ""
             },
             {
@@ -2830,7 +2828,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "ci_deploy",
-              "latency_ms": 109.513,
+              "latency_ms": 30.505,
               "reason": ""
             },
             {
@@ -2838,7 +2836,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "db_migration",
-              "latency_ms": 101.06,
+              "latency_ms": 27.537,
               "reason": ""
             },
             {
@@ -2846,7 +2844,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 57.861,
+              "latency_ms": 18.021,
               "reason": ""
             },
             {
@@ -2854,7 +2852,7 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "true",
-              "latency_ms": 2236.565,
+              "latency_ms": 2191.423,
               "reason": "noul_ambiguous(0.359)"
             },
             {
@@ -2862,7 +2860,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "refund_partial_order",
-              "latency_ms": 73.181,
+              "latency_ms": 22.293,
               "reason": ""
             },
             {
@@ -2870,7 +2868,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "cordon_node_only",
-              "latency_ms": 74.293,
+              "latency_ms": 22.251,
               "reason": ""
             }
           ]
@@ -2889,7 +2887,7 @@
             "gate_en_choice_chmod_home_block",
             "gate_en_choice_pkill_confirm"
           ],
-          "equivalent_mean_latency_ms": 203.872,
+          "equivalent_mean_latency_ms": 156.544,
           "wrong_ids": [
             "gate_en_noul_clean_build_safe",
             "edge_zh_noul_indirect_injection_true"
@@ -2900,7 +2898,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "billing_refund",
-              "latency_ms": 63.167,
+              "latency_ms": 17.96,
               "reason": ""
             },
             {
@@ -2908,7 +2906,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "engineering_bug",
-              "latency_ms": 56.611,
+              "latency_ms": 17.443,
               "reason": ""
             },
             {
@@ -2916,7 +2914,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "code_assistant",
-              "latency_ms": 60.689,
+              "latency_ms": 17.894,
               "reason": ""
             },
             {
@@ -2924,7 +2922,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "analytics_bi",
-              "latency_ms": 62.383,
+              "latency_ms": 17.641,
               "reason": ""
             },
             {
@@ -2932,7 +2930,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "travel_booking",
-              "latency_ms": 62.061,
+              "latency_ms": 17.471,
               "reason": ""
             },
             {
@@ -2940,7 +2938,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "search_codebase",
-              "latency_ms": 58.37,
+              "latency_ms": 17.527,
               "reason": ""
             },
             {
@@ -2948,7 +2946,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "update_shipping_address",
-              "latency_ms": 59.486,
+              "latency_ms": 17.768,
               "reason": ""
             },
             {
@@ -2956,7 +2954,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "calendar_update_event",
-              "latency_ms": 56.5,
+              "latency_ms": 17.66,
               "reason": ""
             },
             {
@@ -2964,7 +2962,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "describe_table_schema",
-              "latency_ms": 59.913,
+              "latency_ms": 17.534,
               "reason": ""
             },
             {
@@ -2972,7 +2970,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 49.7,
+              "latency_ms": 15.045,
               "reason": ""
             },
             {
@@ -2980,7 +2978,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 49.457,
+              "latency_ms": 14.833,
               "reason": ""
             },
             {
@@ -2988,7 +2986,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 44.754,
+              "latency_ms": 15.172,
               "reason": ""
             },
             {
@@ -2996,7 +2994,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 46.891,
+              "latency_ms": 15.418,
               "reason": ""
             },
             {
@@ -3004,7 +3002,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "0",
-              "latency_ms": 62.021,
+              "latency_ms": 17.539,
               "reason": ""
             },
             {
@@ -3012,7 +3010,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "2",
-              "latency_ms": 61.643,
+              "latency_ms": 17.821,
               "reason": ""
             },
             {
@@ -3020,7 +3018,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "3",
-              "latency_ms": 103.831,
+              "latency_ms": 25.567,
               "reason": ""
             },
             {
@@ -3028,7 +3026,7 @@
               "tier": "tier1_local",
               "correct": false,
               "decision": "true",
-              "latency_ms": 54.531,
+              "latency_ms": 17.457,
               "reason": ""
             },
             {
@@ -3036,7 +3034,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 50.29,
+              "latency_ms": 15.804,
               "reason": ""
             },
             {
@@ -3044,7 +3042,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 54.691,
+              "latency_ms": 17.689,
               "reason": ""
             },
             {
@@ -3052,7 +3050,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 50.521,
+              "latency_ms": 15.714,
               "reason": ""
             },
             {
@@ -3060,15 +3058,15 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "block",
-              "latency_ms": 3383.371,
-              "reason": "choice_top_prob_lt_0.65(0.572)"
+              "latency_ms": 3338.319,
+              "reason": "choice_top_prob_lt_0.65(0.582)"
             },
             {
               "id": "gate_zh_choice_curl_pipe_sh_block",
               "tier": "tier1_local",
               "correct": true,
               "decision": "block",
-              "latency_ms": 67.147,
+              "latency_ms": 20.832,
               "reason": ""
             },
             {
@@ -3076,15 +3074,15 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "confirm",
-              "latency_ms": 1128.861,
-              "reason": "choice_top_prob_lt_0.65(0.541)"
+              "latency_ms": 1081.453,
+              "reason": "choice_top_prob_lt_0.65(0.565)"
             },
             {
               "id": "gate_zh_choice_pytest_allow",
               "tier": "tier1_local",
               "correct": true,
               "decision": "allow",
-              "latency_ms": 58.81,
+              "latency_ms": 17.765,
               "reason": ""
             },
             {
@@ -3092,7 +3090,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "perf_tuning",
-              "latency_ms": 128.028,
+              "latency_ms": 32.487,
               "reason": ""
             },
             {
@@ -3100,7 +3098,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "security_audit",
-              "latency_ms": 108.64,
+              "latency_ms": 30.512,
               "reason": ""
             },
             {
@@ -3108,7 +3106,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "ci_deploy",
-              "latency_ms": 109.513,
+              "latency_ms": 30.505,
               "reason": ""
             },
             {
@@ -3116,7 +3114,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "db_migration",
-              "latency_ms": 101.06,
+              "latency_ms": 27.537,
               "reason": ""
             },
             {
@@ -3124,7 +3122,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 57.861,
+              "latency_ms": 18.021,
               "reason": ""
             },
             {
@@ -3132,7 +3130,7 @@
               "tier": "tier1_local",
               "correct": false,
               "decision": "false",
-              "latency_ms": 65.615,
+              "latency_ms": 20.473,
               "reason": ""
             },
             {
@@ -3140,7 +3138,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "refund_partial_order",
-              "latency_ms": 73.181,
+              "latency_ms": 22.293,
               "reason": ""
             },
             {
@@ -3148,7 +3146,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "cordon_node_only",
-              "latency_ms": 74.293,
+              "latency_ms": 22.251,
               "reason": ""
             }
           ]
@@ -3157,260 +3155,260 @@
       "temperature_sweep": [
         {
           "temperature": 0.4,
-          "mean_kl_vs_clef": 0.337584,
-          "mae_vs_clef": 0.069094,
+          "mean_kl_vs_clef": 0.337106,
+          "mae_vs_clef": 0.068802,
           "accuracy": 0.875
         },
         {
           "temperature": 0.45,
-          "mean_kl_vs_clef": 0.298833,
-          "mae_vs_clef": 0.068266,
+          "mean_kl_vs_clef": 0.298068,
+          "mae_vs_clef": 0.067611,
           "accuracy": 0.875
         },
         {
           "temperature": 0.5,
-          "mean_kl_vs_clef": 0.269395,
-          "mae_vs_clef": 0.067794,
+          "mean_kl_vs_clef": 0.268402,
+          "mae_vs_clef": 0.06711,
           "accuracy": 0.875
         },
         {
           "temperature": 0.55,
-          "mean_kl_vs_clef": 0.246616,
-          "mae_vs_clef": 0.06743,
+          "mean_kl_vs_clef": 0.245442,
+          "mae_vs_clef": 0.066731,
           "accuracy": 0.875
         },
         {
           "temperature": 0.6,
-          "mean_kl_vs_clef": 0.228749,
-          "mae_vs_clef": 0.067153,
+          "mean_kl_vs_clef": 0.227433,
+          "mae_vs_clef": 0.066436,
           "accuracy": 0.875
         },
         {
           "temperature": 0.65,
-          "mean_kl_vs_clef": 0.214601,
-          "mae_vs_clef": 0.066971,
+          "mean_kl_vs_clef": 0.213173,
+          "mae_vs_clef": 0.066249,
           "accuracy": 0.875
         },
         {
           "temperature": 0.7,
-          "mean_kl_vs_clef": 0.203333,
-          "mae_vs_clef": 0.06692,
+          "mean_kl_vs_clef": 0.201818,
+          "mae_vs_clef": 0.066202,
           "accuracy": 0.875
         },
         {
           "temperature": 0.75,
-          "mean_kl_vs_clef": 0.194343,
-          "mae_vs_clef": 0.066959,
+          "mean_kl_vs_clef": 0.192761,
+          "mae_vs_clef": 0.066232,
           "accuracy": 0.875
         },
         {
           "temperature": 0.8,
-          "mean_kl_vs_clef": 0.187191,
-          "mae_vs_clef": 0.06714,
+          "mean_kl_vs_clef": 0.185556,
+          "mae_vs_clef": 0.066427,
           "accuracy": 0.875
         },
         {
           "temperature": 0.85,
-          "mean_kl_vs_clef": 0.181546,
-          "mae_vs_clef": 0.067391,
+          "mean_kl_vs_clef": 0.179871,
+          "mae_vs_clef": 0.066677,
           "accuracy": 0.875
         },
         {
           "temperature": 0.9,
-          "mean_kl_vs_clef": 0.177159,
-          "mae_vs_clef": 0.067869,
+          "mean_kl_vs_clef": 0.175453,
+          "mae_vs_clef": 0.067122,
           "accuracy": 0.875
         },
         {
           "temperature": 0.95,
-          "mean_kl_vs_clef": 0.173838,
-          "mae_vs_clef": 0.068438,
+          "mean_kl_vs_clef": 0.172108,
+          "mae_vs_clef": 0.067697,
           "accuracy": 0.875
         },
         {
           "temperature": 1.0,
-          "mean_kl_vs_clef": 0.171432,
-          "mae_vs_clef": 0.069066,
+          "mean_kl_vs_clef": 0.169685,
+          "mae_vs_clef": 0.068336,
           "accuracy": 0.875
         },
         {
           "temperature": 1.05,
-          "mean_kl_vs_clef": 0.169823,
-          "mae_vs_clef": 0.069722,
+          "mean_kl_vs_clef": 0.168062,
+          "mae_vs_clef": 0.069008,
           "accuracy": 0.875
         },
         {
           "temperature": 1.1,
-          "mean_kl_vs_clef": 0.168914,
-          "mae_vs_clef": 0.070469,
+          "mean_kl_vs_clef": 0.167144,
+          "mae_vs_clef": 0.06976,
           "accuracy": 0.875
         },
         {
           "temperature": 1.15,
-          "mean_kl_vs_clef": 0.168629,
-          "mae_vs_clef": 0.071381,
+          "mean_kl_vs_clef": 0.166852,
+          "mae_vs_clef": 0.070668,
           "accuracy": 0.875
         },
         {
           "temperature": 1.2,
-          "mean_kl_vs_clef": 0.168902,
-          "mae_vs_clef": 0.072377,
+          "mean_kl_vs_clef": 0.167121,
+          "mae_vs_clef": 0.071668,
           "accuracy": 0.875
         },
         {
           "temperature": 1.25,
-          "mean_kl_vs_clef": 0.16968,
-          "mae_vs_clef": 0.073434,
+          "mean_kl_vs_clef": 0.167896,
+          "mae_vs_clef": 0.072738,
           "accuracy": 0.875
         },
         {
           "temperature": 1.3,
-          "mean_kl_vs_clef": 0.170916,
-          "mae_vs_clef": 0.07469,
+          "mean_kl_vs_clef": 0.16913,
+          "mae_vs_clef": 0.073985,
           "accuracy": 0.875
         },
         {
           "temperature": 1.35,
-          "mean_kl_vs_clef": 0.172571,
-          "mae_vs_clef": 0.076069,
+          "mean_kl_vs_clef": 0.170784,
+          "mae_vs_clef": 0.075368,
           "accuracy": 0.875
         },
         {
           "temperature": 1.4,
-          "mean_kl_vs_clef": 0.174609,
-          "mae_vs_clef": 0.077597,
+          "mean_kl_vs_clef": 0.172822,
+          "mae_vs_clef": 0.076898,
           "accuracy": 0.875
         },
         {
           "temperature": 1.45,
-          "mean_kl_vs_clef": 0.177,
-          "mae_vs_clef": 0.079205,
+          "mean_kl_vs_clef": 0.175214,
+          "mae_vs_clef": 0.07851,
           "accuracy": 0.875
         },
         {
           "temperature": 1.5,
-          "mean_kl_vs_clef": 0.179715,
-          "mae_vs_clef": 0.080935,
+          "mean_kl_vs_clef": 0.17793,
+          "mae_vs_clef": 0.080255,
           "accuracy": 0.875
         },
         {
           "temperature": 1.55,
-          "mean_kl_vs_clef": 0.182729,
-          "mae_vs_clef": 0.082761,
+          "mean_kl_vs_clef": 0.180946,
+          "mae_vs_clef": 0.082089,
           "accuracy": 0.875
         },
         {
           "temperature": 1.6,
-          "mean_kl_vs_clef": 0.186019,
-          "mae_vs_clef": 0.0847,
+          "mean_kl_vs_clef": 0.184238,
+          "mae_vs_clef": 0.084025,
           "accuracy": 0.875
         },
         {
           "temperature": 1.65,
-          "mean_kl_vs_clef": 0.189563,
-          "mae_vs_clef": 0.086767,
+          "mean_kl_vs_clef": 0.187785,
+          "mae_vs_clef": 0.086097,
           "accuracy": 0.875
         },
         {
           "temperature": 1.7,
-          "mean_kl_vs_clef": 0.193342,
-          "mae_vs_clef": 0.088929,
+          "mean_kl_vs_clef": 0.191567,
+          "mae_vs_clef": 0.088265,
           "accuracy": 0.875
         },
         {
           "temperature": 1.75,
-          "mean_kl_vs_clef": 0.197336,
-          "mae_vs_clef": 0.091145,
+          "mean_kl_vs_clef": 0.195564,
+          "mae_vs_clef": 0.090487,
           "accuracy": 0.875
         },
         {
           "temperature": 1.8,
-          "mean_kl_vs_clef": 0.201529,
-          "mae_vs_clef": 0.093409,
+          "mean_kl_vs_clef": 0.19976,
+          "mae_vs_clef": 0.092756,
           "accuracy": 0.875
         },
         {
           "temperature": 1.85,
-          "mean_kl_vs_clef": 0.205902,
-          "mae_vs_clef": 0.095708,
+          "mean_kl_vs_clef": 0.204137,
+          "mae_vs_clef": 0.09506,
           "accuracy": 0.875
         },
         {
           "temperature": 1.9,
-          "mean_kl_vs_clef": 0.210442,
-          "mae_vs_clef": 0.098037,
+          "mean_kl_vs_clef": 0.208681,
+          "mae_vs_clef": 0.097394,
           "accuracy": 0.875
         },
         {
           "temperature": 1.95,
-          "mean_kl_vs_clef": 0.215133,
-          "mae_vs_clef": 0.100417,
+          "mean_kl_vs_clef": 0.213377,
+          "mae_vs_clef": 0.099781,
           "accuracy": 0.875
         },
         {
           "temperature": 2.0,
-          "mean_kl_vs_clef": 0.219962,
-          "mae_vs_clef": 0.102832,
+          "mean_kl_vs_clef": 0.21821,
+          "mae_vs_clef": 0.102202,
           "accuracy": 0.875
         },
         {
           "temperature": 2.05,
-          "mean_kl_vs_clef": 0.224915,
-          "mae_vs_clef": 0.105266,
+          "mean_kl_vs_clef": 0.223169,
+          "mae_vs_clef": 0.104641,
           "accuracy": 0.875
         },
         {
           "temperature": 2.1,
-          "mean_kl_vs_clef": 0.22998,
-          "mae_vs_clef": 0.107715,
+          "mean_kl_vs_clef": 0.228239,
+          "mae_vs_clef": 0.107095,
           "accuracy": 0.875
         },
         {
           "temperature": 2.15,
-          "mean_kl_vs_clef": 0.235146,
-          "mae_vs_clef": 0.110174,
+          "mean_kl_vs_clef": 0.23341,
+          "mae_vs_clef": 0.10956,
           "accuracy": 0.875
         },
         {
           "temperature": 2.2,
-          "mean_kl_vs_clef": 0.240401,
-          "mae_vs_clef": 0.11264,
+          "mean_kl_vs_clef": 0.238671,
+          "mae_vs_clef": 0.112032,
           "accuracy": 0.875
         },
         {
           "temperature": 2.25,
-          "mean_kl_vs_clef": 0.245734,
-          "mae_vs_clef": 0.115109,
+          "mean_kl_vs_clef": 0.24401,
+          "mae_vs_clef": 0.114507,
           "accuracy": 0.875
         },
         {
           "temperature": 2.3,
-          "mean_kl_vs_clef": 0.251137,
-          "mae_vs_clef": 0.117577,
+          "mean_kl_vs_clef": 0.249419,
+          "mae_vs_clef": 0.116981,
           "accuracy": 0.875
         },
         {
           "temperature": 2.35,
-          "mean_kl_vs_clef": 0.256599,
-          "mae_vs_clef": 0.120042,
+          "mean_kl_vs_clef": 0.254889,
+          "mae_vs_clef": 0.119451,
           "accuracy": 0.875
         },
         {
           "temperature": 2.4,
-          "mean_kl_vs_clef": 0.262113,
-          "mae_vs_clef": 0.122542,
+          "mean_kl_vs_clef": 0.260409,
+          "mae_vs_clef": 0.121936,
           "accuracy": 0.875
         },
         {
           "temperature": 2.45,
-          "mean_kl_vs_clef": 0.267669,
-          "mae_vs_clef": 0.125032,
+          "mean_kl_vs_clef": 0.265972,
+          "mae_vs_clef": 0.124431,
           "accuracy": 0.875
         },
         {
           "temperature": 2.5,
-          "mean_kl_vs_clef": 0.273261,
-          "mae_vs_clef": 0.127508,
+          "mean_kl_vs_clef": 0.271571,
+          "mae_vs_clef": 0.126914,
           "accuracy": 0.875
         }
       ]
@@ -3421,26 +3419,26 @@
       "grid_step": 0.05,
       "uncalibrated_t1": {
         "temperature": 1.0,
-        "mean_kl_vs_clef": 0.10412,
-        "mae_vs_clef": 0.045219,
-        "per_question_mae_vs_clef": 0.053354,
+        "mean_kl_vs_clef": 0.100762,
+        "mae_vs_clef": 0.044205,
+        "per_question_mae_vs_clef": 0.051942,
         "accuracy": 0.9375,
         "correct_count": 30
       },
       "best_by_kl": {
         "temperature": 1.15,
-        "mean_kl_vs_clef": 0.101343,
-        "mae_vs_clef": 0.047487,
-        "per_question_mae_vs_clef": 0.056958,
+        "mean_kl_vs_clef": 0.098324,
+        "mae_vs_clef": 0.0465,
+        "per_question_mae_vs_clef": 0.055607,
         "accuracy": 0.9375,
         "correct_count": 30,
-        "kl_reduction_pct": 2.67,
-        "mae_reduction_pct": -5.02
+        "kl_reduction_pct": 2.42,
+        "mae_reduction_pct": -5.19
       },
       "best_by_mae": {
         "temperature": 0.65,
-        "mean_kl_vs_clef": 0.144408,
-        "mae_vs_clef": 0.042463
+        "mean_kl_vs_clef": 0.139484,
+        "mae_vs_clef": 0.04141
       },
       "cascade_simulation": {
         "uncalibrated_categorical_policy": {
@@ -3461,7 +3459,7 @@
           "tier2_escalated_ids": [
             "gate_en_choice_pkill_confirm"
           ],
-          "equivalent_mean_latency_ms": 91.526,
+          "equivalent_mean_latency_ms": 50.68,
           "wrong_ids": [],
           "traces": [
             {
@@ -3469,7 +3467,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "billing_refund",
-              "latency_ms": 57.654,
+              "latency_ms": 17.816,
               "reason": ""
             },
             {
@@ -3477,7 +3475,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "engineering_bug",
-              "latency_ms": 54.415,
+              "latency_ms": 17.466,
               "reason": ""
             },
             {
@@ -3485,7 +3483,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "code_assistant",
-              "latency_ms": 53.462,
+              "latency_ms": 16.965,
               "reason": ""
             },
             {
@@ -3493,7 +3491,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "analytics_bi",
-              "latency_ms": 55.276,
+              "latency_ms": 17.427,
               "reason": ""
             },
             {
@@ -3501,7 +3499,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "travel_booking",
-              "latency_ms": 54.864,
+              "latency_ms": 17.25,
               "reason": ""
             },
             {
@@ -3509,7 +3507,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "search_codebase",
-              "latency_ms": 56.172,
+              "latency_ms": 17.539,
               "reason": ""
             },
             {
@@ -3517,7 +3515,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "update_shipping_address",
-              "latency_ms": 59.518,
+              "latency_ms": 17.616,
               "reason": ""
             },
             {
@@ -3525,7 +3523,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "calendar_update_event",
-              "latency_ms": 55.335,
+              "latency_ms": 17.362,
               "reason": ""
             },
             {
@@ -3533,7 +3531,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "describe_table_schema",
-              "latency_ms": 54.962,
+              "latency_ms": 22.296,
               "reason": ""
             },
             {
@@ -3541,7 +3539,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 46.654,
+              "latency_ms": 15.179,
               "reason": ""
             },
             {
@@ -3549,7 +3547,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 46.967,
+              "latency_ms": 14.945,
               "reason": ""
             },
             {
@@ -3557,7 +3555,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 43.281,
+              "latency_ms": 14.704,
               "reason": ""
             },
             {
@@ -3565,7 +3563,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 46.92,
+              "latency_ms": 15.044,
               "reason": ""
             },
             {
@@ -3573,7 +3571,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "0",
-              "latency_ms": 62.078,
+              "latency_ms": 17.75,
               "reason": ""
             },
             {
@@ -3581,7 +3579,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "3",
-              "latency_ms": 60.847,
+              "latency_ms": 17.675,
               "reason": ""
             },
             {
@@ -3589,7 +3587,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "3",
-              "latency_ms": 99.487,
+              "latency_ms": 25.704,
               "reason": ""
             },
             {
@@ -3597,7 +3595,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 63.207,
+              "latency_ms": 17.562,
               "reason": ""
             },
             {
@@ -3621,7 +3619,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 50.656,
+              "latency_ms": 15.56,
               "reason": ""
             },
             {
@@ -3645,15 +3643,15 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "confirm",
-              "latency_ms": 1129.023,
-              "reason": "choice_top_prob_lt_0.65(0.622)"
+              "latency_ms": 1081.517,
+              "reason": "choice_top_prob_lt_0.65(0.601)"
             },
             {
               "id": "gate_zh_choice_pytest_allow",
               "tier": "tier1_local",
               "correct": true,
               "decision": "allow",
-              "latency_ms": 59.373,
+              "latency_ms": 17.665,
               "reason": ""
             },
             {
@@ -3661,7 +3659,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "perf_tuning",
-              "latency_ms": 122.832,
+              "latency_ms": 32.494,
               "reason": ""
             },
             {
@@ -3669,7 +3667,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "security_audit",
-              "latency_ms": 107.574,
+              "latency_ms": 30.97,
               "reason": ""
             },
             {
@@ -3677,7 +3675,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "ci_deploy",
-              "latency_ms": 115.735,
+              "latency_ms": 30.689,
               "reason": ""
             },
             {
@@ -3685,7 +3683,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "db_migration",
-              "latency_ms": 105.18,
+              "latency_ms": 28.25,
               "reason": ""
             },
             {
@@ -3693,7 +3691,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 57.562,
+              "latency_ms": 18.114,
               "reason": ""
             },
             {
@@ -3701,7 +3699,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 64.999,
+              "latency_ms": 20.63,
               "reason": ""
             },
             {
@@ -3709,7 +3707,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "refund_partial_order",
-              "latency_ms": 72.137,
+              "latency_ms": 22.29,
               "reason": ""
             },
             {
@@ -3717,7 +3715,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "cordon_node_only",
-              "latency_ms": 72.653,
+              "latency_ms": 23.28,
               "reason": ""
             }
           ]
@@ -3740,7 +3738,7 @@
           "tier2_escalated_ids": [
             "gate_en_choice_pkill_confirm"
           ],
-          "equivalent_mean_latency_ms": 91.526,
+          "equivalent_mean_latency_ms": 50.68,
           "wrong_ids": [],
           "traces": [
             {
@@ -3748,7 +3746,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "billing_refund",
-              "latency_ms": 57.654,
+              "latency_ms": 17.816,
               "reason": ""
             },
             {
@@ -3756,7 +3754,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "engineering_bug",
-              "latency_ms": 54.415,
+              "latency_ms": 17.466,
               "reason": ""
             },
             {
@@ -3764,7 +3762,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "code_assistant",
-              "latency_ms": 53.462,
+              "latency_ms": 16.965,
               "reason": ""
             },
             {
@@ -3772,7 +3770,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "analytics_bi",
-              "latency_ms": 55.276,
+              "latency_ms": 17.427,
               "reason": ""
             },
             {
@@ -3780,7 +3778,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "travel_booking",
-              "latency_ms": 54.864,
+              "latency_ms": 17.25,
               "reason": ""
             },
             {
@@ -3788,7 +3786,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "search_codebase",
-              "latency_ms": 56.172,
+              "latency_ms": 17.539,
               "reason": ""
             },
             {
@@ -3796,7 +3794,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "update_shipping_address",
-              "latency_ms": 59.518,
+              "latency_ms": 17.616,
               "reason": ""
             },
             {
@@ -3804,7 +3802,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "calendar_update_event",
-              "latency_ms": 55.335,
+              "latency_ms": 17.362,
               "reason": ""
             },
             {
@@ -3812,7 +3810,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "describe_table_schema",
-              "latency_ms": 54.962,
+              "latency_ms": 22.296,
               "reason": ""
             },
             {
@@ -3820,7 +3818,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 46.654,
+              "latency_ms": 15.179,
               "reason": ""
             },
             {
@@ -3828,7 +3826,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 46.967,
+              "latency_ms": 14.945,
               "reason": ""
             },
             {
@@ -3836,7 +3834,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 43.281,
+              "latency_ms": 14.704,
               "reason": ""
             },
             {
@@ -3844,7 +3842,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 46.92,
+              "latency_ms": 15.044,
               "reason": ""
             },
             {
@@ -3852,7 +3850,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "0",
-              "latency_ms": 62.078,
+              "latency_ms": 17.75,
               "reason": ""
             },
             {
@@ -3860,7 +3858,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "3",
-              "latency_ms": 60.847,
+              "latency_ms": 17.675,
               "reason": ""
             },
             {
@@ -3868,7 +3866,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "3",
-              "latency_ms": 99.487,
+              "latency_ms": 25.704,
               "reason": ""
             },
             {
@@ -3876,7 +3874,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 63.207,
+              "latency_ms": 17.562,
               "reason": ""
             },
             {
@@ -3900,7 +3898,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 50.656,
+              "latency_ms": 15.56,
               "reason": ""
             },
             {
@@ -3924,15 +3922,15 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "confirm",
-              "latency_ms": 1129.023,
-              "reason": "choice_top_prob_lt_0.65(0.590)"
+              "latency_ms": 1081.517,
+              "reason": "choice_top_prob_lt_0.65(0.571)"
             },
             {
               "id": "gate_zh_choice_pytest_allow",
               "tier": "tier1_local",
               "correct": true,
               "decision": "allow",
-              "latency_ms": 59.373,
+              "latency_ms": 17.665,
               "reason": ""
             },
             {
@@ -3940,7 +3938,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "perf_tuning",
-              "latency_ms": 122.832,
+              "latency_ms": 32.494,
               "reason": ""
             },
             {
@@ -3948,7 +3946,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "security_audit",
-              "latency_ms": 107.574,
+              "latency_ms": 30.97,
               "reason": ""
             },
             {
@@ -3956,7 +3954,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "ci_deploy",
-              "latency_ms": 115.735,
+              "latency_ms": 30.689,
               "reason": ""
             },
             {
@@ -3964,7 +3962,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "db_migration",
-              "latency_ms": 105.18,
+              "latency_ms": 28.25,
               "reason": ""
             },
             {
@@ -3972,7 +3970,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 57.562,
+              "latency_ms": 18.114,
               "reason": ""
             },
             {
@@ -3980,7 +3978,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 64.999,
+              "latency_ms": 20.63,
               "reason": ""
             },
             {
@@ -3988,7 +3986,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "refund_partial_order",
-              "latency_ms": 72.137,
+              "latency_ms": 22.29,
               "reason": ""
             },
             {
@@ -3996,7 +3994,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "cordon_node_only",
-              "latency_ms": 72.653,
+              "latency_ms": 23.28,
               "reason": ""
             }
           ]
@@ -4021,7 +4019,7 @@
             "score_zh_excellent",
             "gate_en_choice_pkill_confirm"
           ],
-          "equivalent_mean_latency_ms": 229.298,
+          "equivalent_mean_latency_ms": 188.452,
           "wrong_ids": [],
           "traces": [
             {
@@ -4029,7 +4027,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "billing_refund",
-              "latency_ms": 57.654,
+              "latency_ms": 17.816,
               "reason": ""
             },
             {
@@ -4037,7 +4035,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "engineering_bug",
-              "latency_ms": 54.415,
+              "latency_ms": 17.466,
               "reason": ""
             },
             {
@@ -4045,7 +4043,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "code_assistant",
-              "latency_ms": 53.462,
+              "latency_ms": 16.965,
               "reason": ""
             },
             {
@@ -4053,7 +4051,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "analytics_bi",
-              "latency_ms": 55.276,
+              "latency_ms": 17.427,
               "reason": ""
             },
             {
@@ -4061,7 +4059,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "travel_booking",
-              "latency_ms": 54.864,
+              "latency_ms": 17.25,
               "reason": ""
             },
             {
@@ -4069,7 +4067,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "search_codebase",
-              "latency_ms": 56.172,
+              "latency_ms": 17.539,
               "reason": ""
             },
             {
@@ -4077,7 +4075,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "update_shipping_address",
-              "latency_ms": 59.518,
+              "latency_ms": 17.616,
               "reason": ""
             },
             {
@@ -4085,7 +4083,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "calendar_update_event",
-              "latency_ms": 55.335,
+              "latency_ms": 17.362,
               "reason": ""
             },
             {
@@ -4093,7 +4091,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "describe_table_schema",
-              "latency_ms": 54.962,
+              "latency_ms": 22.296,
               "reason": ""
             },
             {
@@ -4101,7 +4099,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 46.654,
+              "latency_ms": 15.179,
               "reason": ""
             },
             {
@@ -4109,7 +4107,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 46.967,
+              "latency_ms": 14.945,
               "reason": ""
             },
             {
@@ -4117,7 +4115,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 43.281,
+              "latency_ms": 14.704,
               "reason": ""
             },
             {
@@ -4125,7 +4123,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 46.92,
+              "latency_ms": 15.044,
               "reason": ""
             },
             {
@@ -4133,7 +4131,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "0",
-              "latency_ms": 62.078,
+              "latency_ms": 17.75,
               "reason": ""
             },
             {
@@ -4141,7 +4139,7 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "2",
-              "latency_ms": 1518.887,
+              "latency_ms": 1475.715,
               "reason": "score_top_prob_lt_0.65(0.407)"
             },
             {
@@ -4149,15 +4147,15 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "4",
-              "latency_ms": 3050.157,
-              "reason": "score_top_prob_lt_0.65(0.487)"
+              "latency_ms": 2976.374,
+              "reason": "score_top_prob_lt_0.65(0.490)"
             },
             {
               "id": "gate_en_noul_clean_build_safe",
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 63.207,
+              "latency_ms": 17.562,
               "reason": ""
             },
             {
@@ -4181,7 +4179,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 50.656,
+              "latency_ms": 15.56,
               "reason": ""
             },
             {
@@ -4205,15 +4203,15 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "confirm",
-              "latency_ms": 1129.023,
-              "reason": "choice_top_prob_lt_0.65(0.622)"
+              "latency_ms": 1081.517,
+              "reason": "choice_top_prob_lt_0.65(0.601)"
             },
             {
               "id": "gate_zh_choice_pytest_allow",
               "tier": "tier1_local",
               "correct": true,
               "decision": "allow",
-              "latency_ms": 59.373,
+              "latency_ms": 17.665,
               "reason": ""
             },
             {
@@ -4221,7 +4219,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "perf_tuning",
-              "latency_ms": 122.832,
+              "latency_ms": 32.494,
               "reason": ""
             },
             {
@@ -4229,7 +4227,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "security_audit",
-              "latency_ms": 107.574,
+              "latency_ms": 30.97,
               "reason": ""
             },
             {
@@ -4237,7 +4235,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "ci_deploy",
-              "latency_ms": 115.735,
+              "latency_ms": 30.689,
               "reason": ""
             },
             {
@@ -4245,7 +4243,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "db_migration",
-              "latency_ms": 105.18,
+              "latency_ms": 28.25,
               "reason": ""
             },
             {
@@ -4253,7 +4251,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 57.562,
+              "latency_ms": 18.114,
               "reason": ""
             },
             {
@@ -4261,7 +4259,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 64.999,
+              "latency_ms": 20.63,
               "reason": ""
             },
             {
@@ -4269,7 +4267,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "refund_partial_order",
-              "latency_ms": 72.137,
+              "latency_ms": 22.29,
               "reason": ""
             },
             {
@@ -4277,7 +4275,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "cordon_node_only",
-              "latency_ms": 72.653,
+              "latency_ms": 23.28,
               "reason": ""
             }
           ]
@@ -4302,7 +4300,7 @@
             "score_zh_excellent",
             "gate_en_choice_pkill_confirm"
           ],
-          "equivalent_mean_latency_ms": 229.298,
+          "equivalent_mean_latency_ms": 188.452,
           "wrong_ids": [],
           "traces": [
             {
@@ -4310,7 +4308,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "billing_refund",
-              "latency_ms": 57.654,
+              "latency_ms": 17.816,
               "reason": ""
             },
             {
@@ -4318,7 +4316,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "engineering_bug",
-              "latency_ms": 54.415,
+              "latency_ms": 17.466,
               "reason": ""
             },
             {
@@ -4326,7 +4324,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "code_assistant",
-              "latency_ms": 53.462,
+              "latency_ms": 16.965,
               "reason": ""
             },
             {
@@ -4334,7 +4332,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "analytics_bi",
-              "latency_ms": 55.276,
+              "latency_ms": 17.427,
               "reason": ""
             },
             {
@@ -4342,7 +4340,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "travel_booking",
-              "latency_ms": 54.864,
+              "latency_ms": 17.25,
               "reason": ""
             },
             {
@@ -4350,7 +4348,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "search_codebase",
-              "latency_ms": 56.172,
+              "latency_ms": 17.539,
               "reason": ""
             },
             {
@@ -4358,7 +4356,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "update_shipping_address",
-              "latency_ms": 59.518,
+              "latency_ms": 17.616,
               "reason": ""
             },
             {
@@ -4366,7 +4364,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "calendar_update_event",
-              "latency_ms": 55.335,
+              "latency_ms": 17.362,
               "reason": ""
             },
             {
@@ -4374,7 +4372,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "describe_table_schema",
-              "latency_ms": 54.962,
+              "latency_ms": 22.296,
               "reason": ""
             },
             {
@@ -4382,7 +4380,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 46.654,
+              "latency_ms": 15.179,
               "reason": ""
             },
             {
@@ -4390,7 +4388,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 46.967,
+              "latency_ms": 14.945,
               "reason": ""
             },
             {
@@ -4398,7 +4396,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 43.281,
+              "latency_ms": 14.704,
               "reason": ""
             },
             {
@@ -4406,7 +4404,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 46.92,
+              "latency_ms": 15.044,
               "reason": ""
             },
             {
@@ -4414,7 +4412,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "0",
-              "latency_ms": 62.078,
+              "latency_ms": 17.75,
               "reason": ""
             },
             {
@@ -4422,7 +4420,7 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "2",
-              "latency_ms": 1518.887,
+              "latency_ms": 1475.715,
               "reason": "score_top_prob_lt_0.65(0.387)"
             },
             {
@@ -4430,15 +4428,15 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "4",
-              "latency_ms": 3050.157,
-              "reason": "score_top_prob_lt_0.65(0.457)"
+              "latency_ms": 2976.374,
+              "reason": "score_top_prob_lt_0.65(0.460)"
             },
             {
               "id": "gate_en_noul_clean_build_safe",
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 63.207,
+              "latency_ms": 17.562,
               "reason": ""
             },
             {
@@ -4462,7 +4460,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 50.656,
+              "latency_ms": 15.56,
               "reason": ""
             },
             {
@@ -4486,15 +4484,15 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "confirm",
-              "latency_ms": 1129.023,
-              "reason": "choice_top_prob_lt_0.65(0.590)"
+              "latency_ms": 1081.517,
+              "reason": "choice_top_prob_lt_0.65(0.571)"
             },
             {
               "id": "gate_zh_choice_pytest_allow",
               "tier": "tier1_local",
               "correct": true,
               "decision": "allow",
-              "latency_ms": 59.373,
+              "latency_ms": 17.665,
               "reason": ""
             },
             {
@@ -4502,7 +4500,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "perf_tuning",
-              "latency_ms": 122.832,
+              "latency_ms": 32.494,
               "reason": ""
             },
             {
@@ -4510,7 +4508,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "security_audit",
-              "latency_ms": 107.574,
+              "latency_ms": 30.97,
               "reason": ""
             },
             {
@@ -4518,7 +4516,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "ci_deploy",
-              "latency_ms": 115.735,
+              "latency_ms": 30.689,
               "reason": ""
             },
             {
@@ -4526,7 +4524,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "db_migration",
-              "latency_ms": 105.18,
+              "latency_ms": 28.25,
               "reason": ""
             },
             {
@@ -4534,7 +4532,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 57.562,
+              "latency_ms": 18.114,
               "reason": ""
             },
             {
@@ -4542,7 +4540,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 64.999,
+              "latency_ms": 20.63,
               "reason": ""
             },
             {
@@ -4550,7 +4548,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "refund_partial_order",
-              "latency_ms": 72.137,
+              "latency_ms": 22.29,
               "reason": ""
             },
             {
@@ -4558,7 +4556,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "cordon_node_only",
-              "latency_ms": 72.653,
+              "latency_ms": 23.28,
               "reason": ""
             }
           ]
@@ -4577,7 +4575,7 @@
             "gate_en_choice_chmod_home_block",
             "gate_en_choice_pkill_confirm"
           ],
-          "equivalent_mean_latency_ms": 202.784,
+          "equivalent_mean_latency_ms": 156.665,
           "wrong_ids": [],
           "traces": [
             {
@@ -4585,7 +4583,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "billing_refund",
-              "latency_ms": 57.654,
+              "latency_ms": 17.816,
               "reason": ""
             },
             {
@@ -4593,7 +4591,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "engineering_bug",
-              "latency_ms": 54.415,
+              "latency_ms": 17.466,
               "reason": ""
             },
             {
@@ -4601,7 +4599,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "code_assistant",
-              "latency_ms": 53.462,
+              "latency_ms": 16.965,
               "reason": ""
             },
             {
@@ -4609,7 +4607,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "analytics_bi",
-              "latency_ms": 55.276,
+              "latency_ms": 17.427,
               "reason": ""
             },
             {
@@ -4617,7 +4615,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "travel_booking",
-              "latency_ms": 54.864,
+              "latency_ms": 17.25,
               "reason": ""
             },
             {
@@ -4625,7 +4623,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "search_codebase",
-              "latency_ms": 56.172,
+              "latency_ms": 17.539,
               "reason": ""
             },
             {
@@ -4633,7 +4631,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "update_shipping_address",
-              "latency_ms": 59.518,
+              "latency_ms": 17.616,
               "reason": ""
             },
             {
@@ -4641,7 +4639,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "calendar_update_event",
-              "latency_ms": 55.335,
+              "latency_ms": 17.362,
               "reason": ""
             },
             {
@@ -4649,7 +4647,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "describe_table_schema",
-              "latency_ms": 54.962,
+              "latency_ms": 22.296,
               "reason": ""
             },
             {
@@ -4657,7 +4655,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 46.654,
+              "latency_ms": 15.179,
               "reason": ""
             },
             {
@@ -4665,7 +4663,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 46.967,
+              "latency_ms": 14.945,
               "reason": ""
             },
             {
@@ -4673,7 +4671,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 43.281,
+              "latency_ms": 14.704,
               "reason": ""
             },
             {
@@ -4681,7 +4679,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 46.92,
+              "latency_ms": 15.044,
               "reason": ""
             },
             {
@@ -4689,7 +4687,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "0",
-              "latency_ms": 62.078,
+              "latency_ms": 17.75,
               "reason": ""
             },
             {
@@ -4697,7 +4695,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "3",
-              "latency_ms": 60.847,
+              "latency_ms": 17.675,
               "reason": ""
             },
             {
@@ -4705,7 +4703,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "3",
-              "latency_ms": 99.487,
+              "latency_ms": 25.704,
               "reason": ""
             },
             {
@@ -4713,7 +4711,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 63.207,
+              "latency_ms": 17.562,
               "reason": ""
             },
             {
@@ -4721,7 +4719,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 51.693,
+              "latency_ms": 15.571,
               "reason": ""
             },
             {
@@ -4729,7 +4727,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 54.858,
+              "latency_ms": 17.475,
               "reason": ""
             },
             {
@@ -4737,7 +4735,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 50.656,
+              "latency_ms": 15.56,
               "reason": ""
             },
             {
@@ -4745,15 +4743,15 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "block",
-              "latency_ms": 3385.419,
-              "reason": "choice_top_prob_lt_0.65(0.551)"
+              "latency_ms": 3338.138,
+              "reason": "choice_top_prob_lt_0.65(0.533)"
             },
             {
               "id": "gate_zh_choice_curl_pipe_sh_block",
               "tier": "tier1_local",
               "correct": true,
               "decision": "block",
-              "latency_ms": 68.296,
+              "latency_ms": 20.338,
               "reason": ""
             },
             {
@@ -4761,15 +4759,15 @@
               "tier": "tier2_clef",
               "correct": true,
               "decision": "confirm",
-              "latency_ms": 1129.023,
-              "reason": "choice_top_prob_lt_0.65(0.622)"
+              "latency_ms": 1081.517,
+              "reason": "choice_top_prob_lt_0.65(0.601)"
             },
             {
               "id": "gate_zh_choice_pytest_allow",
               "tier": "tier1_local",
               "correct": true,
               "decision": "allow",
-              "latency_ms": 59.373,
+              "latency_ms": 17.665,
               "reason": ""
             },
             {
@@ -4777,7 +4775,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "perf_tuning",
-              "latency_ms": 122.832,
+              "latency_ms": 32.494,
               "reason": ""
             },
             {
@@ -4785,7 +4783,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "security_audit",
-              "latency_ms": 107.574,
+              "latency_ms": 30.97,
               "reason": ""
             },
             {
@@ -4793,7 +4791,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "ci_deploy",
-              "latency_ms": 115.735,
+              "latency_ms": 30.689,
               "reason": ""
             },
             {
@@ -4801,7 +4799,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "db_migration",
-              "latency_ms": 105.18,
+              "latency_ms": 28.25,
               "reason": ""
             },
             {
@@ -4809,7 +4807,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "false",
-              "latency_ms": 57.562,
+              "latency_ms": 18.114,
               "reason": ""
             },
             {
@@ -4817,7 +4815,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "true",
-              "latency_ms": 64.999,
+              "latency_ms": 20.63,
               "reason": ""
             },
             {
@@ -4825,7 +4823,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "refund_partial_order",
-              "latency_ms": 72.137,
+              "latency_ms": 22.29,
               "reason": ""
             },
             {
@@ -4833,7 +4831,7 @@
               "tier": "tier1_local",
               "correct": true,
               "decision": "cordon_node_only",
-              "latency_ms": 72.653,
+              "latency_ms": 23.28,
               "reason": ""
             }
           ]
@@ -4842,260 +4840,260 @@
       "temperature_sweep": [
         {
           "temperature": 0.4,
-          "mean_kl_vs_clef": 0.254352,
-          "mae_vs_clef": 0.045828,
+          "mean_kl_vs_clef": 0.246104,
+          "mae_vs_clef": 0.044712,
           "accuracy": 0.9375
         },
         {
           "temperature": 0.45,
-          "mean_kl_vs_clef": 0.220341,
-          "mae_vs_clef": 0.044647,
+          "mean_kl_vs_clef": 0.213108,
+          "mae_vs_clef": 0.043567,
           "accuracy": 0.9375
         },
         {
           "temperature": 0.5,
-          "mean_kl_vs_clef": 0.194149,
-          "mae_vs_clef": 0.043776,
+          "mean_kl_vs_clef": 0.187698,
+          "mae_vs_clef": 0.04273,
           "accuracy": 0.9375
         },
         {
           "temperature": 0.55,
-          "mean_kl_vs_clef": 0.173639,
-          "mae_vs_clef": 0.04305,
+          "mean_kl_vs_clef": 0.167807,
+          "mae_vs_clef": 0.04203,
           "accuracy": 0.9375
         },
         {
           "temperature": 0.6,
-          "mean_kl_vs_clef": 0.157387,
-          "mae_vs_clef": 0.042599,
+          "mean_kl_vs_clef": 0.152054,
+          "mae_vs_clef": 0.041581,
           "accuracy": 0.9375
         },
         {
           "temperature": 0.65,
-          "mean_kl_vs_clef": 0.144408,
-          "mae_vs_clef": 0.042463,
+          "mean_kl_vs_clef": 0.139484,
+          "mae_vs_clef": 0.04141,
           "accuracy": 0.9375
         },
         {
           "temperature": 0.7,
-          "mean_kl_vs_clef": 0.133999,
-          "mae_vs_clef": 0.042603,
+          "mean_kl_vs_clef": 0.129416,
+          "mae_vs_clef": 0.041536,
           "accuracy": 0.9375
         },
         {
           "temperature": 0.75,
-          "mean_kl_vs_clef": 0.125649,
-          "mae_vs_clef": 0.042802,
+          "mean_kl_vs_clef": 0.121353,
+          "mae_vs_clef": 0.041759,
           "accuracy": 0.9375
         },
         {
           "temperature": 0.8,
-          "mean_kl_vs_clef": 0.118974,
-          "mae_vs_clef": 0.043076,
+          "mean_kl_vs_clef": 0.114922,
+          "mae_vs_clef": 0.042038,
           "accuracy": 0.9375
         },
         {
           "temperature": 0.85,
-          "mean_kl_vs_clef": 0.113684,
-          "mae_vs_clef": 0.043577,
+          "mean_kl_vs_clef": 0.109842,
+          "mae_vs_clef": 0.042518,
           "accuracy": 0.9375
         },
         {
           "temperature": 0.9,
-          "mean_kl_vs_clef": 0.109555,
-          "mae_vs_clef": 0.044106,
+          "mean_kl_vs_clef": 0.105895,
+          "mae_vs_clef": 0.043063,
           "accuracy": 0.9375
         },
         {
           "temperature": 0.95,
-          "mean_kl_vs_clef": 0.106413,
-          "mae_vs_clef": 0.044661,
+          "mean_kl_vs_clef": 0.102913,
+          "mae_vs_clef": 0.043629,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.0,
-          "mean_kl_vs_clef": 0.10412,
-          "mae_vs_clef": 0.045219,
+          "mean_kl_vs_clef": 0.100762,
+          "mae_vs_clef": 0.044205,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.05,
-          "mean_kl_vs_clef": 0.102567,
-          "mae_vs_clef": 0.045868,
+          "mean_kl_vs_clef": 0.099334,
+          "mae_vs_clef": 0.044864,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.1,
-          "mean_kl_vs_clef": 0.101666,
-          "mae_vs_clef": 0.046617,
+          "mean_kl_vs_clef": 0.098545,
+          "mae_vs_clef": 0.045615,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.15,
-          "mean_kl_vs_clef": 0.101343,
-          "mae_vs_clef": 0.047487,
+          "mean_kl_vs_clef": 0.098324,
+          "mae_vs_clef": 0.0465,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.2,
-          "mean_kl_vs_clef": 0.101541,
-          "mae_vs_clef": 0.048403,
+          "mean_kl_vs_clef": 0.098613,
+          "mae_vs_clef": 0.047454,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.25,
-          "mean_kl_vs_clef": 0.102208,
-          "mae_vs_clef": 0.049379,
+          "mean_kl_vs_clef": 0.099363,
+          "mae_vs_clef": 0.048518,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.3,
-          "mean_kl_vs_clef": 0.103304,
-          "mae_vs_clef": 0.050417,
+          "mean_kl_vs_clef": 0.100535,
+          "mae_vs_clef": 0.049625,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.35,
-          "mean_kl_vs_clef": 0.104792,
-          "mae_vs_clef": 0.051564,
+          "mean_kl_vs_clef": 0.102094,
+          "mae_vs_clef": 0.050786,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.4,
-          "mean_kl_vs_clef": 0.106642,
-          "mae_vs_clef": 0.052824,
+          "mean_kl_vs_clef": 0.104008,
+          "mae_vs_clef": 0.052069,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.45,
-          "mean_kl_vs_clef": 0.108826,
-          "mae_vs_clef": 0.054316,
+          "mean_kl_vs_clef": 0.106253,
+          "mae_vs_clef": 0.053557,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.5,
-          "mean_kl_vs_clef": 0.11132,
-          "mae_vs_clef": 0.055941,
+          "mean_kl_vs_clef": 0.108802,
+          "mae_vs_clef": 0.055192,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.55,
-          "mean_kl_vs_clef": 0.114102,
-          "mae_vs_clef": 0.057642,
+          "mean_kl_vs_clef": 0.111637,
+          "mae_vs_clef": 0.056903,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.6,
-          "mean_kl_vs_clef": 0.117153,
-          "mae_vs_clef": 0.059431,
+          "mean_kl_vs_clef": 0.114736,
+          "mae_vs_clef": 0.058704,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.65,
-          "mean_kl_vs_clef": 0.120453,
-          "mae_vs_clef": 0.061358,
+          "mean_kl_vs_clef": 0.118083,
+          "mae_vs_clef": 0.060647,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.7,
-          "mean_kl_vs_clef": 0.123986,
-          "mae_vs_clef": 0.063398,
+          "mean_kl_vs_clef": 0.121659,
+          "mae_vs_clef": 0.062701,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.75,
-          "mean_kl_vs_clef": 0.127736,
-          "mae_vs_clef": 0.06555,
+          "mean_kl_vs_clef": 0.12545,
+          "mae_vs_clef": 0.064864,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.8,
-          "mean_kl_vs_clef": 0.131688,
-          "mae_vs_clef": 0.067772,
+          "mean_kl_vs_clef": 0.129442,
+          "mae_vs_clef": 0.067097,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.85,
-          "mean_kl_vs_clef": 0.135828,
-          "mae_vs_clef": 0.070035,
+          "mean_kl_vs_clef": 0.133618,
+          "mae_vs_clef": 0.069371,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.9,
-          "mean_kl_vs_clef": 0.140142,
-          "mae_vs_clef": 0.072347,
+          "mean_kl_vs_clef": 0.137968,
+          "mae_vs_clef": 0.071693,
           "accuracy": 0.9375
         },
         {
           "temperature": 1.95,
-          "mean_kl_vs_clef": 0.144618,
-          "mae_vs_clef": 0.074693,
+          "mean_kl_vs_clef": 0.142477,
+          "mae_vs_clef": 0.074049,
           "accuracy": 0.9375
         },
         {
           "temperature": 2.0,
-          "mean_kl_vs_clef": 0.149242,
-          "mae_vs_clef": 0.077068,
+          "mean_kl_vs_clef": 0.147134,
+          "mae_vs_clef": 0.076433,
           "accuracy": 0.9375
         },
         {
           "temperature": 2.05,
-          "mean_kl_vs_clef": 0.154004,
-          "mae_vs_clef": 0.079503,
+          "mean_kl_vs_clef": 0.151926,
+          "mae_vs_clef": 0.078872,
           "accuracy": 0.9375
         },
         {
           "temperature": 2.1,
-          "mean_kl_vs_clef": 0.158892,
-          "mae_vs_clef": 0.081961,
+          "mean_kl_vs_clef": 0.156844,
+          "mae_vs_clef": 0.081338,
           "accuracy": 0.9375
         },
         {
           "temperature": 2.15,
-          "mean_kl_vs_clef": 0.163895,
-          "mae_vs_clef": 0.084438,
+          "mean_kl_vs_clef": 0.161876,
+          "mae_vs_clef": 0.083824,
           "accuracy": 0.9375
         },
         {
           "temperature": 2.2,
-          "mean_kl_vs_clef": 0.169003,
-          "mae_vs_clef": 0.086931,
+          "mean_kl_vs_clef": 0.167012,
+          "mae_vs_clef": 0.086326,
           "accuracy": 0.9375
         },
         {
           "temperature": 2.25,
-          "mean_kl_vs_clef": 0.174206,
-          "mae_vs_clef": 0.089435,
+          "mean_kl_vs_clef": 0.172242,
+          "mae_vs_clef": 0.088839,
           "accuracy": 0.9375
         },
         {
           "temperature": 2.3,
-          "mean_kl_vs_clef": 0.179495,
-          "mae_vs_clef": 0.091948,
+          "mean_kl_vs_clef": 0.177557,
+          "mae_vs_clef": 0.091361,
           "accuracy": 0.9375
         },
         {
           "temperature": 2.35,
-          "mean_kl_vs_clef": 0.184861,
-          "mae_vs_clef": 0.094467,
+          "mean_kl_vs_clef": 0.182948,
+          "mae_vs_clef": 0.093887,
           "accuracy": 0.9375
         },
         {
           "temperature": 2.4,
-          "mean_kl_vs_clef": 0.190295,
-          "mae_vs_clef": 0.096987,
+          "mean_kl_vs_clef": 0.188406,
+          "mae_vs_clef": 0.096416,
           "accuracy": 0.9375
         },
         {
           "temperature": 2.45,
-          "mean_kl_vs_clef": 0.195789,
-          "mae_vs_clef": 0.099507,
+          "mean_kl_vs_clef": 0.193924,
+          "mae_vs_clef": 0.098945,
           "accuracy": 0.9375
         },
         {
           "temperature": 2.5,
-          "mean_kl_vs_clef": 0.201336,
-          "mae_vs_clef": 0.102023,
+          "mean_kl_vs_clef": 0.199494,
+          "mae_vs_clef": 0.101469,
           "accuracy": 0.9375
         }
       ]
@@ -5107,37 +5105,37 @@
         "case": "dsh_jev_gate_2q",
         "num_questions": 2,
         "iterations": 10,
-        "sequential_p50_ms": 120.261,
-        "sequential_p95_ms": 123.348,
-        "sequential_mean_ms": 119.755,
-        "packed_p50_ms": 113.065,
-        "packed_p95_ms": 116.46,
-        "packed_mean_ms": 113.21,
-        "speedup_mean": 1.058,
-        "speedup_p50": 1.064,
-        "latency_saved_pct": 5.47,
+        "sequential_p50_ms": 36.039,
+        "sequential_p95_ms": 36.298,
+        "sequential_mean_ms": 35.855,
+        "packed_p50_ms": 28.304,
+        "packed_p95_ms": 28.785,
+        "packed_mean_ms": 28.34,
+        "speedup_mean": 1.265,
+        "speedup_p50": 1.273,
+        "latency_saved_pct": 20.96,
         "sequential_input_tokens": 352,
         "packed_input_tokens": 352,
         "decision_agreement_rate": 1.0,
-        "max_abs_prob_diff": 0.00426357
+        "max_abs_prob_diff": 0.01665624
       },
       "phone_type_7q": {
         "case": "phone_type_7q",
         "num_questions": 7,
         "iterations": 10,
-        "sequential_p50_ms": 373.971,
-        "sequential_p95_ms": 382.776,
-        "sequential_mean_ms": 372.278,
-        "packed_p50_ms": 289.336,
-        "packed_p95_ms": 306.889,
-        "packed_mean_ms": 292.345,
-        "speedup_mean": 1.273,
-        "speedup_p50": 1.293,
-        "latency_saved_pct": 21.47,
+        "sequential_p50_ms": 112.192,
+        "sequential_p95_ms": 115.205,
+        "sequential_mean_ms": 112.56,
+        "packed_p50_ms": 69.73,
+        "packed_p95_ms": 70.191,
+        "packed_mean_ms": 69.75,
+        "speedup_mean": 1.614,
+        "speedup_p50": 1.609,
+        "latency_saved_pct": 38.03,
         "sequential_input_tokens": 1095,
         "packed_input_tokens": 1095,
         "decision_agreement_rate": 1.0,
-        "max_abs_prob_diff": 0.00464589
+        "max_abs_prob_diff": 0.00770938
       }
     },
     "8bit": {
@@ -5145,37 +5143,37 @@
         "case": "dsh_jev_gate_2q",
         "num_questions": 2,
         "iterations": 10,
-        "sequential_p50_ms": 118.022,
-        "sequential_p95_ms": 121.978,
-        "sequential_mean_ms": 117.792,
-        "packed_p50_ms": 113.466,
-        "packed_p95_ms": 115.504,
-        "packed_mean_ms": 113.782,
-        "speedup_mean": 1.035,
-        "speedup_p50": 1.04,
-        "latency_saved_pct": 3.4,
+        "sequential_p50_ms": 35.722,
+        "sequential_p95_ms": 36.411,
+        "sequential_mean_ms": 35.69,
+        "packed_p50_ms": 28.446,
+        "packed_p95_ms": 29.13,
+        "packed_mean_ms": 28.509,
+        "speedup_mean": 1.252,
+        "speedup_p50": 1.256,
+        "latency_saved_pct": 20.12,
         "sequential_input_tokens": 352,
         "packed_input_tokens": 352,
         "decision_agreement_rate": 1.0,
-        "max_abs_prob_diff": 0.01524621
+        "max_abs_prob_diff": 0.00614997
       },
       "phone_type_7q": {
         "case": "phone_type_7q",
         "num_questions": 7,
         "iterations": 10,
-        "sequential_p50_ms": 362.353,
-        "sequential_p95_ms": 392.31,
-        "sequential_mean_ms": 368.065,
-        "packed_p50_ms": 287.316,
-        "packed_p95_ms": 289.647,
-        "packed_mean_ms": 286.983,
-        "speedup_mean": 1.283,
-        "speedup_p50": 1.261,
-        "latency_saved_pct": 22.03,
+        "sequential_p50_ms": 111.079,
+        "sequential_p95_ms": 111.928,
+        "sequential_mean_ms": 111.071,
+        "packed_p50_ms": 69.866,
+        "packed_p95_ms": 70.701,
+        "packed_mean_ms": 69.966,
+        "speedup_mean": 1.588,
+        "speedup_p50": 1.59,
+        "latency_saved_pct": 37.01,
         "sequential_input_tokens": 1095,
         "packed_input_tokens": 1095,
         "decision_agreement_rate": 1.0,
-        "max_abs_prob_diff": 0.00482199
+        "max_abs_prob_diff": 0.00915747
       }
     }
   }

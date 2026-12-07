@@ -12,8 +12,8 @@ import sys
 import termios
 import time
 import tty
-from collections import deque
-from collections.abc import Mapping, Sequence
+from collections import Counter, deque
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Optional
@@ -75,6 +75,8 @@ class MoveAnalysis:
     eats: bool
     closer: bool
     free_space: int
+    tail_reachable: bool = False
+    food_distance: Optional[int] = None
 
 
 @dataclass(frozen=True)
@@ -100,6 +102,7 @@ class SnakeGame:
         height: int = 12,
         seed: int = 7,
         initial_length: int = 4,
+        stall_limit: Optional[int] = None,
     ) -> None:
         if width < 4 or height < 4:
             raise ValueError(f"Board dimensions must be >= 4, got {width}x{height}")
@@ -113,6 +116,12 @@ class SnakeGame:
         self.seed = seed
         self.capacity = capacity
         self.initial_length = initial_length
+        # Safety-layer runs cannot die by collision, so a snake circling safe
+        # cells would loop forever; starve it out after ``stall_limit`` dry ticks.
+        self.stall_limit = (
+            stall_limit if stall_limit is not None else 2 * capacity
+        )
+        self.steps_since_food = 0
         self.rng = random.Random(seed)
         self.body: deque[tuple[int, int]] = self._initial_body()
         self.score = 0
@@ -170,10 +179,10 @@ class SnakeGame:
 
     def _post_move_safety(
         self, target: tuple[int, int], eats: bool
-    ) -> tuple[bool, int]:
-        """BFS check: can the snake reach its tail or at least ``len(body)`` cells?"""
+    ) -> tuple[bool, int, bool, Optional[int]]:
+        """BFS check: reachability to tail, free cells, and shortest path to food."""
         if eats and len(self.body) + 1 == self.capacity:
-            return True, 1
+            return True, 1, True, 0
         new_body = list(self.body)
         if not eats:
             new_body.pop()
@@ -181,11 +190,12 @@ class SnakeGame:
         tail = new_body[-1]
         blocked = set(new_body) - {target}
 
-        visited = {target}
+        dist = {target: 0}
         queue = deque([target])
         tail_reachable = False
         while queue:
             x, y = queue.popleft()
+            d = dist[(x, y)]
             for dx, dy in VECTORS.values():
                 nx, ny = x + dx, y + dy
                 if not (0 <= nx < self.width and 0 <= ny < self.height):
@@ -193,13 +203,16 @@ class SnakeGame:
                 nxt = (nx, ny)
                 if nxt == tail:
                     tail_reachable = True
-                if nxt in blocked or nxt in visited:
+                if nxt in blocked or nxt in dist:
                     continue
-                visited.add(nxt)
+                dist[nxt] = d + 1
                 queue.append(nxt)
-        free_space = len(visited)
+        free_space = len(dist)
         safe = tail_reachable or free_space >= len(new_body)
-        return safe, free_space
+        food_distance = (
+            0 if eats else (dist.get(self.food) if self.food is not None else None)
+        )
+        return safe, free_space, tail_reachable, food_distance
 
     def analyze_moves(self) -> dict[str, MoveAnalysis]:
         """Analyze all four directions for legality, safety, and food progress."""
@@ -219,9 +232,11 @@ class SnakeGame:
                 and (abs(fx - tgt[0]) + abs(fy - tgt[1])) < curr_dist
             )
             if legal:
-                safe, free_space = self._post_move_safety(tgt, eats)
+                safe, free_space, tail_reachable, food_distance = self._post_move_safety(
+                    tgt, eats
+                )
             else:
-                safe, free_space = False, 0
+                safe, free_space, tail_reachable, food_distance = False, 0, False, None
             analyses[direction] = MoveAnalysis(
                 direction=direction,
                 target=tgt,
@@ -231,6 +246,8 @@ class SnakeGame:
                 eats=eats,
                 closer=closer,
                 free_space=free_space,
+                tail_reachable=tail_reachable,
+                food_distance=food_distance,
             )
         return analyses
 
@@ -249,6 +266,7 @@ class SnakeGame:
         tgt = self.target(direction)
         self.body.appendleft(tgt)
         if self.food is not None and tgt == self.food:
+            self.steps_since_food = 0
             self.score += 1
             if len(self.body) == self.capacity:
                 self.won = True
@@ -257,6 +275,10 @@ class SnakeGame:
                 self.food = self._spawn_food()
             return True
         self.body.pop()
+        self.steps_since_food += 1
+        if self.steps_since_food >= self.stall_limit:
+            self.alive = False
+            self.death_reason = "stall"
         return False
 
     def snapshot(self) -> dict[str, Any]:
@@ -285,13 +307,9 @@ def encode_state_and_question(
     hx, hy = game.head
     if game.food is not None:
         fx, fy = game.food
-        dx = fx - hx
-        dy = fy - hy
-        h_hint = "right" if dx > 0 else "left" if dx < 0 else "aligned"
-        v_hint = "down" if dy > 0 else "up" if dy < 0 else "aligned"
         food_line = (
             f"Head: ({hx},{hy}) | Food: ({fx},{fy}) | "
-            f"Delta: dx={dx:+d} ({h_hint}), dy={dy:+d} ({v_hint})"
+            f"Delta: dx={fx - hx:+d}, dy={fy - hy:+d}"
         )
     else:
         food_line = f"Head: ({hx},{hy}) | Food: none"
@@ -309,6 +327,8 @@ def encode_state_and_question(
             desc = f"collision ({info.reason})"
         elif info.eats:
             desc = "legal, eats food now"
+        elif not info.safe:
+            desc = "legal but dead end ahead"
         elif info.closer:
             desc = "legal, closer to food"
         else:
@@ -341,6 +361,7 @@ def decide_move(
     *,
     safety_layer: bool = False,
     legal_only: bool = False,
+    recent_positions: Optional[Iterable[tuple[int, int]]] = None,
 ) -> StepDecision:
     """Query ``decider.system_one`` and apply optional deterministic safety fallback."""
     step_started = time.perf_counter()
@@ -374,26 +395,78 @@ def decide_move(
 
     executed = proposed
     if safety_layer:
+        # Visit counts for recently occupied head cells; penalizing 2+
+        # revisits breaks the safe-but-circular patrol loops a pure
+        # reachability check permits, without blocking food approaches.
+        recent = Counter(recent_positions) if recent_positions else Counter()
         safe_dirs = [d for d in DIRECTIONS if analyses[d].safe]
         legal_dirs = [d for d in DIRECTIONS if analyses[d].legal]
-        if proposed in safe_dirs:
-            executed = proposed
-        elif safe_dirs:
-            executed = max(
-                safe_dirs,
-                key=lambda d: (
-                    probabilities[d],
-                    analyses[d].eats,
-                    analyses[d].closer,
-                    analyses[d].free_space,
-                ),
+        tail_safe = [d for d in safe_dirs if analyses[d].tail_reachable]
+        safe_pool = tail_safe if tail_safe else safe_dirs
+        eats_safe = [d for d in safe_pool if analyses[d].eats]
+        if eats_safe:
+            if proposed in eats_safe:
+                executed = proposed
+            else:
+                executed = max(
+                    eats_safe,
+                    key=lambda d: (analyses[d].free_space, probabilities[d]),
+                )
+        elif safe_pool:
+            reachable_food = [
+                d for d in safe_pool if analyses[d].food_distance is not None
+            ]
+            min_food_dist = min(
+                (analyses[d].food_distance for d in reachable_food),
+                default=None,
             )
+            # Only cells visited 2+ times count as "looping" -- a single pass
+            # through old ground (e.g. chasing food) must stay unpenalized, and
+            # progress toward food is exempt either way.
+            fresh_safe = [d for d in safe_pool if recent[analyses[d].target] < 2]
+            if min_food_dist is not None:
+                proposed_ok = (
+                    proposed in safe_pool
+                    and analyses[proposed].food_distance == min_food_dist
+                    and (
+                        recent[analyses[proposed].target] < 2
+                        or analyses[proposed].closer
+                        or not fresh_safe
+                    )
+                )
+            else:
+                proposed_ok = proposed in safe_pool and (
+                    recent[analyses[proposed].target] < 2 or not fresh_safe
+                )
+            if proposed_ok:
+                executed = proposed
+            else:
+                executed = max(
+                    safe_pool,
+                    key=lambda d: (
+                        analyses[d].eats,
+                        analyses[d].food_distance is not None,
+                        -(
+                            analyses[d].food_distance
+                            if analyses[d].food_distance is not None
+                            else 0
+                        ),
+                        analyses[d].closer,
+                        -recent[analyses[d].target],
+                        analyses[d].free_space,
+                        probabilities[d],
+                    ),
+                )
         elif proposed in legal_dirs:
             executed = proposed
         elif legal_dirs:
             executed = max(
                 legal_dirs,
-                key=lambda d: (probabilities[d], analyses[d].free_space),
+                key=lambda d: (
+                    -recent[analyses[d].target],
+                    probabilities[d],
+                    analyses[d].free_space,
+                ),
             )
 
     step_ms = (time.perf_counter() - step_started) * 1000.0
@@ -641,13 +714,17 @@ def run_headless(
     steps: int = 40,
     safety_layer: bool = False,
     legal_only: bool = False,
+    fps: Optional[float] = None,
 ) -> dict[str, Any]:
     """Run ``steps`` headless steps without a TTY and return summary statistics."""
     if steps < 1:
         raise ValueError(f"steps must be >= 1, got {steps}")
+    if fps is not None and not (math.isfinite(fps) and fps > 0.0):
+        raise ValueError(f"fps must be positive finite, got {fps!r}")
 
     round_num = 1
     game = SnakeGame(width, height, seed, initial_length)
+    trail: deque[tuple[int, int]] = deque(maxlen=game.capacity)
     foods_eaten = 0
     deaths = 0
     interventions = 0
@@ -657,11 +734,14 @@ def run_headless(
 
     started = time.perf_counter()
     for _ in range(steps):
+        tick_start = time.perf_counter()
+        trail.append(game.head)
         decision = decide_move(
             decider,
             game,
             safety_layer=safety_layer,
             legal_only=legal_only,
+            recent_positions=trail,
         )
         step_times.append(decision.step_ms)
         infer_times.append(decision.inference_ms)
@@ -672,12 +752,19 @@ def run_headless(
         if ate:
             foods_eaten += 1
             best_score = max(best_score, game.score)
+            trail.clear()
 
         if not game.alive or game.won:
             if not game.alive:
                 deaths += 1
             round_num += 1
             game = SnakeGame(width, height, seed + round_num - 1, initial_length)
+            trail = deque(maxlen=game.capacity)
+
+        if fps is not None:
+            remaining = (1.0 / fps) - (time.perf_counter() - tick_start)
+            if remaining > 0:
+                time.sleep(remaining)
 
     elapsed = time.perf_counter() - started
     return {
@@ -718,6 +805,7 @@ def run_interactive(
     """Run interactive ANSI terminal animation loop."""
     round_num = 1
     game = SnakeGame(width, height, seed, initial_length)
+    trail: deque[tuple[int, int]] = deque(maxlen=game.capacity)
     foods_eaten = 0
     deaths = 0
     interventions = 0
@@ -753,6 +841,7 @@ def run_interactive(
                 if "r" in lowered:
                     round_num += 1
                     game = SnakeGame(width, height, seed + round_num - 1, initial_length)
+                    trail = deque(maxlen=game.capacity)
                     last_decision = None
 
                 mps = (
@@ -781,11 +870,13 @@ def run_interactive(
                     time.sleep(0.03)
                     continue
 
+                trail.append(game.head)
                 decision = decide_move(
                     decider,
                     game,
                     safety_layer=safety_layer,
                     legal_only=legal_only,
+                    recent_positions=trail,
                 )
                 last_decision = decision
                 step_times.append(decision.step_ms)
@@ -815,6 +906,7 @@ def run_interactive(
                 if ate:
                     foods_eaten += 1
                     best_score = max(best_score, game.score)
+                    trail.clear()
 
                 if not game.alive or game.won:
                     if not game.alive:
@@ -827,6 +919,7 @@ def run_interactive(
                         time.sleep(0.6)
                     round_num += 1
                     game = SnakeGame(width, height, seed + round_num - 1, initial_length)
+                    trail = deque(maxlen=game.capacity)
                     last_decision = None
     except KeyboardInterrupt:
         pass
@@ -932,6 +1025,12 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Run without TTY animation and print JSON statistics",
     )
+    parser.add_argument(
+        "--headless-fps",
+        type=_positive_float,
+        default=None,
+        help="Optional target moves per second in --headless mode (default: unthrottled)",
+    )
     return parser
 
 
@@ -971,6 +1070,7 @@ def main(argv: Optional[Sequence[str]] = None, *, decider: Any = None) -> int:
             steps=steps,
             safety_layer=args.safety_layer,
             legal_only=args.legal_only,
+            fps=args.headless_fps,
         )
     else:
         summary = run_interactive(

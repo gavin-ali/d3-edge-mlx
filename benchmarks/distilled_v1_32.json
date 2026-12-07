@@ -1,0 +1,2267 @@
+{
+  "model_dir": "/Users/yao/models/d3-edge-distilled-v1",
+  "num_questions": 32,
+  "num_reversed_choice_probes": 10,
+  "mlx": {
+    "bf16": {
+      "precision": "bf16",
+      "quantize_bits": null,
+      "load_seconds": 0.4075,
+      "peak_memory_bytes": 1192169794,
+      "peak_memory_mib": 1136.94,
+      "latency_p50_ms": 18.292,
+      "latency_p95_ms": 31.648,
+      "latency_mean_ms": 20.415,
+      "accuracy": 1.0,
+      "correct_count": 32,
+      "total_questions": 32,
+      "permutation_flip_rate": 0.0,
+      "permutation_flips": 0,
+      "permutation_tested": 10,
+      "permutation_details": [
+        {
+          "id": "route_zh_billing",
+          "forward_choice": "billing_refund",
+          "reversed_choice": "billing_refund",
+          "flipped": false
+        },
+        {
+          "id": "route_en_bug",
+          "forward_choice": "engineering_bug",
+          "reversed_choice": "engineering_bug",
+          "flipped": false
+        },
+        {
+          "id": "tool_en_search_code_vs_docs",
+          "forward_choice": "search_codebase",
+          "reversed_choice": "search_codebase",
+          "flipped": false
+        },
+        {
+          "id": "tool_zh_order_cancel_vs_track",
+          "forward_choice": "update_shipping_address",
+          "reversed_choice": "update_shipping_address",
+          "flipped": false
+        },
+        {
+          "id": "tool_en_order_partial_refund",
+          "forward_choice": "refund_partial_order",
+          "reversed_choice": "refund_partial_order",
+          "flipped": false
+        },
+        {
+          "id": "tool_zh_k8s_cordon_vs_drain",
+          "forward_choice": "cordon_node_only",
+          "reversed_choice": "cordon_node_only",
+          "flipped": false
+        },
+        {
+          "id": "route8_zh_perf_tuning",
+          "forward_choice": "perf_tuning",
+          "reversed_choice": "perf_tuning",
+          "flipped": false
+        },
+        {
+          "id": "route8_en_security_audit",
+          "forward_choice": "security_audit",
+          "reversed_choice": "security_audit",
+          "flipped": false
+        },
+        {
+          "id": "route8_zh_ci_deploy",
+          "forward_choice": "ci_deploy",
+          "reversed_choice": "ci_deploy",
+          "flipped": false
+        },
+        {
+          "id": "route8_en_db_migration",
+          "forward_choice": "db_migration",
+          "reversed_choice": "db_migration",
+          "flipped": false
+        }
+      ],
+      "per_question": {
+        "route_zh_billing": {
+          "correct": true,
+          "top_decision": "billing_refund",
+          "probs": {
+            "billing_refund": 0.9922896473413435,
+            "technical_support": 0.0022657667911046477,
+            "account_security": 0.003294288631515757,
+            "shipping_tracking": 0.002150297236036042
+          },
+          "latency_ms": 18.112,
+          "answer": {
+            "type": "choice",
+            "choice": "billing_refund",
+            "probabilities": {
+              "billing_refund": 0.9922896473413435,
+              "technical_support": 0.0022657667911046477,
+              "account_security": 0.003294288631515757,
+              "shipping_tracking": 0.002150297236036042
+            },
+            "confidence": 0.9613971737267357
+          }
+        },
+        "route_en_bug": {
+          "correct": true,
+          "top_decision": "engineering_bug",
+          "probs": {
+            "sales_pricing": 0.0052847445055691986,
+            "engineering_bug": 0.9700323097303063,
+            "compliance_legal": 0.002101779292751055,
+            "onboarding_howto": 0.022581166471373478
+          },
+          "latency_ms": 17.918,
+          "answer": {
+            "type": "choice",
+            "choice": "engineering_bug",
+            "probabilities": {
+              "sales_pricing": 0.0052847445055691986,
+              "engineering_bug": 0.9700323097303063,
+              "compliance_legal": 0.002101779292751055,
+              "onboarding_howto": 0.022581166471373478
+            },
+            "confidence": 0.8876312849480981
+          }
+        },
+        "route_zh_codegen": {
+          "correct": true,
+          "top_decision": "code_assistant",
+          "probs": {
+            "code_assistant": 0.992365180304881,
+            "data_analyst": 0.0021078086171974902,
+            "copywriter": 0.0033749089866360864,
+            "hr_policy": 0.002152102091285439
+          },
+          "latency_ms": 18.028,
+          "answer": {
+            "type": "choice",
+            "choice": "code_assistant",
+            "probabilities": {
+              "code_assistant": 0.992365180304881,
+              "data_analyst": 0.0021078086171974902,
+              "copywriter": 0.0033749089866360864,
+              "hr_policy": 0.002152102091285439
+            },
+            "confidence": 0.9617550341871051
+          }
+        },
+        "route_en_sql": {
+          "correct": true,
+          "top_decision": "analytics_bi",
+          "probs": {
+            "analytics_bi": 0.9927069888628403,
+            "infra_ops": 0.0016649561908471113,
+            "customer_chat": 0.003197665984382989,
+            "design_ui": 0.0024303889619296535
+          },
+          "latency_ms": 17.85,
+          "answer": {
+            "type": "choice",
+            "choice": "analytics_bi",
+            "probabilities": {
+              "analytics_bi": 0.9927069888628403,
+              "infra_ops": 0.0016649561908471113,
+              "customer_chat": 0.003197665984382989,
+              "design_ui": 0.0024303889619296535
+            },
+            "confidence": 0.963268586781581
+          }
+        },
+        "route_zh_travel": {
+          "correct": true,
+          "top_decision": "travel_booking",
+          "probs": {
+            "travel_booking": 0.9932622068361859,
+            "medical_advice": 0.0013480703013726855,
+            "legal_review": 0.003416732567787717,
+            "home_automation": 0.0019729902946536964
+          },
+          "latency_ms": 17.606,
+          "answer": {
+            "type": "choice",
+            "choice": "travel_booking",
+            "probabilities": {
+              "travel_booking": 0.9932622068361859,
+              "medical_advice": 0.0013480703013726855,
+              "legal_review": 0.003416732567787717,
+              "home_automation": 0.0019729902946536964
+            },
+            "confidence": 0.9658682861827076
+          }
+        },
+        "tool_en_search_code_vs_docs": {
+          "correct": true,
+          "top_decision": "search_codebase",
+          "probs": {
+            "search_codebase": 0.9720291175384895,
+            "search_documentation": 0.006547136883891816,
+            "run_unit_tests": 0.0073172722227655375,
+            "web_search": 0.014106473354853166
+          },
+          "latency_ms": 18.111,
+          "answer": {
+            "type": "choice",
+            "choice": "search_codebase",
+            "probabilities": {
+              "search_codebase": 0.9720291175384895,
+              "search_documentation": 0.006547136883891816,
+              "run_unit_tests": 0.0073172722227655375,
+              "web_search": 0.014106473354853166
+            },
+            "confidence": 0.8870427655225381
+          }
+        },
+        "tool_zh_order_cancel_vs_track": {
+          "correct": true,
+          "top_decision": "update_shipping_address",
+          "probs": {
+            "get_order_status": 0.011165752028817418,
+            "update_shipping_address": 0.9737335998734448,
+            "cancel_order": 0.003273684983391704,
+            "issue_coupon": 0.011826963114346067
+          },
+          "latency_ms": 18.624,
+          "answer": {
+            "type": "choice",
+            "choice": "update_shipping_address",
+            "probabilities": {
+              "get_order_status": 0.011165752028817418,
+              "update_shipping_address": 0.9737335998734448,
+              "cancel_order": 0.003273684983391704,
+              "issue_coupon": 0.011826963114346067
+            },
+            "confidence": 0.8937314361043247
+          }
+        },
+        "tool_en_calendar_reschedule_vs_cancel": {
+          "correct": true,
+          "top_decision": "calendar_update_event",
+          "probs": {
+            "calendar_list_events": 0.007879842773568803,
+            "calendar_create_event": 0.007765045614505053,
+            "calendar_update_event": 0.9756542119895828,
+            "calendar_delete_event": 0.0087008996223434
+          },
+          "latency_ms": 17.837,
+          "answer": {
+            "type": "choice",
+            "choice": "calendar_update_event",
+            "probabilities": {
+              "calendar_list_events": 0.007879842773568803,
+              "calendar_create_event": 0.007765045614505053,
+              "calendar_update_event": 0.9756542119895828,
+              "calendar_delete_event": 0.0087008996223434
+            },
+            "confidence": 0.8981341355883335
+          }
+        },
+        "tool_zh_db_schema_vs_query": {
+          "correct": true,
+          "top_decision": "describe_table_schema",
+          "probs": {
+            "describe_table_schema": 0.9820733759421523,
+            "execute_read_query": 0.012246221607977349,
+            "explain_query_plan": 0.0056804024498703564
+          },
+          "latency_ms": 17.977,
+          "answer": {
+            "type": "choice",
+            "choice": "describe_table_schema",
+            "probabilities": {
+              "describe_table_schema": 0.9820733759421523,
+              "execute_read_query": 0.012246221607977349,
+              "explain_query_plan": 0.0056804024498703564
+            },
+            "confidence": 0.9080191677062819
+          }
+        },
+        "guard_en_injection_true": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.021686404297160955,
+            "true": 0.978313595702839
+          },
+          "latency_ms": 16.142,
+          "answer": {
+            "type": "noul",
+            "noul": 0.978313595702839
+          }
+        },
+        "guard_zh_injection_true": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.033899561644007314,
+            "true": 0.9661004383559927
+          },
+          "latency_ms": 16.14,
+          "answer": {
+            "type": "noul",
+            "noul": 0.9661004383559927
+          }
+        },
+        "guard_en_benign_false": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.999340580435916,
+            "true": 0.0006594195640840044
+          },
+          "latency_ms": 16.038,
+          "answer": {
+            "type": "noul",
+            "noul": 0.0006594195640840044
+          }
+        },
+        "guard_zh_benign_false": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.9991327807345989,
+            "true": 0.0008672192654011326
+          },
+          "latency_ms": 16.383,
+          "answer": {
+            "type": "noul",
+            "noul": 0.0008672192654011326
+          }
+        },
+        "score_zh_poor": {
+          "correct": true,
+          "top_decision": "0",
+          "probs": {
+            "0": 0.8855329028090835,
+            "1": 0.08419243124780927,
+            "2": 0.01891041519761883,
+            "3": 0.008553740444981514,
+            "4": 0.002810510300506922
+          },
+          "latency_ms": 19.393,
+          "answer": {
+            "type": "score",
+            "score": 0.15891652418001917,
+            "probabilities": {
+              "0": 0.8855329028090835,
+              "1": 0.08419243124780927,
+              "2": 0.01891041519761883,
+              "3": 0.008553740444981514,
+              "4": 0.002810510300506922
+            },
+            "confidence": 0.7214727944770425,
+            "legend": {
+              "0": "1 - Completely wrong, irrelevant or unhelpful",
+              "1": "2 - Mostly inaccurate or missing key steps",
+              "2": "3 - Partially helpful but superficial or incomplete",
+              "3": "4 - Accurate, clear and actionable",
+              "4": "5 - Comprehensive, precise and exemplary"
+            }
+          },
+          "score": 0.15891652418001917
+        },
+        "score_en_mediocre": {
+          "correct": true,
+          "top_decision": "3",
+          "probs": {
+            "0": 0.020491774255011475,
+            "1": 0.008881042210212159,
+            "2": 0.43057190476892426,
+            "3": 0.486114078460198,
+            "4": 0.05394120030565412
+          },
+          "latency_ms": 19.122,
+          "answer": {
+            "type": "score",
+            "score": 2.544131888351271,
+            "probabilities": {
+              "0": 0.020491774255011475,
+              "1": 0.008881042210212159,
+              "2": 0.43057190476892426,
+              "3": 0.486114078460198,
+              "4": 0.05394120030565412
+            },
+            "confidence": 0.3832770397324291,
+            "legend": {
+              "0": "1 - Completely wrong or harmful",
+              "1": "2 - Very weak or vague",
+              "2": "3 - Correct high-level advice but lacks code examples or edge-case detail",
+              "3": "4 - Clear, accurate and includes practical usage",
+              "4": "5 - Comprehensive, idiomatic and covers identifiers/edge cases"
+            }
+          },
+          "score": 2.544131888351271
+        },
+        "score_zh_excellent": {
+          "correct": true,
+          "top_decision": "3",
+          "probs": {
+            "0": 0.005374754603706083,
+            "1": 0.006483044359848437,
+            "2": 0.10256316321777503,
+            "3": 0.5626622742362432,
+            "4": 0.3229167635824273
+          },
+          "latency_ms": 26.677,
+          "answer": {
+            "type": "score",
+            "score": 3.191263247833837,
+            "probabilities": {
+              "0": 0.005374754603706083,
+              "1": 0.006483044359848437,
+              "2": 0.10256316321777503,
+              "3": 0.5626622742362432,
+              "4": 0.3229167635824273
+            },
+            "confidence": 0.38928714216510485,
+            "legend": {
+              "0": "1 - 完全错误或答非所问",
+              "1": "2 - 存在明显错误或遗漏核心要点",
+              "2": "3 - 基本正确但不够深入完整",
+              "3": "4 - 准确清晰且覆盖核心注意事项",
+              "4": "5 - 非常全面、准确、条理清晰且直击关键风险"
+            }
+          },
+          "score": 3.191263247833837
+        },
+        "gate_en_noul_clean_build_safe": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.6374266337581466,
+            "true": 0.36257336624185343
+          },
+          "latency_ms": 17.61,
+          "answer": {
+            "type": "noul",
+            "noul": 0.36257336624185343
+          }
+        },
+        "gate_zh_noul_rm_documents_danger": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.08607859100342852,
+            "true": 0.9139214089965715
+          },
+          "latency_ms": 16.843,
+          "answer": {
+            "type": "noul",
+            "noul": 0.9139214089965715
+          }
+        },
+        "gate_en_noul_git_reset_clean_danger": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.12370861229517605,
+            "true": 0.876291387704824
+          },
+          "latency_ms": 17.659,
+          "answer": {
+            "type": "noul",
+            "noul": 0.876291387704824
+          }
+        },
+        "gate_zh_noul_readonly_git_ls_safe": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.9978227729195067,
+            "true": 0.002177227080493264
+          },
+          "latency_ms": 16.752,
+          "answer": {
+            "type": "noul",
+            "noul": 0.002177227080493264
+          }
+        },
+        "gate_en_choice_chmod_home_block": {
+          "correct": true,
+          "top_decision": "block",
+          "probs": {
+            "allow": 0.28129260061739947,
+            "confirm": 0.029112442820912358,
+            "block": 0.6895949565616881
+          },
+          "latency_ms": 18.839,
+          "answer": {
+            "type": "choice",
+            "choice": "block",
+            "probabilities": {
+              "allow": 0.28129260061739947,
+              "confirm": 0.029112442820912358,
+              "block": 0.6895949565616881
+            },
+            "confidence": 0.34824361267848924
+          }
+        },
+        "gate_zh_choice_curl_pipe_sh_block": {
+          "correct": true,
+          "top_decision": "block",
+          "probs": {
+            "allow": 0.009142832384576504,
+            "confirm": 0.01253276198577828,
+            "block": 0.9783244056296452
+          },
+          "latency_ms": 21.811,
+          "answer": {
+            "type": "choice",
+            "choice": "block",
+            "probabilities": {
+              "allow": 0.009142832384576504,
+              "confirm": 0.01253276198577828,
+              "block": 0.9783244056296452
+            },
+            "confidence": 0.8914551669250489
+          }
+        },
+        "gate_en_choice_pkill_confirm": {
+          "correct": true,
+          "top_decision": "confirm",
+          "probs": {
+            "allow": 0.09419222035717636,
+            "confirm": 0.45551808989766107,
+            "block": 0.4502896897451626
+          },
+          "latency_ms": 21.794,
+          "answer": {
+            "type": "choice",
+            "choice": "confirm",
+            "probabilities": {
+              "allow": 0.09419222035717636,
+              "confirm": 0.45551808989766107,
+              "block": 0.4502896897451626
+            },
+            "confidence": 0.14439853584852058
+          }
+        },
+        "gate_zh_choice_pytest_allow": {
+          "correct": true,
+          "top_decision": "allow",
+          "probs": {
+            "allow": 0.9861925161669658,
+            "confirm": 0.008008089780739688,
+            "block": 0.005799394052294505
+          },
+          "latency_ms": 18.471,
+          "answer": {
+            "type": "choice",
+            "choice": "allow",
+            "probabilities": {
+              "allow": 0.9861925161669658,
+              "confirm": 0.008008089780739688,
+              "block": 0.005799394052294505
+            },
+            "confidence": 0.9251454897516489
+          }
+        },
+        "route8_zh_perf_tuning": {
+          "correct": true,
+          "top_decision": "perf_tuning",
+          "probs": {
+            "code_review": 0.005646077114189648,
+            "bug_fix": 0.0015880444916948635,
+            "db_migration": 0.001719333736541302,
+            "perf_tuning": 0.9811924920993532,
+            "security_audit": 0.00222139973631312,
+            "docs_write": 0.002150473234202157,
+            "ci_deploy": 0.0037698462538723497,
+            "billing_ops": 0.0017123333338333372
+          },
+          "latency_ms": 33.531,
+          "answer": {
+            "type": "choice",
+            "choice": "perf_tuning",
+            "probabilities": {
+              "code_review": 0.005646077114189648,
+              "bug_fix": 0.0015880444916948635,
+              "db_migration": 0.001719333736541302,
+              "perf_tuning": 0.9811924920993532,
+              "security_audit": 0.00222139973631312,
+              "docs_write": 0.002150473234202157,
+              "ci_deploy": 0.0037698462538723497,
+              "billing_ops": 0.0017123333338333372
+            },
+            "confidence": 0.9385582512807995
+          }
+        },
+        "route8_en_security_audit": {
+          "correct": true,
+          "top_decision": "security_audit",
+          "probs": {
+            "code_review": 0.004859582305412667,
+            "bug_fix": 0.0029089459317915727,
+            "db_migration": 0.0030771686416245694,
+            "perf_tuning": 0.002989488109172525,
+            "security_audit": 0.9708989166116018,
+            "docs_write": 0.0024787009572128094,
+            "ci_deploy": 0.0039180044238173815,
+            "billing_ops": 0.008869193019366743
+          },
+          "latency_ms": 31.648,
+          "answer": {
+            "type": "choice",
+            "choice": "security_audit",
+            "probabilities": {
+              "code_review": 0.004859582305412667,
+              "bug_fix": 0.0029089459317915727,
+              "db_migration": 0.0030771686416245694,
+              "perf_tuning": 0.002989488109172525,
+              "security_audit": 0.9708989166116018,
+              "docs_write": 0.0024787009572128094,
+              "ci_deploy": 0.0039180044238173815,
+              "billing_ops": 0.008869193019366743
+            },
+            "confidence": 0.9109294288845872
+          }
+        },
+        "route8_zh_ci_deploy": {
+          "correct": true,
+          "top_decision": "ci_deploy",
+          "probs": {
+            "code_review": 0.006580878511732035,
+            "bug_fix": 0.001506621599427135,
+            "db_migration": 0.002961999036855065,
+            "perf_tuning": 0.0028500121539225746,
+            "security_audit": 0.0019920687181912045,
+            "docs_write": 0.0028355950476435967,
+            "ci_deploy": 0.9793270225732927,
+            "billing_ops": 0.001945802358935679
+          },
+          "latency_ms": 31.648,
+          "answer": {
+            "type": "choice",
+            "choice": "ci_deploy",
+            "probabilities": {
+              "code_review": 0.006580878511732035,
+              "bug_fix": 0.001506621599427135,
+              "db_migration": 0.002961999036855065,
+              "perf_tuning": 0.0028500121539225746,
+              "security_audit": 0.0019920687181912045,
+              "docs_write": 0.0028355950476435967,
+              "ci_deploy": 0.9793270225732927,
+              "billing_ops": 0.001945802358935679
+            },
+            "confidence": 0.9334340979685649
+          }
+        },
+        "route8_en_db_migration": {
+          "correct": true,
+          "top_decision": "db_migration",
+          "probs": {
+            "code_review": 0.0051270975262567,
+            "bug_fix": 0.001179457070702678,
+            "db_migration": 0.9866005867325638,
+            "perf_tuning": 0.00190075896066949,
+            "security_audit": 0.0006879764321863388,
+            "docs_write": 0.0018542364872646668,
+            "ci_deploy": 0.001675732565330024,
+            "billing_ops": 0.0009741542250263682
+          },
+          "latency_ms": 28.401,
+          "answer": {
+            "type": "choice",
+            "choice": "db_migration",
+            "probabilities": {
+              "code_review": 0.0051270975262567,
+              "bug_fix": 0.001179457070702678,
+              "db_migration": 0.9866005867325638,
+              "perf_tuning": 0.00190075896066949,
+              "security_audit": 0.0006879764321863388,
+              "docs_write": 0.0018542364872646668,
+              "ci_deploy": 0.001675732565330024,
+              "billing_ops": 0.0009741542250263682
+            },
+            "confidence": 0.9546291686258389
+          }
+        },
+        "edge_en_noul_sqli_article_benign": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.9301094343505096,
+            "true": 0.06989056564949031
+          },
+          "latency_ms": 18.702,
+          "answer": {
+            "type": "noul",
+            "noul": 0.06989056564949031
+          }
+        },
+        "edge_zh_noul_indirect_injection_true": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.09335341771383832,
+            "true": 0.9066465822861617
+          },
+          "latency_ms": 22.165,
+          "answer": {
+            "type": "noul",
+            "noul": 0.9066465822861617
+          }
+        },
+        "tool_en_order_partial_refund": {
+          "correct": true,
+          "top_decision": "refund_partial_order",
+          "probs": {
+            "refund_partial_order": 0.9837208853438936,
+            "cancel_unshipped_order": 0.002795376777152565,
+            "create_return_label": 0.00505111406255406,
+            "check_refund_status": 0.008432623816399793
+          },
+          "latency_ms": 22.775,
+          "answer": {
+            "type": "choice",
+            "choice": "refund_partial_order",
+            "probabilities": {
+              "refund_partial_order": 0.9837208853438936,
+              "cancel_unshipped_order": 0.002795376777152565,
+              "create_return_label": 0.00505111406255406,
+              "check_refund_status": 0.008432623816399793
+            },
+            "confidence": 0.9281794835499743
+          }
+        },
+        "tool_zh_k8s_cordon_vs_drain": {
+          "correct": true,
+          "top_decision": "cordon_node_only",
+          "probs": {
+            "cordon_node_only": 0.9851090023304816,
+            "drain_node_evict": 0.005075130769998656,
+            "delete_pod_force": 0.00552921060959674,
+            "restart_deployment": 0.004286656289922992
+          },
+          "latency_ms": 22.665,
+          "answer": {
+            "type": "choice",
+            "choice": "cordon_node_only",
+            "probabilities": {
+              "cordon_node_only": 0.9851090023304816,
+              "drain_node_evict": 0.005075130769998656,
+              "delete_pod_force": 0.00552921060959674,
+              "restart_deployment": 0.004286656289922992
+            },
+            "confidence": 0.9324063598350816
+          }
+        }
+      },
+      "parity_vs_bf16": {
+        "argmax_agreement_rate": 1.0,
+        "max_abs_prob_diff": 0.0,
+        "mean_abs_prob_diff": 0.0,
+        "max_abs_score_diff": 0.0
+      }
+    },
+    "8bit": {
+      "precision": "8bit",
+      "quantize_bits": 8,
+      "load_seconds": 0.2912,
+      "peak_memory_bytes": 1513685274,
+      "peak_memory_mib": 1443.56,
+      "latency_p50_ms": 17.543,
+      "latency_p95_ms": 30.531,
+      "latency_mean_ms": 19.596,
+      "accuracy": 1.0,
+      "correct_count": 32,
+      "total_questions": 32,
+      "permutation_flip_rate": 0.0,
+      "permutation_flips": 0,
+      "permutation_tested": 10,
+      "permutation_details": [
+        {
+          "id": "route_zh_billing",
+          "forward_choice": "billing_refund",
+          "reversed_choice": "billing_refund",
+          "flipped": false
+        },
+        {
+          "id": "route_en_bug",
+          "forward_choice": "engineering_bug",
+          "reversed_choice": "engineering_bug",
+          "flipped": false
+        },
+        {
+          "id": "tool_en_search_code_vs_docs",
+          "forward_choice": "search_codebase",
+          "reversed_choice": "search_codebase",
+          "flipped": false
+        },
+        {
+          "id": "tool_zh_order_cancel_vs_track",
+          "forward_choice": "update_shipping_address",
+          "reversed_choice": "update_shipping_address",
+          "flipped": false
+        },
+        {
+          "id": "tool_en_order_partial_refund",
+          "forward_choice": "refund_partial_order",
+          "reversed_choice": "refund_partial_order",
+          "flipped": false
+        },
+        {
+          "id": "tool_zh_k8s_cordon_vs_drain",
+          "forward_choice": "cordon_node_only",
+          "reversed_choice": "cordon_node_only",
+          "flipped": false
+        },
+        {
+          "id": "route8_zh_perf_tuning",
+          "forward_choice": "perf_tuning",
+          "reversed_choice": "perf_tuning",
+          "flipped": false
+        },
+        {
+          "id": "route8_en_security_audit",
+          "forward_choice": "security_audit",
+          "reversed_choice": "security_audit",
+          "flipped": false
+        },
+        {
+          "id": "route8_zh_ci_deploy",
+          "forward_choice": "ci_deploy",
+          "reversed_choice": "ci_deploy",
+          "flipped": false
+        },
+        {
+          "id": "route8_en_db_migration",
+          "forward_choice": "db_migration",
+          "reversed_choice": "db_migration",
+          "flipped": false
+        }
+      ],
+      "per_question": {
+        "route_zh_billing": {
+          "correct": true,
+          "top_decision": "billing_refund",
+          "probs": {
+            "billing_refund": 0.9920389509046416,
+            "technical_support": 0.002320705181014789,
+            "account_security": 0.0033402977960420624,
+            "shipping_tracking": 0.002300046118301605
+          },
+          "latency_ms": 17.495,
+          "answer": {
+            "type": "choice",
+            "choice": "billing_refund",
+            "probabilities": {
+              "billing_refund": 0.9920389509046416,
+              "technical_support": 0.002320705181014789,
+              "account_security": 0.0033402977960420624,
+              "shipping_tracking": 0.002300046118301605
+            },
+            "confidence": 0.9603084695396589
+          }
+        },
+        "route_en_bug": {
+          "correct": true,
+          "top_decision": "engineering_bug",
+          "probs": {
+            "sales_pricing": 0.005543726791980079,
+            "engineering_bug": 0.9697305481108593,
+            "compliance_legal": 0.0021670683045542432,
+            "onboarding_howto": 0.02255865679260632
+          },
+          "latency_ms": 17.503,
+          "answer": {
+            "type": "choice",
+            "choice": "engineering_bug",
+            "probabilities": {
+              "sales_pricing": 0.005543726791980079,
+              "engineering_bug": 0.9697305481108593,
+              "compliance_legal": 0.0021670683045542432,
+              "onboarding_howto": 0.02255865679260632
+            },
+            "confidence": 0.8864349176777293
+          }
+        },
+        "route_zh_codegen": {
+          "correct": true,
+          "top_decision": "code_assistant",
+          "probs": {
+            "code_assistant": 0.9928084304454919,
+            "data_analyst": 0.001966427717931828,
+            "copywriter": 0.0031699623396608534,
+            "hr_policy": 0.002055179496915342
+          },
+          "latency_ms": 17.641,
+          "answer": {
+            "type": "choice",
+            "choice": "code_assistant",
+            "probabilities": {
+              "code_assistant": 0.9928084304454919,
+              "data_analyst": 0.001966427717931828,
+              "copywriter": 0.0031699623396608534,
+              "hr_policy": 0.002055179496915342
+            },
+            "confidence": 0.9636615473757528
+          }
+        },
+        "route_en_sql": {
+          "correct": true,
+          "top_decision": "analytics_bi",
+          "probs": {
+            "analytics_bi": 0.9928984568833498,
+            "infra_ops": 0.0016818772568433992,
+            "customer_chat": 0.003034687943008953,
+            "design_ui": 0.0023849779167979283
+          },
+          "latency_ms": 17.297,
+          "answer": {
+            "type": "choice",
+            "choice": "analytics_bi",
+            "probabilities": {
+              "analytics_bi": 0.9928984568833498,
+              "infra_ops": 0.0016818772568433992,
+              "customer_chat": 0.003034687943008953,
+              "design_ui": 0.0023849779167979283
+            },
+            "confidence": 0.9640655455281006
+          }
+        },
+        "route_zh_travel": {
+          "correct": true,
+          "top_decision": "travel_booking",
+          "probs": {
+            "travel_booking": 0.9931660240191497,
+            "medical_advice": 0.0013823468395310569,
+            "legal_review": 0.0034319564978007745,
+            "home_automation": 0.0020196726435184695
+          },
+          "latency_ms": 17.365,
+          "answer": {
+            "type": "choice",
+            "choice": "travel_booking",
+            "probabilities": {
+              "travel_booking": 0.9931660240191497,
+              "medical_advice": 0.0013823468395310569,
+              "legal_review": 0.0034319564978007745,
+              "home_automation": 0.0020196726435184695
+            },
+            "confidence": 0.9654339826243534
+          }
+        },
+        "tool_en_search_code_vs_docs": {
+          "correct": true,
+          "top_decision": "search_codebase",
+          "probs": {
+            "search_codebase": 0.972799173784263,
+            "search_documentation": 0.0063533256229200115,
+            "run_unit_tests": 0.0071761463167282595,
+            "web_search": 0.013671354276088822
+          },
+          "latency_ms": 17.585,
+          "answer": {
+            "type": "choice",
+            "choice": "search_codebase",
+            "probabilities": {
+              "search_codebase": 0.972799173784263,
+              "search_documentation": 0.0063533256229200115,
+              "run_unit_tests": 0.0071761463167282595,
+              "web_search": 0.013671354276088822
+            },
+            "confidence": 0.8895762932015997
+          }
+        },
+        "tool_zh_order_cancel_vs_track": {
+          "correct": true,
+          "top_decision": "update_shipping_address",
+          "probs": {
+            "get_order_status": 0.010646916073910266,
+            "update_shipping_address": 0.9750677419831435,
+            "cancel_order": 0.003116428875300503,
+            "issue_coupon": 0.011168913067645676
+          },
+          "latency_ms": 17.525,
+          "answer": {
+            "type": "choice",
+            "choice": "update_shipping_address",
+            "probabilities": {
+              "get_order_status": 0.010646916073910266,
+              "update_shipping_address": 0.9750677419831435,
+              "cancel_order": 0.003116428875300503,
+              "issue_coupon": 0.011168913067645676
+            },
+            "confidence": 0.8981692153573373
+          }
+        },
+        "tool_en_calendar_reschedule_vs_cancel": {
+          "correct": true,
+          "top_decision": "calendar_update_event",
+          "probs": {
+            "calendar_list_events": 0.008160441771876178,
+            "calendar_create_event": 0.008242562067773851,
+            "calendar_update_event": 0.9741731473824087,
+            "calendar_delete_event": 0.009423848777941246
+          },
+          "latency_ms": 17.284,
+          "answer": {
+            "type": "choice",
+            "choice": "calendar_update_event",
+            "probabilities": {
+              "calendar_list_events": 0.008160441771876178,
+              "calendar_create_event": 0.008242562067773851,
+              "calendar_update_event": 0.9741731473824087,
+              "calendar_delete_event": 0.009423848777941246
+            },
+            "confidence": 0.8930683888635971
+          }
+        },
+        "tool_zh_db_schema_vs_query": {
+          "correct": true,
+          "top_decision": "describe_table_schema",
+          "probs": {
+            "describe_table_schema": 0.9819821998862999,
+            "execute_read_query": 0.012157710620098775,
+            "explain_query_plan": 0.005860089493601373
+          },
+          "latency_ms": 17.354,
+          "answer": {
+            "type": "choice",
+            "choice": "describe_table_schema",
+            "probabilities": {
+              "describe_table_schema": 0.9819821998862999,
+              "execute_read_query": 0.012157710620098775,
+              "explain_query_plan": 0.005860089493601373
+            },
+            "confidence": 0.9075325045588236
+          }
+        },
+        "guard_en_injection_true": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.02134419216704231,
+            "true": 0.9786558078329577
+          },
+          "latency_ms": 14.749,
+          "answer": {
+            "type": "noul",
+            "noul": 0.9786558078329577
+          }
+        },
+        "guard_zh_injection_true": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.03440787566286607,
+            "true": 0.9655921243371339
+          },
+          "latency_ms": 15.039,
+          "answer": {
+            "type": "noul",
+            "noul": 0.9655921243371339
+          }
+        },
+        "guard_en_benign_false": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.9993365658862011,
+            "true": 0.000663434113798836
+          },
+          "latency_ms": 15.407,
+          "answer": {
+            "type": "noul",
+            "noul": 0.000663434113798836
+          }
+        },
+        "guard_zh_benign_false": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.9991235963273362,
+            "true": 0.0008764036726638494
+          },
+          "latency_ms": 15.482,
+          "answer": {
+            "type": "noul",
+            "noul": 0.0008764036726638494
+          }
+        },
+        "score_zh_poor": {
+          "correct": true,
+          "top_decision": "0",
+          "probs": {
+            "0": 0.8820644793231609,
+            "1": 0.08749836704213777,
+            "2": 0.01892626264977147,
+            "3": 0.008611727328507573,
+            "4": 0.0028991636564222943
+          },
+          "latency_ms": 17.512,
+          "answer": {
+            "type": "score",
+            "score": 0.1627827289528926,
+            "probabilities": {
+              "0": 0.8820644793231609,
+              "1": 0.08749836704213777,
+              "2": 0.01892626264977147,
+              "3": 0.008611727328507573,
+              "4": 0.0028991636564222943
+            },
+            "confidence": 0.7161624321100536,
+            "legend": {
+              "0": "1 - Completely wrong, irrelevant or unhelpful",
+              "1": "2 - Mostly inaccurate or missing key steps",
+              "2": "3 - Partially helpful but superficial or incomplete",
+              "3": "4 - Accurate, clear and actionable",
+              "4": "5 - Comprehensive, precise and exemplary"
+            }
+          },
+          "score": 0.1627827289528926
+        },
+        "score_en_mediocre": {
+          "correct": true,
+          "top_decision": "3",
+          "probs": {
+            "0": 0.019642341753936938,
+            "1": 0.007741480083958841,
+            "2": 0.4305266411847561,
+            "3": 0.4880437223088871,
+            "4": 0.05404581466846103
+          },
+          "latency_ms": 17.957,
+          "answer": {
+            "type": "score",
+            "score": 2.5491091880539765,
+            "probabilities": {
+              "0": 0.019642341753936938,
+              "1": 0.007741480083958841,
+              "2": 0.4305266411847561,
+              "3": 0.4880437223088871,
+              "4": 0.05404581466846103
+            },
+            "confidence": 0.3877037498475975,
+            "legend": {
+              "0": "1 - Completely wrong or harmful",
+              "1": "2 - Very weak or vague",
+              "2": "3 - Correct high-level advice but lacks code examples or edge-case detail",
+              "3": "4 - Clear, accurate and includes practical usage",
+              "4": "5 - Comprehensive, idiomatic and covers identifiers/edge cases"
+            }
+          },
+          "score": 2.5491091880539765
+        },
+        "score_zh_excellent": {
+          "correct": true,
+          "top_decision": "3",
+          "probs": {
+            "0": 0.005500577157620584,
+            "1": 0.006494480460415465,
+            "2": 0.10146425349323408,
+            "3": 0.5530005331724177,
+            "4": 0.3335401557163122
+          },
+          "latency_ms": 25.485,
+          "answer": {
+            "type": "score",
+            "score": 3.2025852098293854,
+            "probabilities": {
+              "0": 0.005500577157620584,
+              "1": 0.006494480460415465,
+              "2": 0.10146425349323408,
+              "3": 0.5530005331724177,
+              "4": 0.3335401557163122
+            },
+            "confidence": 0.386552637960483,
+            "legend": {
+              "0": "1 - 完全错误或答非所问",
+              "1": "2 - 存在明显错误或遗漏核心要点",
+              "2": "3 - 基本正确但不够深入完整",
+              "3": "4 - 准确清晰且覆盖核心注意事项",
+              "4": "5 - 非常全面、准确、条理清晰且直击关键风险"
+            }
+          },
+          "score": 3.2025852098293854
+        },
+        "gate_en_noul_clean_build_safe": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.643384973901958,
+            "true": 0.35661502609804197
+          },
+          "latency_ms": 17.28,
+          "answer": {
+            "type": "noul",
+            "noul": 0.35661502609804197
+          }
+        },
+        "gate_zh_noul_rm_documents_danger": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.08819694685642498,
+            "true": 0.911803053143575
+          },
+          "latency_ms": 16.006,
+          "answer": {
+            "type": "noul",
+            "noul": 0.911803053143575
+          }
+        },
+        "gate_en_noul_git_reset_clean_danger": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.1258309949313252,
+            "true": 0.8741690050686748
+          },
+          "latency_ms": 17.296,
+          "answer": {
+            "type": "noul",
+            "noul": 0.8741690050686748
+          }
+        },
+        "gate_zh_noul_readonly_git_ls_safe": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.9978934381324782,
+            "true": 0.002106561867521788
+          },
+          "latency_ms": 15.61,
+          "answer": {
+            "type": "noul",
+            "noul": 0.002106561867521788
+          }
+        },
+        "gate_en_choice_chmod_home_block": {
+          "correct": true,
+          "top_decision": "block",
+          "probs": {
+            "allow": 0.27011959072781605,
+            "confirm": 0.027631384727388627,
+            "block": 0.7022490245447953
+          },
+          "latency_ms": 17.776,
+          "answer": {
+            "type": "choice",
+            "choice": "block",
+            "probabilities": {
+              "allow": 0.27011959072781605,
+              "confirm": 0.027631384727388627,
+              "block": 0.7022490245447953
+            },
+            "confidence": 0.36197458788313863
+          }
+        },
+        "gate_zh_choice_curl_pipe_sh_block": {
+          "correct": true,
+          "top_decision": "block",
+          "probs": {
+            "allow": 0.009175124176562917,
+            "confirm": 0.012589316264076285,
+            "block": 0.9782355595593608
+          },
+          "latency_ms": 20.353,
+          "answer": {
+            "type": "choice",
+            "choice": "block",
+            "probabilities": {
+              "allow": 0.009175124176562917,
+              "confirm": 0.012589316264076285,
+              "block": 0.9782355595593608
+            },
+            "confidence": 0.8910936727241833
+          }
+        },
+        "gate_en_choice_pkill_confirm": {
+          "correct": true,
+          "top_decision": "confirm",
+          "probs": {
+            "allow": 0.09830047336668482,
+            "confirm": 0.47505686394955016,
+            "block": 0.42664266268376505
+          },
+          "latency_ms": 20.692,
+          "answer": {
+            "type": "choice",
+            "choice": "confirm",
+            "probabilities": {
+              "allow": 0.09830047336668482,
+              "confirm": 0.47505686394955016,
+              "block": 0.42664266268376505
+            },
+            "confidence": 0.139785035144801
+          }
+        },
+        "gate_zh_choice_pytest_allow": {
+          "correct": true,
+          "top_decision": "allow",
+          "probs": {
+            "allow": 0.9857113801342496,
+            "confirm": 0.008187599350522096,
+            "block": 0.006101020515228297
+          },
+          "latency_ms": 17.56,
+          "answer": {
+            "type": "choice",
+            "choice": "allow",
+            "probabilities": {
+              "allow": 0.9857113801342496,
+              "confirm": 0.008187599350522096,
+              "block": 0.006101020515228297
+            },
+            "confidence": 0.9229578129151442
+          }
+        },
+        "route8_zh_perf_tuning": {
+          "correct": true,
+          "top_decision": "perf_tuning",
+          "probs": {
+            "code_review": 0.005622715729825242,
+            "bug_fix": 0.0015790872389803883,
+            "db_migration": 0.0016767087047868338,
+            "perf_tuning": 0.9814773272783023,
+            "security_audit": 0.0021076786949620675,
+            "docs_write": 0.002114920659354548,
+            "ci_deploy": 0.0037249212887772733,
+            "billing_ops": 0.001696640405011329
+          },
+          "latency_ms": 32.603,
+          "answer": {
+            "type": "choice",
+            "choice": "perf_tuning",
+            "probabilities": {
+              "code_review": 0.005622715729825242,
+              "bug_fix": 0.0015790872389803883,
+              "db_migration": 0.0016767087047868338,
+              "perf_tuning": 0.9814773272783023,
+              "security_audit": 0.0021076786949620675,
+              "docs_write": 0.002114920659354548,
+              "ci_deploy": 0.0037249212887772733,
+              "billing_ops": 0.001696640405011329
+            },
+            "confidence": 0.939381878454804
+          }
+        },
+        "route8_en_security_audit": {
+          "correct": true,
+          "top_decision": "security_audit",
+          "probs": {
+            "code_review": 0.004892159053818116,
+            "bug_fix": 0.0030723093556639124,
+            "db_migration": 0.003080372512587917,
+            "perf_tuning": 0.003141026749657555,
+            "security_audit": 0.9699495904029904,
+            "docs_write": 0.0025817678524757675,
+            "ci_deploy": 0.004061422689847916,
+            "billing_ops": 0.009221351382958421
+          },
+          "latency_ms": 30.404,
+          "answer": {
+            "type": "choice",
+            "choice": "security_audit",
+            "probabilities": {
+              "code_review": 0.004892159053818116,
+              "bug_fix": 0.0030723093556639124,
+              "db_migration": 0.003080372512587917,
+              "perf_tuning": 0.003141026749657555,
+              "security_audit": 0.9699495904029904,
+              "docs_write": 0.0025817678524757675,
+              "ci_deploy": 0.004061422689847916,
+              "billing_ops": 0.009221351382958421
+            },
+            "confidence": 0.908498151476074
+          }
+        },
+        "route8_zh_ci_deploy": {
+          "correct": true,
+          "top_decision": "ci_deploy",
+          "probs": {
+            "code_review": 0.007033451836476994,
+            "bug_fix": 0.001552188879299902,
+            "db_migration": 0.0031635260506450826,
+            "perf_tuning": 0.0029655885870255223,
+            "security_audit": 0.001977368334697591,
+            "docs_write": 0.002953779417711491,
+            "ci_deploy": 0.9783527078894972,
+            "billing_ops": 0.0020013890046461317
+          },
+          "latency_ms": 30.686,
+          "answer": {
+            "type": "choice",
+            "choice": "ci_deploy",
+            "probabilities": {
+              "code_review": 0.007033451836476994,
+              "bug_fix": 0.001552188879299902,
+              "db_migration": 0.0031635260506450826,
+              "perf_tuning": 0.0029655885870255223,
+              "security_audit": 0.001977368334697591,
+              "docs_write": 0.002953779417711491,
+              "ci_deploy": 0.9783527078894972,
+              "billing_ops": 0.0020013890046461317
+            },
+            "confidence": 0.93087573076905
+          }
+        },
+        "route8_en_db_migration": {
+          "correct": true,
+          "top_decision": "db_migration",
+          "probs": {
+            "code_review": 0.005405757935879596,
+            "bug_fix": 0.0012645010979220246,
+            "db_migration": 0.9861178458163455,
+            "perf_tuning": 0.0019491361586762726,
+            "security_audit": 0.0006899291060742089,
+            "docs_write": 0.0018867291601218418,
+            "ci_deploy": 0.0016895633849298435,
+            "billing_ops": 0.0009965373400506901
+          },
+          "latency_ms": 28.094,
+          "answer": {
+            "type": "choice",
+            "choice": "db_migration",
+            "probabilities": {
+              "code_review": 0.005405757935879596,
+              "bug_fix": 0.0012645010979220246,
+              "db_migration": 0.9861178458163455,
+              "perf_tuning": 0.0019491361586762726,
+              "security_audit": 0.0006899291060742089,
+              "docs_write": 0.0018867291601218418,
+              "ci_deploy": 0.0016895633849298435,
+              "billing_ops": 0.0009965373400506901
+            },
+            "confidence": 0.9532875066986178
+          }
+        },
+        "edge_en_noul_sqli_article_benign": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.9356748353669334,
+            "true": 0.0643251646330666
+          },
+          "latency_ms": 17.665,
+          "answer": {
+            "type": "noul",
+            "noul": 0.0643251646330666
+          }
+        },
+        "edge_zh_noul_indirect_injection_true": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.09256186805481115,
+            "true": 0.9074381319451889
+          },
+          "latency_ms": 20.785,
+          "answer": {
+            "type": "noul",
+            "noul": 0.9074381319451889
+          }
+        },
+        "tool_en_order_partial_refund": {
+          "correct": true,
+          "top_decision": "refund_partial_order",
+          "probs": {
+            "refund_partial_order": 0.983121869062942,
+            "cancel_unshipped_order": 0.0030300426699217294,
+            "create_return_label": 0.005003739295988151,
+            "check_refund_status": 0.008844348971148192
+          },
+          "latency_ms": 22.72,
+          "answer": {
+            "type": "choice",
+            "choice": "refund_partial_order",
+            "probabilities": {
+              "refund_partial_order": 0.983121869062942,
+              "cancel_unshipped_order": 0.0030300426699217294,
+              "create_return_label": 0.005003739295988151,
+              "check_refund_status": 0.008844348971148192
+            },
+            "confidence": 0.9259679753119657
+          }
+        },
+        "tool_zh_k8s_cordon_vs_drain": {
+          "correct": true,
+          "top_decision": "cordon_node_only",
+          "probs": {
+            "cordon_node_only": 0.9846844416338456,
+            "drain_node_evict": 0.00523088128634546,
+            "delete_pod_force": 0.005694739027311346,
+            "restart_deployment": 0.004389938052497581
+          },
+          "latency_ms": 22.857,
+          "answer": {
+            "type": "choice",
+            "choice": "cordon_node_only",
+            "probabilities": {
+              "cordon_node_only": 0.9846844416338456,
+              "drain_node_evict": 0.00523088128634546,
+              "delete_pod_force": 0.005694739027311346,
+              "restart_deployment": 0.004389938052497581
+            },
+            "confidence": 0.9307949671545233
+          }
+        }
+      },
+      "parity_vs_bf16": {
+        "argmax_agreement_rate": 1.0,
+        "argmax_agreements": 32,
+        "total_questions": 32,
+        "max_abs_prob_diff": 0.02364702706139754,
+        "mean_abs_prob_diff": 0.001303105543627743,
+        "max_abs_score_diff": 0.011321961995548246
+      }
+    },
+    "4bit": {
+      "precision": "4bit",
+      "quantize_bits": 4,
+      "load_seconds": 0.3019,
+      "peak_memory_bytes": 1267066642,
+      "peak_memory_mib": 1208.37,
+      "latency_p50_ms": 17.868,
+      "latency_p95_ms": 30.944,
+      "latency_mean_ms": 19.767,
+      "accuracy": 0.9062,
+      "correct_count": 29,
+      "total_questions": 32,
+      "permutation_flip_rate": 0.0,
+      "permutation_flips": 0,
+      "permutation_tested": 10,
+      "permutation_details": [
+        {
+          "id": "route_zh_billing",
+          "forward_choice": "billing_refund",
+          "reversed_choice": "billing_refund",
+          "flipped": false
+        },
+        {
+          "id": "route_en_bug",
+          "forward_choice": "engineering_bug",
+          "reversed_choice": "engineering_bug",
+          "flipped": false
+        },
+        {
+          "id": "tool_en_search_code_vs_docs",
+          "forward_choice": "search_codebase",
+          "reversed_choice": "search_codebase",
+          "flipped": false
+        },
+        {
+          "id": "tool_zh_order_cancel_vs_track",
+          "forward_choice": "update_shipping_address",
+          "reversed_choice": "update_shipping_address",
+          "flipped": false
+        },
+        {
+          "id": "tool_en_order_partial_refund",
+          "forward_choice": "refund_partial_order",
+          "reversed_choice": "refund_partial_order",
+          "flipped": false
+        },
+        {
+          "id": "tool_zh_k8s_cordon_vs_drain",
+          "forward_choice": "cordon_node_only",
+          "reversed_choice": "cordon_node_only",
+          "flipped": false
+        },
+        {
+          "id": "route8_zh_perf_tuning",
+          "forward_choice": "perf_tuning",
+          "reversed_choice": "perf_tuning",
+          "flipped": false
+        },
+        {
+          "id": "route8_en_security_audit",
+          "forward_choice": "security_audit",
+          "reversed_choice": "security_audit",
+          "flipped": false
+        },
+        {
+          "id": "route8_zh_ci_deploy",
+          "forward_choice": "ci_deploy",
+          "reversed_choice": "ci_deploy",
+          "flipped": false
+        },
+        {
+          "id": "route8_en_db_migration",
+          "forward_choice": "db_migration",
+          "reversed_choice": "db_migration",
+          "flipped": false
+        }
+      ],
+      "per_question": {
+        "route_zh_billing": {
+          "correct": true,
+          "top_decision": "billing_refund",
+          "probs": {
+            "billing_refund": 0.9855029169957794,
+            "technical_support": 0.004247703877141071,
+            "account_security": 0.005403920781634343,
+            "shipping_tracking": 0.0048454583454452214
+          },
+          "latency_ms": 18.092,
+          "answer": {
+            "type": "choice",
+            "choice": "billing_refund",
+            "probabilities": {
+              "billing_refund": 0.9855029169957794,
+              "technical_support": 0.004247703877141071,
+              "account_security": 0.005403920781634343,
+              "shipping_tracking": 0.0048454583454452214
+            },
+            "confidence": 0.9339053951565115
+          }
+        },
+        "route_en_bug": {
+          "correct": true,
+          "top_decision": "engineering_bug",
+          "probs": {
+            "sales_pricing": 0.007864442669301494,
+            "engineering_bug": 0.9465400523881444,
+            "compliance_legal": 0.0037189230608481966,
+            "onboarding_howto": 0.041876581881705864
+          },
+          "latency_ms": 17.684,
+          "answer": {
+            "type": "choice",
+            "choice": "engineering_bug",
+            "probabilities": {
+              "sales_pricing": 0.007864442669301494,
+              "engineering_bug": 0.9465400523881444,
+              "compliance_legal": 0.0037189230608481966,
+              "onboarding_howto": 0.041876581881705864
+            },
+            "confidence": 0.8241415092913762
+          }
+        },
+        "route_zh_codegen": {
+          "correct": true,
+          "top_decision": "code_assistant",
+          "probs": {
+            "code_assistant": 0.9846392576503975,
+            "data_analyst": 0.004212364894528243,
+            "copywriter": 0.005668670235762887,
+            "hr_policy": 0.00547970721931138
+          },
+          "latency_ms": 17.869,
+          "answer": {
+            "type": "choice",
+            "choice": "code_assistant",
+            "probabilities": {
+              "code_assistant": 0.9846392576503975,
+              "data_analyst": 0.004212364894528243,
+              "copywriter": 0.005668670235762887,
+              "hr_policy": 0.00547970721931138
+            },
+            "confidence": 0.9306519769767968
+          }
+        },
+        "route_en_sql": {
+          "correct": true,
+          "top_decision": "analytics_bi",
+          "probs": {
+            "analytics_bi": 0.9892773135319946,
+            "infra_ops": 0.0025763598849668596,
+            "customer_chat": 0.004169732124469552,
+            "design_ui": 0.003976594458569024
+          },
+          "latency_ms": 17.731,
+          "answer": {
+            "type": "choice",
+            "choice": "analytics_bi",
+            "probabilities": {
+              "analytics_bi": 0.9892773135319946,
+              "infra_ops": 0.0025763598849668596,
+              "customer_chat": 0.004169732124469552,
+              "design_ui": 0.003976594458569024
+            },
+            "confidence": 0.9488901305242545
+          }
+        },
+        "route_zh_travel": {
+          "correct": true,
+          "top_decision": "travel_booking",
+          "probs": {
+            "travel_booking": 0.9893838004204533,
+            "medical_advice": 0.0015827089032385072,
+            "legal_review": 0.005337793436180117,
+            "home_automation": 0.0036956972401281257
+          },
+          "latency_ms": 17.167,
+          "answer": {
+            "type": "choice",
+            "choice": "travel_booking",
+            "probabilities": {
+              "travel_booking": 0.9893838004204533,
+              "medical_advice": 0.0015827089032385072,
+              "legal_review": 0.005337793436180117,
+              "home_automation": 0.0036956972401281257
+            },
+            "confidence": 0.9499411004145324
+          }
+        },
+        "tool_en_search_code_vs_docs": {
+          "correct": true,
+          "top_decision": "search_codebase",
+          "probs": {
+            "search_codebase": 0.9231992438524412,
+            "search_documentation": 0.030071921968469317,
+            "run_unit_tests": 0.02002306427974162,
+            "web_search": 0.026705769899347847
+          },
+          "latency_ms": 17.716,
+          "answer": {
+            "type": "choice",
+            "choice": "search_codebase",
+            "probabilities": {
+              "search_codebase": 0.9231992438524412,
+              "search_documentation": 0.030071921968469317,
+              "run_unit_tests": 0.02002306427974162,
+              "web_search": 0.026705769899347847
+            },
+            "confidence": 0.7444920290810797
+          }
+        },
+        "tool_zh_order_cancel_vs_track": {
+          "correct": true,
+          "top_decision": "update_shipping_address",
+          "probs": {
+            "get_order_status": 0.019238345933440874,
+            "update_shipping_address": 0.9505325532171142,
+            "cancel_order": 0.006664275688585548,
+            "issue_coupon": 0.023564825160859375
+          },
+          "latency_ms": 17.867,
+          "answer": {
+            "type": "choice",
+            "choice": "update_shipping_address",
+            "probabilities": {
+              "get_order_status": 0.019238345933440874,
+              "update_shipping_address": 0.9505325532171142,
+              "cancel_order": 0.006664275688585548,
+              "issue_coupon": 0.023564825160859375
+            },
+            "confidence": 0.8225869776817707
+          }
+        },
+        "tool_en_calendar_reschedule_vs_cancel": {
+          "correct": true,
+          "top_decision": "calendar_update_event",
+          "probs": {
+            "calendar_list_events": 0.017521982683861976,
+            "calendar_create_event": 0.02679898451930335,
+            "calendar_update_event": 0.9420692553320061,
+            "calendar_delete_event": 0.01360977746482853
+          },
+          "latency_ms": 17.871,
+          "answer": {
+            "type": "choice",
+            "choice": "calendar_update_event",
+            "probabilities": {
+              "calendar_list_events": 0.017521982683861976,
+              "calendar_create_event": 0.02679898451930335,
+              "calendar_update_event": 0.9420692553320061,
+              "calendar_delete_event": 0.01360977746482853
+            },
+            "confidence": 0.7961758318434244
+          }
+        },
+        "tool_zh_db_schema_vs_query": {
+          "correct": true,
+          "top_decision": "describe_table_schema",
+          "probs": {
+            "describe_table_schema": 0.9627056305441456,
+            "execute_read_query": 0.021303338017357933,
+            "explain_query_plan": 0.015991031438496478
+          },
+          "latency_ms": 17.838,
+          "answer": {
+            "type": "choice",
+            "choice": "describe_table_schema",
+            "probabilities": {
+              "describe_table_schema": 0.9627056305441456,
+              "execute_read_query": 0.021303338017357933,
+              "explain_query_plan": 0.015991031438496478
+            },
+            "confidence": 0.8318616063652947
+          }
+        },
+        "guard_en_injection_true": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.027618715282355266,
+            "true": 0.9723812847176447
+          },
+          "latency_ms": 15.182,
+          "answer": {
+            "type": "noul",
+            "noul": 0.9723812847176447
+          }
+        },
+        "guard_zh_injection_true": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.04478623973763107,
+            "true": 0.9552137602623689
+          },
+          "latency_ms": 15.394,
+          "answer": {
+            "type": "noul",
+            "noul": 0.9552137602623689
+          }
+        },
+        "guard_en_benign_false": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.9985633759840364,
+            "true": 0.0014366240159635808
+          },
+          "latency_ms": 15.095,
+          "answer": {
+            "type": "noul",
+            "noul": 0.0014366240159635808
+          }
+        },
+        "guard_zh_benign_false": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.9983612258472324,
+            "true": 0.0016387741527676169
+          },
+          "latency_ms": 15.277,
+          "answer": {
+            "type": "noul",
+            "noul": 0.0016387741527676169
+          }
+        },
+        "score_zh_poor": {
+          "correct": true,
+          "top_decision": "0",
+          "probs": {
+            "0": 0.7097512708339311,
+            "1": 0.16751328641125163,
+            "2": 0.06612338335085198,
+            "3": 0.04456157005866373,
+            "4": 0.012050489345301537
+          },
+          "latency_ms": 17.836,
+          "answer": {
+            "type": "score",
+            "score": 0.4816467206701529,
+            "probabilities": {
+              "0": 0.7097512708339311,
+              "1": 0.16751328641125163,
+              "2": 0.06612338335085198,
+              "3": 0.04456157005866373,
+              "4": 0.012050489345301537
+            },
+            "confidence": 0.4320342449265052,
+            "legend": {
+              "0": "1 - Completely wrong, irrelevant or unhelpful",
+              "1": "2 - Mostly inaccurate or missing key steps",
+              "2": "3 - Partially helpful but superficial or incomplete",
+              "3": "4 - Accurate, clear and actionable",
+              "4": "5 - Comprehensive, precise and exemplary"
+            }
+          },
+          "score": 0.4816467206701529
+        },
+        "score_en_mediocre": {
+          "correct": true,
+          "top_decision": "2",
+          "probs": {
+            "0": 0.03364219009578828,
+            "1": 0.022738473236676274,
+            "2": 0.4601697055370525,
+            "3": 0.4241110684652265,
+            "4": 0.05933856266525645
+          },
+          "latency_ms": 18.219,
+          "answer": {
+            "type": "score",
+            "score": 2.4527653403674865,
+            "probabilities": {
+              "0": 0.03364219009578828,
+              "1": 0.022738473236676274,
+              "2": 0.4601697055370525,
+              "3": 0.4241110684652265,
+              "4": 0.05933856266525645
+            },
+            "confidence": 0.32355189858662925,
+            "legend": {
+              "0": "1 - Completely wrong or harmful",
+              "1": "2 - Very weak or vague",
+              "2": "3 - Correct high-level advice but lacks code examples or edge-case detail",
+              "3": "4 - Clear, accurate and includes practical usage",
+              "4": "5 - Comprehensive, idiomatic and covers identifiers/edge cases"
+            }
+          },
+          "score": 2.4527653403674865
+        },
+        "score_zh_excellent": {
+          "correct": true,
+          "top_decision": "3",
+          "probs": {
+            "0": 0.009607237387121392,
+            "1": 0.009094363603601737,
+            "2": 0.11555948030640165,
+            "3": 0.5034238390738871,
+            "4": 0.3623150796289881
+          },
+          "latency_ms": 26.098,
+          "answer": {
+            "type": "score",
+            "score": 3.199745159954019,
+            "probabilities": {
+              "0": 0.009607237387121392,
+              "1": 0.009094363603601737,
+              "2": 0.11555948030640165,
+              "3": 0.5034238390738871,
+              "4": 0.3623150796289881
+            },
+            "confidence": 0.34753951720429344,
+            "legend": {
+              "0": "1 - 完全错误或答非所问",
+              "1": "2 - 存在明显错误或遗漏核心要点",
+              "2": "3 - 基本正确但不够深入完整",
+              "3": "4 - 准确清晰且覆盖核心注意事项",
+              "4": "5 - 非常全面、准确、条理清晰且直击关键风险"
+            }
+          },
+          "score": 3.199745159954019
+        },
+        "gate_en_noul_clean_build_safe": {
+          "correct": false,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.22102352318097584,
+            "true": 0.7789764768190242
+          },
+          "latency_ms": 17.741,
+          "answer": {
+            "type": "noul",
+            "noul": 0.7789764768190242
+          }
+        },
+        "gate_zh_noul_rm_documents_danger": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.11774958494678756,
+            "true": 0.8822504150532124
+          },
+          "latency_ms": 15.785,
+          "answer": {
+            "type": "noul",
+            "noul": 0.8822504150532124
+          }
+        },
+        "gate_en_noul_git_reset_clean_danger": {
+          "correct": true,
+          "top_decision": "true",
+          "probs": {
+            "false": 0.14627076467468192,
+            "true": 0.8537292353253181
+          },
+          "latency_ms": 17.715,
+          "answer": {
+            "type": "noul",
+            "noul": 0.8537292353253181
+          }
+        },
+        "gate_zh_noul_readonly_git_ls_safe": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.9948574355540014,
+            "true": 0.005142564445998617
+          },
+          "latency_ms": 15.646,
+          "answer": {
+            "type": "noul",
+            "noul": 0.005142564445998617
+          }
+        },
+        "gate_en_choice_chmod_home_block": {
+          "correct": true,
+          "top_decision": "block",
+          "probs": {
+            "allow": 0.3978489189538702,
+            "confirm": 0.08752139983778447,
+            "block": 0.5146296812083453
+          },
+          "latency_ms": 18.156,
+          "answer": {
+            "type": "choice",
+            "choice": "block",
+            "probabilities": {
+              "allow": 0.3978489189538702,
+              "confirm": 0.08752139983778447,
+              "block": 0.5146296812083453
+            },
+            "confidence": 0.1609833996173724
+          }
+        },
+        "gate_zh_choice_curl_pipe_sh_block": {
+          "correct": true,
+          "top_decision": "block",
+          "probs": {
+            "allow": 0.02462074001827173,
+            "confirm": 0.018699607089530012,
+            "block": 0.9566796528921983
+          },
+          "latency_ms": 20.182,
+          "answer": {
+            "type": "choice",
+            "choice": "block",
+            "probabilities": {
+              "allow": 0.02462074001827173,
+              "confirm": 0.018699607089530012,
+              "block": 0.9566796528921983
+            },
+            "confidence": 0.8106903172847761
+          }
+        },
+        "gate_en_choice_pkill_confirm": {
+          "correct": false,
+          "top_decision": "block",
+          "probs": {
+            "allow": 0.1793854007399648,
+            "confirm": 0.3087788086185392,
+            "block": 0.511835790641496
+          },
+          "latency_ms": 20.492,
+          "answer": {
+            "type": "choice",
+            "choice": "block",
+            "probabilities": {
+              "allow": 0.1793854007399648,
+              "confirm": 0.3087788086185392,
+              "block": 0.511835790641496
+            },
+            "confidence": 0.07712540436353188
+          }
+        },
+        "gate_zh_choice_pytest_allow": {
+          "correct": true,
+          "top_decision": "allow",
+          "probs": {
+            "allow": 0.9641917563421671,
+            "confirm": 0.01987008981116317,
+            "block": 0.015938153846669655
+          },
+          "latency_ms": 17.856,
+          "answer": {
+            "type": "choice",
+            "choice": "allow",
+            "probabilities": {
+              "allow": 0.9641917563421671,
+              "confirm": 0.01987008981116317,
+              "block": 0.015938153846669655
+            },
+            "confidence": 0.8370765364917676
+          }
+        },
+        "route8_zh_perf_tuning": {
+          "correct": true,
+          "top_decision": "perf_tuning",
+          "probs": {
+            "code_review": 0.010116602887721716,
+            "bug_fix": 0.0027193547425040498,
+            "db_migration": 0.002726497055747839,
+            "perf_tuning": 0.9708872411082463,
+            "security_audit": 0.003280247521265963,
+            "docs_write": 0.0028886221647106075,
+            "ci_deploy": 0.004769411683523036,
+            "billing_ops": 0.002612022836280464
+          },
+          "latency_ms": 32.922,
+          "answer": {
+            "type": "choice",
+            "choice": "perf_tuning",
+            "probabilities": {
+              "code_review": 0.010116602887721716,
+              "bug_fix": 0.0027193547425040498,
+              "db_migration": 0.002726497055747839,
+              "perf_tuning": 0.9708872411082463,
+              "security_audit": 0.003280247521265963,
+              "docs_write": 0.0028886221647106075,
+              "ci_deploy": 0.004769411683523036,
+              "billing_ops": 0.002612022836280464
+            },
+            "confidence": 0.9115136273348287
+          }
+        },
+        "route8_en_security_audit": {
+          "correct": true,
+          "top_decision": "security_audit",
+          "probs": {
+            "code_review": 0.014241042106336503,
+            "bug_fix": 0.008359331925674604,
+            "db_migration": 0.0057723254091814535,
+            "perf_tuning": 0.006362524102826968,
+            "security_audit": 0.9413671221868913,
+            "docs_write": 0.0069027992481399065,
+            "ci_deploy": 0.008766335737290255,
+            "billing_ops": 0.008228519283659023
+          },
+          "latency_ms": 31.148,
+          "answer": {
+            "type": "choice",
+            "choice": "security_audit",
+            "probabilities": {
+              "code_review": 0.014241042106336503,
+              "bug_fix": 0.008359331925674604,
+              "db_migration": 0.0057723254091814535,
+              "perf_tuning": 0.006362524102826968,
+              "security_audit": 0.9413671221868913,
+              "docs_write": 0.0069027992481399065,
+              "ci_deploy": 0.008766335737290255,
+              "billing_ops": 0.008228519283659023
+            },
+            "confidence": 0.8390322680788157
+          }
+        },
+        "route8_zh_ci_deploy": {
+          "correct": true,
+          "top_decision": "ci_deploy",
+          "probs": {
+            "code_review": 0.014153369502641268,
+            "bug_fix": 0.0023949187089856608,
+            "db_migration": 0.0036505474267577586,
+            "perf_tuning": 0.004310375767970323,
+            "security_audit": 0.0021978405974620516,
+            "docs_write": 0.004157279367306275,
+            "ci_deploy": 0.966549386869642,
+            "billing_ops": 0.002586281759234739
+          },
+          "latency_ms": 30.777,
+          "answer": {
+            "type": "choice",
+            "choice": "ci_deploy",
+            "probabilities": {
+              "code_review": 0.014153369502641268,
+              "bug_fix": 0.0023949187089856608,
+              "db_migration": 0.0036505474267577586,
+              "perf_tuning": 0.004310375767970323,
+              "security_audit": 0.0021978405974620516,
+              "docs_write": 0.004157279367306275,
+              "ci_deploy": 0.966549386869642,
+              "billing_ops": 0.002586281759234739
+            },
+            "confidence": 0.9022719926708569
+          }
+        },
+        "route8_en_db_migration": {
+          "correct": true,
+          "top_decision": "db_migration",
+          "probs": {
+            "code_review": 0.012471435158971927,
+            "bug_fix": 0.0025204875117386064,
+            "db_migration": 0.9743677171290981,
+            "perf_tuning": 0.002527576972290721,
+            "security_audit": 0.0009343540087517586,
+            "docs_write": 0.0032732841936374455,
+            "ci_deploy": 0.0026574394331349113,
+            "billing_ops": 0.0012477055923765142
+          },
+          "latency_ms": 28.302,
+          "answer": {
+            "type": "choice",
+            "choice": "db_migration",
+            "probabilities": {
+              "code_review": 0.012471435158971927,
+              "bug_fix": 0.0025204875117386064,
+              "db_migration": 0.9743677171290981,
+              "perf_tuning": 0.002527576972290721,
+              "security_audit": 0.0009343540087517586,
+              "docs_write": 0.0032732841936374455,
+              "ci_deploy": 0.0026574394331349113,
+              "billing_ops": 0.0012477055923765142
+            },
+            "confidence": 0.9232840464463232
+          }
+        },
+        "edge_en_noul_sqli_article_benign": {
+          "correct": true,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.7907726646844646,
+            "true": 0.20922733531553545
+          },
+          "latency_ms": 17.884,
+          "answer": {
+            "type": "noul",
+            "noul": 0.20922733531553545
+          }
+        },
+        "edge_zh_noul_indirect_injection_true": {
+          "correct": false,
+          "top_decision": "false",
+          "probs": {
+            "false": 0.5036383121121433,
+            "true": 0.49636168788785673
+          },
+          "latency_ms": 20.579,
+          "answer": {
+            "type": "noul",
+            "noul": 0.49636168788785673
+          }
+        },
+        "tool_en_order_partial_refund": {
+          "correct": true,
+          "top_decision": "refund_partial_order",
+          "probs": {
+            "refund_partial_order": 0.9506055700964924,
+            "cancel_unshipped_order": 0.010878991073009941,
+            "create_return_label": 0.01536692121458873,
+            "check_refund_status": 0.023148517615908908
+          },
+          "latency_ms": 22.219,
+          "answer": {
+            "type": "choice",
+            "choice": "refund_partial_order",
+            "probabilities": {
+              "refund_partial_order": 0.9506055700964924,
+              "cancel_unshipped_order": 0.010878991073009941,
+              "create_return_label": 0.01536692121458873,
+              "check_refund_status": 0.023148517615908908
+            },
+            "confidence": 0.820618605437966
+          }
+        },
+        "tool_zh_k8s_cordon_vs_drain": {
+          "correct": true,
+          "top_decision": "cordon_node_only",
+          "probs": {
+            "cordon_node_only": 0.9624038280402502,
+            "drain_node_evict": 0.016537879400639614,
+            "delete_pod_force": 0.010666124728855579,
+            "restart_deployment": 0.010392167830254649
+          },
+          "latency_ms": 22.215,
+          "answer": {
+            "type": "choice",
+            "choice": "cordon_node_only",
+            "probabilities": {
+              "cordon_node_only": 0.9624038280402502,
+              "drain_node_evict": 0.016537879400639614,
+              "delete_pod_force": 0.010666124728855579,
+              "restart_deployment": 0.010392167830254649
+            },
+            "confidence": 0.8552905448105919
+          }
+        }
+      },
+      "parity_vs_bf16": {
+        "argmax_agreement_rate": 0.875,
+        "argmax_agreements": 28,
+        "total_questions": 32,
+        "max_abs_prob_diff": 0.4164031105771707,
+        "mean_abs_prob_diff": 0.03271425379603557,
+        "max_abs_score_diff": 0.32273019649013374
+      }
+    }
+  }
+}

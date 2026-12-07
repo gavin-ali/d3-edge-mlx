@@ -1,21 +1,21 @@
 {
   "bf16": {
-    "active_mib": 942.7,
-    "steady_peak_mib": 1266.4,
-    "warm_p50_ms": 43.25,
-    "warm_p95_ms": 43.51
+    "active_mib": 943.87,
+    "steady_peak_mib": 1125.54,
+    "warm_p50_ms": 18.29,
+    "warm_p95_ms": 31.18
   },
   "8bit": {
-    "active_mib": 501.4,
-    "steady_peak_mib": 826.1,
-    "warm_p50_ms": 41.96,
-    "warm_p95_ms": 43.62
+    "active_mib": 517.32,
+    "steady_peak_mib": 670.48,
+    "warm_p50_ms": 17.68,
+    "warm_p95_ms": 30.9
   },
   "4bit": {
     "active_mib": 266.1,
-    "steady_peak_mib": 590.8,
-    "warm_p50_ms": 42.33,
-    "warm_p95_ms": 42.85
+    "steady_peak_mib": 438.36,
+    "warm_p50_ms": 17.73,
+    "warm_p95_ms": 30.9
   },
   "http_smoke_ok": true,
   "http_sample": {
