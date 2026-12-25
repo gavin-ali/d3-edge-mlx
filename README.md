@@ -29,9 +29,10 @@
 
 1. **Non-uniform 12-layer hybrid backbone**: Reads `config["text_config"]["layer_types"]` directly — 6 `linear_attention` (Gated DeltaNet) + 6 `full_attention` layers (2:1 alternating for layers 0–8, then 3 consecutive `full_attention` layers 9–11).
 2. **Mixed attention mask (`noncausal_full_attention`)**: Gated DeltaNet layers stay causal, while `full_attention` layers run bidirectional non-causal attention so the final prompt position attends symmetrically across the state and all candidate options.
-3. **Weight conversion parity**: Drops unused `visual.*`, `mtp.*`, and `lm_head` weights; transposes `conv1d.weight` (`[C, 1, K] -> [C, K, 1]`); applies Qwen3.5's `+1.0` offset to `input_layernorm`, `post_attention_layernorm`, `norm`, `q_norm`, and `k_norm` (while leaving `linear_attn.norm` untouched).
+3. **Weight conversion parity**: Drops unused `mtp.*` and `lm_head` weights (and skips `visual.*` for 4-bit / `mixed`); transposes `conv1d.weight` (`[C, 1, K] -> [C, K, 1]`); applies Qwen3.5's `+1.0` offset to `input_layernorm`, `post_attention_layernorm`, `norm`, `q_norm`, and `k_norm` (while leaving `linear_attn.norm` untouched).
 4. **Isolated FP32 readout head**: Keeps `readout.safetensors` (`[255, 1024]`) in `mx.float32` even when quantizing the backbone to 8-bit or 4-bit (`group_size=64`), preserving byte-level prompt formatting ([`d3_edge_mlx/format.py`](d3_edge_mlx/format.py)) and temperature-scaled masked softmax (`decision_config.json`).
 5. **Chunked gated-delta prefill**: Cache-free decision calls route Gated DeltaNet through the blockwise parallel scan in [`d3_edge_mlx/_chunked.py`](d3_edge_mlx/_chunked.py) (64-token chunks, triangular solve in WY representation, state carried across chunks); cache-stepping decode still falls back to the stock `mlx-lm` recurrence. Numerical parity is pinned by [`tests/test_chunked.py`](tests/test_chunked.py). On Apple M3 Max this cuts warm median single-decision latency from ~42 ms to **~17.7 ms**, and the 4-bit Snake step P50 from 65.96 ms to **20.88 ms**.
+6. **Precision-gated pure-MLX vision tower** ([`d3_edge_mlx/vision.py`](d3_edge_mlx/vision.py)): Automatically loads the 153 `visual.*` tensors (12-layer Qwen3.5 ViT, BF16 ~191.9 MiB, zero `mlx-vlm` dependency) **only** for `8-bit` and `BF16` (`None`). `4-bit` and `mixed` skip it to preserve their text-only footprint and reject `images=` calls with a clear `ValueError`. On M3 Max `8-bit` (`693.3 MiB` active after load), `example-receipt.png` scores `receipt` at **99.97%** and `index-areas.png` scores `chart` at **99.95%** (~614 ms warm).
 
 ---
 
@@ -165,6 +166,24 @@ result = engine.system_one(
     },
 )
 print(result)
+
+# Image tagging (8-bit / BF16 only; 4-bit and mixed stay text-only)
+img_result = engine.system_one(
+    state="Classify this image for tagging.",
+    images=["~/models/d3-edge/assets/example-receipt.png"],
+    questions={
+        "category": {
+            "type": "choice",
+            "instructions": "What best describes this image?",
+            "criteria": {
+                "receipt": "a shopping or store receipt / invoice",
+                "chart": "a benchmark chart, graph, or plot",
+            },
+        },
+        "is_receipt": {"type": "noul", "instructions": "Is this image a receipt?"},
+    },
+)
+print(img_result)
 ```
 
 ### 4. Local `/v1/systemone` HTTP Server
@@ -199,7 +218,7 @@ curl -s http://127.0.0.1:8787/v1/systemone \
 python -m unittest -v tests/test_format_and_contract.py tests/test_snake.py
 
 # MLX numerical parity tests for the chunked gated-delta prefill
-python -m unittest -v tests/test_chunked.py
+python -m unittest -v tests/test_chunked.py tests/test_vision.py
 
 # Full MLX benchmark across BF16 / 8-bit / 4-bit
 python scripts/benchmark_and_parity.py --model-dir ~/models/d3-edge --out benchmarks/benchmark_results_32.json

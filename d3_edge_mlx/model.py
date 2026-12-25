@@ -169,12 +169,20 @@ class D3TextBackbone(nn.Module):
 
     def encode(
         self,
-        input_ids: mx.array,
+        input_ids: Optional[mx.array] = None,
         attention_mask: Optional[mx.array] = None,
+        inputs_embeds: Optional[mx.array] = None,
     ) -> mx.array:
         """Run all decoder layers and final RMSNorm, returning hidden states ``[B, L, hidden_size]``."""
-        hidden = self.embed_tokens(input_ids)
-        fa_mask, ssm_mask = self._build_masks(input_ids.shape[1], attention_mask)
+        if inputs_embeds is not None:
+            hidden = inputs_embeds
+            seq_len = inputs_embeds.shape[1]
+        elif input_ids is not None:
+            hidden = self.embed_tokens(input_ids)
+            seq_len = input_ids.shape[1]
+        else:
+            raise ValueError("Provide either input_ids or inputs_embeds")
+        fa_mask, ssm_mask = self._build_masks(seq_len, attention_mask)
 
         for layer in self.layers:
             mask = ssm_mask if layer.is_linear else fa_mask
@@ -184,12 +192,17 @@ class D3TextBackbone(nn.Module):
 
     def __call__(
         self,
-        input_ids: mx.array,
+        input_ids: Optional[mx.array] = None,
         attention_mask: Optional[mx.array] = None,
         readout_weight: Optional[mx.array] = None,
+        inputs_embeds: Optional[mx.array] = None,
     ) -> mx.array:
         """Return final hidden states ``[B, L, D]``, or FP32 code logits ``[B, 255]`` if ``readout_weight`` is given."""
-        hidden = self.encode(input_ids, attention_mask)
+        hidden = self.encode(
+            input_ids,
+            attention_mask=attention_mask,
+            inputs_embeds=inputs_embeds,
+        )
         if readout_weight is None:
             return hidden
         last_hidden = hidden[:, -1, :].astype(mx.float32)

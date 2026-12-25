@@ -31,7 +31,7 @@ ROUTES = {
     SYSTEM_ONE_PATH: "POST",
     DECISIONS_PATH: "POST",
 }
-ACCEPTED_FIELDS = ("state", "questions", "model")
+ACCEPTED_FIELDS = ("state", "questions", "model", "images")
 JSON_TYPE = "application/json"
 IDLE_SECONDS = 120
 
@@ -76,7 +76,7 @@ class Decider:
             "model": self.model.model_name,
             "quantize_bits": self.model.quantize_bits,
             "max_input_tokens": self.model.max_length,
-            "modalities": ["text"],
+            "modalities": list(self.model.modalities),
         }
 
     def models(self) -> dict[str, Any]:
@@ -87,7 +87,7 @@ class Decider:
                     "description": "Typed decisions with a probability for every option (MLX)",
                     "quantize_bits": self.model.quantize_bits,
                     "max_input_tokens": self.model.max_length,
-                    "modalities": ["text"],
+                    "modalities": list(self.model.modalities),
                 }
             ]
         }
@@ -108,10 +108,11 @@ class Decider:
                 "questions is required: an object mapping one or more question IDs to questions"
             )
         state = body.get("state")
+        images = body.get("images")
 
         with self.turn:
             try:
-                prepared = self.model.prepare(state, questions)
+                prepared = self.model.prepare(state, questions, images=images)
                 invalid = {
                     key: err["message"]
                     for key, err in prepared.errors.items()

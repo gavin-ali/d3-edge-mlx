@@ -29,9 +29,10 @@
 
 1. **非均匀 12 层混合骨干**：直接读取配置里的 `config["text_config"]["layer_types"]`，共 6 层 `linear_attention`（Gated DeltaNet）+ 6 层 `full_attention`（前 0–8 层按 2:1 交替，第 9–11 层为连续 3 层 `full_attention`）。
 2. **混合注意力掩码（`noncausal_full_attention`）**：Gated DeltaNet 层保持因果掩码，而 `full_attention` 层采用双向非因果注意力，使末尾决策位能够对称聚合状态上下文与所有候选项信息。
-3. **权重转换对齐**：剥离未使用的 `visual.*`、`mtp.*` 与 `lm_head` 权重；将 `conv1d.weight` 从 `[C, 1, K]` 转置为 `[C, K, 1]`；对 `input_layernorm`、`post_attention_layernorm`、`norm`、`q_norm`、`k_norm` 应用 Qwen3.5 的 `+1.0` 偏移（同时保持 `linear_attn.norm` 原值不变）。
+3. **权重转换对齐**：剥离未使用的 `mtp.*` 与 `lm_head` 权重（4-bit / `mixed` 同时跳过 `visual.*`）；将 `conv1d.weight` 从 `[C, 1, K]` 转置为 `[C, K, 1]`；对 `input_layernorm`、`post_attention_layernorm`、`norm`、`q_norm`、`k_norm` 应用 Qwen3.5 的 `+1.0` 偏移（同时保持 `linear_attn.norm` 原值不变）。
 4. **独立 FP32 读出头**：即使将骨干网络量化至 8-bit 或 4-bit（`group_size=64`），仍将 `readout.safetensors`（`[255, 1024]`）保持在 `mx.float32`，完整保留字节级 Prompt 编码协议（[`d3_edge_mlx/format.py`](d3_edge_mlx/format.py)）与温度缩放掩码 Softmax（`decision_config.json`）。
 5. **分块并行 gated-delta prefill**：无 cache 的决策调用会走 [`d3_edge_mlx/_chunked.py`](d3_edge_mlx/_chunked.py) 中的块级并行扫描（64 token 一块、块内按 WY 表示做三角求解、块间只传递状态）；带 cache 的逐 token decode 仍回退到 `mlx-lm` 原生递推。数值一致性由 [`tests/test_chunked.py`](tests/test_chunked.py) 固定。Apple M3 Max 上热启动单次决策中位延迟从 ~42 ms 降至 **~17.7 ms**，4-bit 贪吃蛇单步 P50 从 65.96 ms 降至 **20.88 ms**。
+6. **按精度门控的纯 MLX 视觉塔**（[`d3_edge_mlx/vision.py`](d3_edge_mlx/vision.py)）：仅对 `8-bit` 和 `BF16`（`None`）自动加载 153 个 `visual.*` 张量（12 层 Qwen3.5 ViT，BF16 约 191.9 MiB，零 `mlx-vlm` 依赖）；`4-bit` 与 `mixed` 继续跳过以保持纯文本轻量化，传入 `images=` 会明确抛出 `ValueError`。M3 Max `8-bit`（加载后活跃内存 `693.3 MiB`）实测：`example-receipt.png` 识别为 `receipt`（**99.97%**），`index-areas.png` 识别为 `chart`（**99.95%**，热启动 ~614 ms）。
 
 ---
 
@@ -165,6 +166,24 @@ result = engine.system_one(
     },
 )
 print(result)
+
+# 图片打标签（仅 8-bit / BF16 启用视觉塔；4-bit 与 mixed 保持纯文本）
+img_result = engine.system_one(
+    state="Classify this image for tagging.",
+    images=["~/models/d3-edge/assets/example-receipt.png"],
+    questions={
+        "category": {
+            "type": "choice",
+            "instructions": "What best describes this image?",
+            "criteria": {
+                "receipt": "a shopping or store receipt / invoice",
+                "chart": "a benchmark chart, graph, or plot",
+            },
+        },
+        "is_receipt": {"type": "noul", "instructions": "Is this image a receipt?"},
+    },
+)
+print(img_result)
 ```
 
 ### 4. 本地 `/v1/systemone` HTTP 服务
@@ -199,7 +218,7 @@ curl -s http://127.0.0.1:8787/v1/systemone \
 python -m unittest -v tests/test_format_and_contract.py tests/test_snake.py
 
 # 分块 gated-delta prefill 的 MLX 数值一致性测试
-python -m unittest -v tests/test_chunked.py
+python -m unittest -v tests/test_chunked.py tests/test_vision.py
 
 # 运行 BF16 / 8-bit / 4-bit 全量 MLX 评测基准
 python scripts/benchmark_and_parity.py --model-dir ~/models/d3-edge --out benchmarks/benchmark_results_32.json
